@@ -194,24 +194,16 @@
     .person { align-items: start; }
   }
 
-  /* cursores andando pela tela */
-  .cursors { position: fixed; inset: 0; z-index: 15; pointer-events: none; overflow: hidden; transition: opacity .3s; }
-  .cursors.off { opacity: 0; }
-  .cur { position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; gap: 2px; will-change: transform; }
+  /* dois cursores parados ao lado dos títulos curtos, mexendo de leve */
+  h2.has-cur { position: relative; }
+  .cur { position: absolute; right: 4%; top: 2px; display: flex; align-items: flex-start; gap: 2px; pointer-events: none; }
   .cur svg { width: 16px; height: 20px; flex: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
   .cur svg path { fill: var(--c); stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; }
-  .cur span { margin-top: 14px; background: var(--c); color: #fff; font: 600 11px/1 system-ui, -apple-system, Roboto, sans-serif; padding: 4px 7px; border-radius: 4px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
-  .cur-1 { animation: c1 44s ease-in-out infinite; }
-  .cur-2 { animation: c2 52s ease-in-out infinite; }
-  .cur-3 { animation: c3 60s ease-in-out infinite; }
-  .cur-4 { animation: c4 48s ease-in-out infinite; }
-  /* calmo: deslocamentos curtos e longas pausas, como quem está lendo */
-  @keyframes c1 { 0%,18%{transform:translate(62vw,56vh)} 28%,52%{transform:translate(55vw,60vh)} 62%,86%{transform:translate(60vw,66vh)} 100%{transform:translate(62vw,56vh)} }
-  @keyframes c2 { 0%,22%{transform:translate(10vw,80vh)} 32%,58%{transform:translate(17vw,75vh)} 68%,88%{transform:translate(12vw,84vh)} 100%{transform:translate(10vw,80vh)} }
-  @keyframes c3 { 0%,20%{transform:translate(80vw,46vh)} 30%,55%{transform:translate(76vw,52vh)} 65%,88%{transform:translate(82vw,57vh)} 100%{transform:translate(80vw,46vh)} }
-  @keyframes c4 { 0%,16%{transform:translate(26vw,63vh)} 26%,50%{transform:translate(32vw,58vh)} 60%,84%{transform:translate(22vw,69vh)} 100%{transform:translate(26vw,63vh)} }
-  @media (max-width: 719px) { .cur-3 { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .cursors { display: none; } }
+  .cur > span { margin-top: 14px; background: var(--c); color: #fff; font: 600 11px/1 system-ui, -apple-system, Roboto, sans-serif; padding: 4px 7px; border-radius: 4px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  .cur-a { animation: wig-a 3.6s ease-in-out infinite; }
+  .cur-b { right: 10%; animation: wig-b 4.4s ease-in-out infinite; }
+  @keyframes wig-a { 0%,100%{transform:translate(0,0)} 25%{transform:translate(4px,-2px)} 50%{transform:translate(1px,3px)} 75%{transform:translate(-3px,1px)} }
+  @keyframes wig-b { 0%,100%{transform:translate(0,0)} 30%{transform:translate(-3px,2px)} 55%{transform:translate(3px,-2px)} 80%{transform:translate(1px,2px)} }
 </style>
 </head>
 <body>
@@ -276,7 +268,7 @@
       <h1 class="d-title">Você vende no<br><mark class="ml">Mercado Livre</mark>?</h1>
       <p class="d-sub">Então este documento é pra você. Leva 1 minuto pra ler.</p>
 
-      <h2>📌 O que é</h2>
+      <h2 class="has-cur">📌 O que é<span class="cur cur-a" style="--c:#e8710a" aria-hidden="true"><svg viewBox="0 0 16 20"><path d="M1 1l13 10-6 1-3 6z"/></svg><span>Nathan Ritter</span></span></h2>
       <div class="anch">
         <p>Na <mark class="c">quinta-feira, 3 de dezembro, às 19h</mark> (horário de Brasília), Alexandre Nogueira e Nathan Ritter sentam juntos ao vivo pra uma resenha: uma conversa sem filtro sobre o que vai fazer um seller crescer em 2027.</p>
         <aside class="cmt" aria-label="Comentário">
@@ -286,7 +278,7 @@
       </div>
       <p>É <mark class="g">online e é grátis</mark>. Vale pra quem vende no Mercado Livre, na Shopee ou nos dois.</p>
 
-      <h2>🎙️ Com quem</h2>
+      <h2 class="has-cur">🎙️ Com quem<span class="cur cur-b" style="--c:#188038" aria-hidden="true"><svg viewBox="0 0 16 20"><path d="M1 1l13 10-6 1-3 6z"/></svg><span>Alexandre Nogueira</span></span></h2>
       <div class="people">
         <div class="person">
           <img class="ring-g" src="/resenha3/assets/nogueira.jpg" alt="Alexandre Nogueira" width="72" height="72">
@@ -368,13 +360,6 @@
 
 <div class="sticky" id="sticky"><a class="btn" href="#ficha">Garantir minha vaga grátis</a></div>
 
-<!-- cursores de quem está no documento: decorativos, não pegam clique -->
-<div class="cursors" id="cursors" aria-hidden="true">
-  <div class="cur cur-1" style="--c:#e8710a"><svg viewBox="0 0 16 20"><path d="M1 1l13 10-6 1-3 6z"/></svg><span>Nathan Ritter</span></div>
-  <div class="cur cur-2" style="--c:#188038"><svg viewBox="0 0 16 20"><path d="M1 1l13 10-6 1-3 6z"/></svg><span>Alexandre Nogueira</span></div>
-  <div class="cur cur-3" style="--c:#0b57d0"><svg viewBox="0 0 16 20"><path d="M1 1l13 10-6 1-3 6z"/></svg><span>Equipe JoomPulse</span></div>
-  <div class="cur cur-4" style="--c:#d01884"><svg viewBox="0 0 16 20"><path d="M1 1l13 10-6 1-3 6z"/></svg><span>Capivara anônima</span></div>
-</div>
 
 <script>
 (function () {
@@ -464,11 +449,7 @@
   /* CTA fixo some quando a ficha está na tela */
   var sticky = $("sticky");
   if ("IntersectionObserver" in window) {
-    var curs = $("cursors");
-    new IntersectionObserver(function (en) {
-      sticky.classList.toggle("hide", en[0].isIntersecting);
-      curs.classList.toggle("off", en[0].isIntersecting); /* cursores somem enquanto a pessoa preenche */
-    }, { rootMargin: "0px 0px -20% 0px" }).observe(host);
+    new IntersectionObserver(function (en) { sticky.classList.toggle("hide", en[0].isIntersecting); }, { rootMargin: "0px 0px -20% 0px" }).observe(host);
   }
 })();
 </script>
