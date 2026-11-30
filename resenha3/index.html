@@ -201,14 +201,15 @@
   .cur svg { width: 16px; height: 20px; flex: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
   .cur svg path { fill: var(--c); stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; }
   .cur span { margin-top: 14px; background: var(--c); color: #fff; font: 600 11px/1 system-ui, -apple-system, Roboto, sans-serif; padding: 4px 7px; border-radius: 4px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
-  .cur-1 { animation: c1 19s ease-in-out infinite; }
-  .cur-2 { animation: c2 23s ease-in-out infinite; }
-  .cur-3 { animation: c3 27s ease-in-out infinite; }
-  .cur-4 { animation: c4 21s ease-in-out infinite; }
-  @keyframes c1 { 0%{transform:translate(60vw,52vh)} 20%{transform:translate(40vw,64vh)} 25%{transform:translate(40vw,64vh)} 45%{transform:translate(8vw,78vh)} 62%{transform:translate(28vw,48vh)} 66%{transform:translate(28vw,48vh)} 85%{transform:translate(64vw,70vh)} 100%{transform:translate(60vw,52vh)} }
-  @keyframes c2 { 0%{transform:translate(6vw,84vh)} 22%{transform:translate(36vw,72vh)} 27%{transform:translate(36vw,72vh)} 50%{transform:translate(60vw,86vh)} 72%{transform:translate(48vw,52vh)} 76%{transform:translate(48vw,52vh)} 100%{transform:translate(6vw,84vh)} }
-  @keyframes c3 { 0%{transform:translate(80vw,44vh)} 25%{transform:translate(70vw,64vh)} 30%{transform:translate(70vw,64vh)} 55%{transform:translate(20vw,58vh)} 80%{transform:translate(56vw,80vh)} 84%{transform:translate(56vw,80vh)} 100%{transform:translate(80vw,44vh)} }
-  @keyframes c4 { 0%{transform:translate(14vw,60vh)} 30%{transform:translate(4vw,46vh)} 34%{transform:translate(4vw,46vh)} 60%{transform:translate(54vw,58vh)} 80%{transform:translate(30vw,88vh)} 100%{transform:translate(14vw,60vh)} }
+  .cur-1 { animation: c1 44s ease-in-out infinite; }
+  .cur-2 { animation: c2 52s ease-in-out infinite; }
+  .cur-3 { animation: c3 60s ease-in-out infinite; }
+  .cur-4 { animation: c4 48s ease-in-out infinite; }
+  /* calmo: deslocamentos curtos e longas pausas, como quem está lendo */
+  @keyframes c1 { 0%,18%{transform:translate(62vw,56vh)} 28%,52%{transform:translate(55vw,60vh)} 62%,86%{transform:translate(60vw,66vh)} 100%{transform:translate(62vw,56vh)} }
+  @keyframes c2 { 0%,22%{transform:translate(10vw,80vh)} 32%,58%{transform:translate(17vw,75vh)} 68%,88%{transform:translate(12vw,84vh)} 100%{transform:translate(10vw,80vh)} }
+  @keyframes c3 { 0%,20%{transform:translate(80vw,46vh)} 30%,55%{transform:translate(76vw,52vh)} 65%,88%{transform:translate(82vw,57vh)} 100%{transform:translate(80vw,46vh)} }
+  @keyframes c4 { 0%,16%{transform:translate(26vw,63vh)} 26%,50%{transform:translate(32vw,58vh)} 60%,84%{transform:translate(22vw,69vh)} 100%{transform:translate(26vw,63vh)} }
   @media (max-width: 719px) { .cur-3 { display: none; } }
   @media (prefers-reduced-motion: reduce) { .cursors { display: none; } }
 </style>
