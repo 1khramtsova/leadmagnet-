@@ -16,6 +16,14 @@ const KITS = new Set([
   "lucro-escondido",
 ]);
 
+/* Live landings hosted here instead of Tilda. Every value is copied from that
+   live's Tilda form so Make cannot tell the two apart: the hidden `page`, the
+   zero-block form id ("form" + rec id) and the Tilda project id that prefixes
+   tranid. Source: br.joompulse.com/resenha3, rec6262311103, project 10871411. */
+const LIVES = {
+  resenha3: { page: "masterclassresenha031226", formid: "form6262311103", projectid: "10871411" }, // Resenha dos Vendedores #3, 03.12.2026
+};
+
 /* Airtable choice names, byte-for-byte with Raspadinha (public/index.html). */
 const MELI_SHOPEE = [
   "Só no Mercado Livre",
@@ -59,7 +67,8 @@ module.exports = async function handler(req, res) {
   if (b.website) return res.status(200).json({ ok: true });
 
   const slug = typeof b.kit === "string" ? b.kit : "";
-  if (!KITS.has(slug)) return res.status(400).json({ ok: false, reason: "kit" });
+  const liveSlug = typeof b.live === "string" && Object.prototype.hasOwnProperty.call(LIVES, b.live) ? b.live : "";
+  if (!liveSlug && !KITS.has(slug)) return res.status(400).json({ ok: false, reason: "kit" });
 
   const payload = {
     submission_id: text(b.submission_id, 64),
@@ -99,6 +108,34 @@ module.exports = async function handler(req, res) {
   payload.event_id = payload.submission_id;
   payload.event_source_url = payload.landing_url;
 
+  const hook = process.env.LEADMAGNET_WEBHOOK_URL;
+  if (!hook) {
+    console.error("LEADMAGNET_WEBHOOK_URL is not set");
+    return res.status(503).json({ ok: false, reason: "not_configured" });
+  }
+
+  /* Live landing: send exactly what that live's Tilda form sends to the hook —
+     the same field names and values, the same Tilda extras (tranid, formid,
+     COOKIES, utm_*), urlencoded like Tilda — and nothing else. */
+  if (liveSlug) {
+    if (b.checkbox !== "yes") return res.status(400).json({ ok: false, reason: "incomplete", missing: ["checkbox"] });
+    const L = LIVES[liveSlug];
+    const t = {
+      name: payload.Name,
+      phone: "+55 " + payload.Phone,
+      email: payload.Email,
+      "meli-shopee": payload.Meli_Shopee,
+      faturamento: payload["Faturamento por mes"],
+      checkbox: "yes",
+      page: L.page,
+      tranid: L.projectid + ":" + String(Date.now()).slice(-7) + String(Math.floor(Math.random() * 1000)).padStart(3, "0"),
+      formid: L.formid,
+    };
+    if (payload.COOKIES) t.COOKIES = payload.COOKIES;
+    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) if (payload[k]) t[k] = payload[k];
+    return forward(res, hook, new URLSearchParams(t).toString(), "application/x-www-form-urlencoded; charset=UTF-8");
+  }
+
   /* The two hidden fields this route exists for. */
   payload.page = "leadmagnet";
   payload.leadmagnet = "leadmagnet-" + slug;
@@ -120,19 +157,17 @@ module.exports = async function handler(req, res) {
   payload.source = "leadmagnet-" + slug;
   payload.submitted_at = new Date().toISOString();
 
-  const hook = process.env.LEADMAGNET_WEBHOOK_URL;
-  if (!hook) {
-    console.error("LEADMAGNET_WEBHOOK_URL is not set");
-    return res.status(503).json({ ok: false, reason: "not_configured" });
-  }
+  return forward(res, hook, JSON.stringify(payload), "application/json");
+};
 
+async function forward(res, hook, body, contentType) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), DEADLINE_MS);
   try {
     const r = await fetch(hook, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      headers: { "Content-Type": contentType },
+      body,
       signal: ctrl.signal,
     });
     clearTimeout(timer);
@@ -146,4 +181,4 @@ module.exports = async function handler(req, res) {
     console.error("make unreachable:", e.name, e.message);
     return res.status(504).json({ ok: false, reason: "timeout" });
   }
-};
+}
