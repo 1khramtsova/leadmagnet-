@@ -148,6 +148,69 @@
     .page, .ruler { margin-left: 30px; }
     .cmt { position: absolute; top: -6px; right: -366px; width: 270px; margin: 0; }
   }
+
+  /* ---------- v2: mais cor, cursores, ficha em destaque ---------- */
+  :root { --ml: #ffe600; --ml-soft: #fff6a6; --green-hl: #c6f6d5; }
+  mark.ml { background: var(--ml); color: inherit; padding: 0 .08em; box-shadow: 0 .07em 0 #f2c200; }
+  mark.g { background: var(--green-hl); color: inherit; padding: 0 .06em; }
+  .share { background: var(--blue); color: #fff; box-shadow: 0 2px 6px rgba(11,87,208,.35); }
+  .avatars img { width: 32px; height: 32px; }
+  h2 { font-size: 23px; }
+  .person img { width: 72px; height: 72px; border: 3px solid #fff; object-fit: cover; }
+  .person img.ring-g { box-shadow: 0 0 0 3px #188038; }
+  .person img.ring-o { box-shadow: 0 0 0 3px #e8710a; }
+  .person { grid-template-columns: 72px 1fr; gap: 16px; align-items: center; }
+  .tbl th { background: var(--ml); }
+  .tbl td:first-child { background: #fffbd6; }
+  .box { border-color: var(--blue); border-radius: 4px; }
+  .mid-cta { margin: 18px 0 6px; }
+  .mid-cta .btn { width: auto; padding: 14px 26px; }
+
+  /* ficha: painel amarelo */
+  .panel { margin-top: 36px; background: var(--ml-soft); border: 2px solid #1f1f1f; border-radius: 14px; padding: 20px 16px 22px; box-shadow: 6px 6px 0 var(--ml); }
+  .panel h2 { margin: 0 0 4px; scroll-margin-top: 130px; }
+  .panel-sub { margin: 0 0 14px !important; font-size: 16px; color: var(--muted); }
+  .panel .ficha { border: 2px solid #1f1f1f; border-radius: 10px; overflow: hidden; background: #fff; }
+  .panel .row { border-bottom: 2px solid #1f1f1f; }
+  .panel .row:last-of-type { border-bottom: 0; }
+  .panel .row label { background: var(--ml); border-bottom: 1px solid rgba(0,0,0,.12); color: #1f1f1f; }
+  .panel .btn { min-height: 58px; font-size: 18px; box-shadow: 0 4px 0 #062e6f; }
+  .panel .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #062e6f; }
+  .panel .cb { color: #1f1f1f; margin-top: 14px; }
+
+  /* mesa: no celular, uma coluna (não parte a tela em duas) */
+  @media (max-width: 599px) {
+    .tbl thead { display: none; }
+    .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
+    .tbl tr { border: 2px solid #1f1f1f; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+    .tbl td { border: 0; }
+    .tbl td:first-child { width: 100%; background: var(--ml); padding: 8px 12px; }
+    .tbl td + td { padding: 10px 12px 12px; }
+  }
+  @media (min-width: 720px) {
+    .panel { padding: 28px 28px 30px; margin-left: -8px; margin-right: -8px; }
+    .panel .row label { border-bottom: 0; border-right: 2px solid #1f1f1f; }
+    .panel .btn { width: 100%; }
+    .person { align-items: start; }
+  }
+
+  /* cursores andando pela tela */
+  .cursors { position: fixed; inset: 0; z-index: 15; pointer-events: none; overflow: hidden; transition: opacity .3s; }
+  .cursors.off { opacity: 0; }
+  .cur { position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; gap: 2px; will-change: transform; }
+  .cur svg { width: 16px; height: 20px; flex: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+  .cur svg path { fill: var(--c); stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; }
+  .cur span { margin-top: 14px; background: var(--c); color: #fff; font: 600 11px/1 system-ui, -apple-system, Roboto, sans-serif; padding: 4px 7px; border-radius: 4px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  .cur-1 { animation: c1 19s ease-in-out infinite; }
+  .cur-2 { animation: c2 23s ease-in-out infinite; }
+  .cur-3 { animation: c3 27s ease-in-out infinite; }
+  .cur-4 { animation: c4 21s ease-in-out infinite; }
+  @keyframes c1 { 0%{transform:translate(60vw,52vh)} 20%{transform:translate(40vw,64vh)} 25%{transform:translate(40vw,64vh)} 45%{transform:translate(8vw,78vh)} 62%{transform:translate(28vw,48vh)} 66%{transform:translate(28vw,48vh)} 85%{transform:translate(64vw,70vh)} 100%{transform:translate(60vw,52vh)} }
+  @keyframes c2 { 0%{transform:translate(6vw,84vh)} 22%{transform:translate(36vw,72vh)} 27%{transform:translate(36vw,72vh)} 50%{transform:translate(60vw,86vh)} 72%{transform:translate(48vw,52vh)} 76%{transform:translate(48vw,52vh)} 100%{transform:translate(6vw,84vh)} }
+  @keyframes c3 { 0%{transform:translate(80vw,44vh)} 25%{transform:translate(70vw,64vh)} 30%{transform:translate(70vw,64vh)} 55%{transform:translate(20vw,58vh)} 80%{transform:translate(56vw,80vh)} 84%{transform:translate(56vw,80vh)} 100%{transform:translate(80vw,44vh)} }
+  @keyframes c4 { 0%{transform:translate(14vw,60vh)} 30%{transform:translate(4vw,46vh)} 34%{transform:translate(4vw,46vh)} 60%{transform:translate(54vw,58vh)} 80%{transform:translate(30vw,88vh)} 100%{transform:translate(14vw,60vh)} }
+  @media (max-width: 719px) { .cur-3 { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .cursors { display: none; } }
 </style>
 </head>
 <body>
@@ -167,8 +230,8 @@
     </div>
     <div class="right">
       <div class="avatars" title="Alexandre Nogueira e Nathan Ritter estão neste documento">
-        <img src="assets/nogueira.jpg" alt="Alexandre Nogueira" width="30" height="30">
-        <img src="assets/nathan.jpg" alt="Nathan Ritter" width="30" height="30">
+        <img src="/resenha3/assets/nogueira.jpg" alt="Alexandre Nogueira" width="30" height="30">
+        <img src="/resenha3/assets/nathan.jpg" alt="Nathan Ritter" width="30" height="30">
       </div>
       <a class="share" href="#ficha">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
@@ -209,11 +272,10 @@
 
       <div class="kicker"><img src="/shared/logo.svg" alt="JoomPulse"> apresenta · live online e gratuita</div>
 
-      <h1 class="d-title">Você vende no Mercado Livre?</h1>
+      <h1 class="d-title">Você vende no<br><mark class="ml">Mercado Livre</mark>?</h1>
       <p class="d-sub">Então este documento é pra você. Leva 1 minuto pra ler.</p>
-      <p class="typing" aria-hidden="true"><span class="caret" data-name="Nathan Ritter"></span></p>
 
-      <h2>O que é</h2>
+      <h2>📌 O que é</h2>
       <div class="anch">
         <p>Na <mark class="c">quinta-feira, 3 de dezembro, às 19h</mark> (horário de Brasília), Alexandre Nogueira e Nathan Ritter sentam juntos ao vivo pra uma resenha: uma conversa sem filtro sobre o que vai fazer um seller crescer em 2027.</p>
         <aside class="cmt" aria-label="Comentário">
@@ -221,21 +283,21 @@
           Coloca na agenda: quinta, 3/12, 19h. É online, de onde você estiver.
         </aside>
       </div>
-      <p>É online e é grátis. Vale pra quem vende no Mercado Livre, na Shopee ou nos dois.</p>
+      <p>É <mark class="g">online e é grátis</mark>. Vale pra quem vende no Mercado Livre, na Shopee ou nos dois.</p>
 
-      <h2>Com quem</h2>
+      <h2>🎙️ Com quem</h2>
       <div class="people">
         <div class="person">
-          <img src="assets/nogueira.jpg" alt="" width="56" height="56">
+          <img class="ring-g" src="/resenha3/assets/nogueira.jpg" alt="Alexandre Nogueira" width="72" height="72">
           <div><b>Alexandre Nogueira</b>Consultor nº 1 do Mercado Livre em 2025.</div>
         </div>
         <div class="person">
-          <img src="assets/nathan.jpg" alt="" width="56" height="56">
-          <div><b>Nathan Ritter</b>Na Ultra Diagnóstico da JoomPulse, ele e Antonio Antunes levaram uma conta nova do zero a R$ 626 mil por mês, com 2 produtos.</div>
+          <img class="ring-o" src="/resenha3/assets/nathan.jpg" alt="Nathan Ritter" width="72" height="72">
+          <div><b>Nathan Ritter</b>Na Ultra Diagnóstico da JoomPulse, ele e Antonio Antunes levaram uma conta nova <mark class="ml">do zero a R$ 626 mil por mês</mark>, com 2 produtos.</div>
         </div>
       </div>
 
-      <h2>O que vai estar na mesa</h2>
+      <h2>🗂️ O que vai estar na mesa</h2>
       <table class="tbl">
         <thead><tr><th>Assunto</th><th>O que você leva da conversa</th></tr></thead>
         <tbody>
@@ -245,8 +307,9 @@
           <tr><td>Erros que custam caro</td><td>O que parar de fazer antes de entrar em 2027.</td></tr>
         </tbody>
       </table>
+      <p class="mid-cta"><a class="btn" href="#ficha">Quero participar ↓</a></p>
 
-      <h2>Como funciona</h2>
+      <h2>✅ Como funciona</h2>
       <div class="anch">
         <ul class="check">
           <li><span class="box"></span><span><b>1.</b> Você preenche a ficha aqui embaixo. Leva 30 segundos.</span></li>
@@ -259,8 +322,9 @@
         </aside>
       </div>
 
-      <h2 id="ficha">Ficha de inscrição</h2>
-      <div id="ficha-host">
+      <div id="ficha-host" class="panel">
+        <h2 id="ficha">📝 Ficha de inscrição</h2>
+        <p class="panel-sub">Leva 30 segundos. Depois você entra direto no grupo da live.</p>
         <form id="ficha-form" novalidate>
           <div class="ficha">
             <!-- Campos, valores e textos copiados 1:1 da forma Tilda de br.joompulse.com/resenha3 (rec6262311103) -->
@@ -302,6 +366,14 @@
 </main>
 
 <div class="sticky" id="sticky"><a class="btn" href="#ficha">Garantir minha vaga grátis</a></div>
+
+<!-- cursores de quem está no documento: decorativos, não pegam clique -->
+<div class="cursors" id="cursors" aria-hidden="true">
+  <div class="cur cur-1" style="--c:#e8710a"><svg viewBox="0 0 16 20"><path d="M1 1l13 10-6 1-3 6z"/></svg><span>Nathan Ritter</span></div>
+  <div class="cur cur-2" style="--c:#188038"><svg viewBox="0 0 16 20"><path d="M1 1l13 10-6 1-3 6z"/></svg><span>Alexandre Nogueira</span></div>
+  <div class="cur cur-3" style="--c:#0b57d0"><svg viewBox="0 0 16 20"><path d="M1 1l13 10-6 1-3 6z"/></svg><span>Equipe JoomPulse</span></div>
+  <div class="cur cur-4" style="--c:#d01884"><svg viewBox="0 0 16 20"><path d="M1 1l13 10-6 1-3 6z"/></svg><span>Capivara anônima</span></div>
+</div>
 
 <script>
 (function () {
@@ -391,7 +463,11 @@
   /* CTA fixo some quando a ficha está na tela */
   var sticky = $("sticky");
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (en) { sticky.classList.toggle("hide", en[0].isIntersecting); }, { rootMargin: "0px 0px -20% 0px" }).observe(host);
+    var curs = $("cursors");
+    new IntersectionObserver(function (en) {
+      sticky.classList.toggle("hide", en[0].isIntersecting);
+      curs.classList.toggle("off", en[0].isIntersecting); /* cursores somem enquanto a pessoa preenche */
+    }, { rootMargin: "0px 0px -20% 0px" }).observe(host);
   }
 })();
 </script>
