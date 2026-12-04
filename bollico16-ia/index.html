@@ -14,8 +14,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #0b0b0c; --mute: #6b6b70; --soft: #9a9aa0; --line: #ececee; --card: #f5f5f6; --card2: #fafafa;
-    --y: #ffe600; --navy: #2d3277; --orange: #ee4d2d; --ok: #16a34a; --okbg: #e9f8ee; --bad: #dc2626; --badbg: #fdecec; --chg: #b45309; --chgbg: #fff4dc;
+    --ink: #0b0b0c; --mute: #6b6b70; --soft: #6f6f76; --line: #ececee; --card: #f5f5f6; --card2: #fafafa;
+    --y: #ffe600; --navy: #2d3277; --orange: #ee4d2d; --ok: #157a3a; --okbg: #e9f8ee; --bad: #b91c1c; --badbg: #fdecec; --chg: #b45309; --chgbg: #fff4dc;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -45,7 +45,7 @@
   .stack span + span { margin-left: -8px; }
   .stack img { width: 100%; height: 100%; object-fit: cover; }
   .stack .lg img { width: 82%; height: auto; object-fit: contain; }
-  h1 { font: 700 clamp(36px, 9.6vw, 68px)/1.02 "Inter Tight", sans-serif; letter-spacing: -.045em; margin: 0 auto 16px; max-width: 15ch; text-wrap: balance; }
+  h1 { font: 700 clamp(34px, 9vw, 60px)/1.04 "Inter Tight", sans-serif; letter-spacing: -.045em; margin: 0 auto 16px; max-width: 15ch; text-wrap: balance; }
   .sub { font-size: clamp(17px, 4.4vw, 20px); line-height: 1.45; color: #3b3b40; margin: 0 auto 26px; max-width: 34ch; }
 
   /* prompt box */
@@ -54,7 +54,7 @@
   .p-top .src { display: flex; align-items: center; gap: 8px; font-weight: 500; }
   .p-top .src img { height: 20px; width: auto; }
   .p-top .live { display: inline-flex; align-items: center; gap: 6px; background: #fff; border-radius: 999px; padding: 6px 11px; font-size: 13px; font-weight: 600; box-shadow: 0 0 0 1px var(--line); white-space: nowrap; }
-  .p-top .live i { width: 7px; height: 7px; border-radius: 50%; background: #ef4444; animation: pulse 1.4s infinite; }
+  .p-top .live i { width: 7px; height: 7px; border-radius: 50%; background: #ef4444; }
   @keyframes pulse { 50% { opacity: .3; } }
   .p-box { background: #fff; border-radius: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 0 0 1px var(--line); padding: 16px 14px 12px; }
   .p-text { min-height: 78px; font-size: 17px; line-height: 1.45; color: var(--ink); }
@@ -70,12 +70,15 @@
   .hero-cta { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 14px; color: var(--mute); }
   .meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .ic { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .st .ic { width: 13px; height: 13px; stroke-width: 2.6; }
+  .copy .ic { width: 15px; height: 15px; }
 
   /* section heads */
   section { padding: 64px 0 0; }
   .eyebrow { display: inline-block; font: 600 13px/1 "Inter Tight", sans-serif; color: #3b3b40; background: var(--card); padding: 8px 12px; border-radius: 999px; margin-bottom: 14px; }
   .sh { text-align: center; margin-bottom: 26px; }
-  h2 { font: 700 clamp(30px, 7.6vw, 48px)/1.05 "Inter Tight", sans-serif; letter-spacing: -.04em; margin: 0 auto 12px; max-width: 18ch; text-wrap: balance; }
+  h2 { font: 700 clamp(26px, 6.6vw, 44px)/1.08 "Inter Tight", sans-serif; letter-spacing: -.04em; margin: 0 auto 12px; max-width: 18ch; text-wrap: balance; }
   .sh p { color: var(--mute); margin: 0 auto; max-width: 40ch; font-size: 16px; }
 
   /* result card */
@@ -104,6 +107,13 @@
   .dots i:nth-child(2) { animation-delay: .2s; } .dots i:nth-child(3) { animation-delay: .4s; }
   @keyframes dot { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
   .note { text-align: center; font-size: 13px; color: var(--soft); margin: 14px 0 0; }
+  @media (max-width: 520px) {
+    .board { padding: 10px; border-radius: 22px; }
+    .tbl th, .tbl td { padding-left: 10px; padding-right: 10px; }
+    .tbl td.q { width: 40px; }
+    .st { padding: 6px 8px; font-size: 12.5px; gap: 4px; }
+  }
+  @media (min-width: 900px) { h1 { max-width: 19ch; } }
 
   /* logos grid */
   .logos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -206,10 +216,6 @@
 <header class="hero">
   <div class="wrap">
     <div class="hlogos"><img class="ml" src="/bollico16/assets/ml-emblem.png" alt="Mercado Livre"><span class="x">+</span><img class="sp" src="/bollico16/assets/shopee-bag-solid.png" alt="Shopee"></div>
-    <div class="proof">
-      <div class="stack"><span><img src="/bollico16/assets/gabriel.jpg" alt=""></span></div>
-      Live gratuita · quarta, 9/12 · 19h
-    </div>
     <h1>Para quem já vende no Mercado Livre e vai repor estoque para janeiro</h1>
     <p class="sub">Ao vivo: a IA monta um pedido de estoque para janeiro e Gabriel Bollico corrige na sua frente.</p>
 
@@ -232,7 +238,7 @@
 
     <div class="hero-cta">
       <a class="pill lg" href="#ficha">Garantir minha vaga grátis</a>
-      <div class="meta"><span>📅 Quarta, 9/12</span><span>🕖 19h (Brasília)</span><span>💻 Online e grátis</span></div>
+      <div class="meta"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Quarta, 9/12</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>19h (Brasília)</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg>Online e grátis</span></div>
     </div>
   </div>
 </header>
@@ -240,7 +246,6 @@
 <section>
   <div class="wrap">
     <div class="sh">
-      <span class="eyebrow">O que acontece na live</span>
       <h2>A IA monta o pedido. Gabriel Bollico revisa.</h2>
       <p>Linha por linha: o que aprova, o que corta e o que mudaria.</p>
     </div>
@@ -252,10 +257,10 @@
         </div>
         <table class="tbl">
           <tr><th>Produto</th><th>Qtd</th><th style="text-align:right">Revisão</th></tr>
-          <tr><td>Ventilador 40 cm</td><td class="q">240</td><td class="r"><span class="st ok">✓ Aprova</span></td></tr>
-          <tr class="cut"><td>Boia inflável</td><td class="q">180</td><td class="r"><span class="st no">✕ Corta</span></td></tr>
-          <tr><td>Mochila escolar</td><td class="q">300</td><td class="r"><span class="st ch">↻ Mudaria</span></td></tr>
-          <tr><td>Garrafa térmica</td><td class="q">150</td><td class="r"><span class="st ok">✓ Aprova</span></td></tr>
+          <tr><td>Ventilador 40 cm</td><td class="q">240</td><td class="r"><span class="st ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aprova</span></td></tr>
+          <tr class="cut"><td>Boia inflável</td><td class="q">180</td><td class="r"><span class="st no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>Corta</span></td></tr>
+          <tr><td>Mochila escolar</td><td class="q">300</td><td class="r"><span class="st ch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/></svg>Mudaria</span></td></tr>
+          <tr><td>Garrafa térmica</td><td class="q">150</td><td class="r"><span class="st ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aprova</span></td></tr>
         </table>
         <div class="rev"><img src="/bollico16/assets/gabriel.jpg" alt=""><span><b>Gabriel Bollico</b> está revisando<span class="dots"><i></i><i></i><i></i></span></span></div>
       </div>
@@ -267,7 +272,6 @@
 <section>
   <div class="wrap">
     <div class="sh">
-      <span class="eyebrow">Com os números de</span>
       <h2>Mercado Livre e Shopee</h2>
     </div>
     <div class="logos">
@@ -280,7 +284,6 @@
 <section>
   <div class="wrap">
     <div class="sh">
-      <span class="eyebrow">Como funciona</span>
       <h2>Do pedido da IA ao prompt na sua loja</h2>
     </div>
     <div class="steps">
@@ -290,14 +293,14 @@
       </div>
       <div class="sc">
         <div class="vis"><div class="mini">
-          <div class="chip"><span>Linha 1</span><span class="st ok">✓ Aprova</span></div>
-          <div class="chip"><span>Linha 2</span><span class="st no">✕ Corta</span></div>
-          <div class="chip"><span>Linha 3</span><span class="st ch">↻ Mudaria</span></div>
+          <div class="chip"><span>Linha 1</span><span class="st ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aprova</span></div>
+          <div class="chip"><span>Linha 2</span><span class="st no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>Corta</span></div>
+          <div class="chip"><span>Linha 3</span><span class="st ch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/></svg>Mudaria</span></div>
         </div></div>
         <div class="txt"><h3>Gabriel Bollico corrige</h3><p>Gabriel Bollico revisa linha por linha: o que aprova, o que corta e o que mudaria.</p></div>
       </div>
       <div class="sc">
-        <div class="vis"><div style="text-align:center"><div class="chip" style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px">prompt_pedido_janeiro.txt</div><span class="copy">⧉ Copiar prompt</span></div></div>
+        <div class="vis"><div style="text-align:center"><div class="chip" style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px">prompt_pedido_janeiro.txt</div><span class="copy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copiar prompt</span></div></div>
         <div class="txt"><h3>Você leva o prompt</h3><p>Você leva o prompt para fazer o mesmo na sua loja.</p></div>
       </div>
     </div>
@@ -307,7 +310,6 @@
 <section>
   <div class="wrap">
     <div class="sh">
-      <span class="eyebrow">Quem corrige</span>
       <h2>Gabriel Bollico</h2>
     </div>
     <div class="spk">
@@ -331,9 +333,8 @@
 <section class="form-sec" id="ficha-host">
   <div class="wrap fwrap">
     <div class="sh">
-      <span class="eyebrow">Live gratuita · quarta, 9/12 · 19h</span>
       <h2 id="ficha">Garanta sua vaga</h2>
-      <p>Leva 30 segundos. O link da live chega no seu WhatsApp.</p>
+      <p>Quarta, 9/12, às 19h. Online e grátis. Leva 30 segundos, e o link da live chega no seu WhatsApp.</p>
     </div>
     <div class="count" data-countdown>
       <div><b data-d>00</b><small>dias</small></div>
@@ -371,7 +372,7 @@
         <p class="after">Depois da inscrição, o link da live chega no seu WhatsApp.</p>
       </form>
       <div id="done" hidden>
-        <div class="ok">✓</div>
+        <div class="ok"><svg class="ic" style="width:28px;height:28px;stroke-width:2.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
         <h3>Vaga garantida</h3>
         <p>Quarta, 9/12, às 19h. O link da live chega no seu WhatsApp.</p>
         <a class="pill lg" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Live%3A%20pedido%20de%20estoque%20para%20janeiro%20com%20Gabriel%20Bollico&dates=20261209T220000Z/20261209T233000Z&details=Ao%20vivo%3A%20a%20IA%20monta%20um%20pedido%20de%20estoque%20para%20janeiro%20e%20Gabriel%20Bollico%20corrige.%20O%20link%20chega%20no%20WhatsApp.">Adicionar à agenda</a>
