@@ -25,6 +25,8 @@ const LIVES = {
   // Live Gabriel Bollico, 09.12.2026 (/bollico16, /bollico16-ia, /bollico16-doc):
   // the Resenha form with only `page` changed (Karolina, 04.12).
   live091226: { page: "live091226", formid: "form6262311103", projectid: "10871411" },
+  // Live Thiago Franco, 17.12.2026 (/franco1712, /franco1712-vaga, /franco1712-equipe): same form, page live171226.
+  live171226: { page: "live171226", formid: "form6262311103", projectid: "10871411" },
 };
 
 /* Airtable choice names, byte-for-byte with Raspadinha (public/index.html). */
