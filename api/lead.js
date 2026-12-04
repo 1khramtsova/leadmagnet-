@@ -22,6 +22,9 @@ const KITS = new Set([
    tranid. Source: br.joompulse.com/resenha3, rec6262311103, project 10871411. */
 const LIVES = {
   resenha3: { page: "masterclassresenha031226", formid: "form6262311103", projectid: "10871411" }, // Resenha dos Vendedores #3, 03.12.2026
+  // Live Gabriel Bollico, 09.12.2026 (/bollico16, /bollico16-ia, /bollico16-doc):
+  // the Resenha form with only `page` changed (Karolina, 04.12).
+  live091226: { page: "live091226", formid: "form6262311103", projectid: "10871411" },
 };
 
 /* Airtable choice names, byte-for-byte with Raspadinha (public/index.html). */

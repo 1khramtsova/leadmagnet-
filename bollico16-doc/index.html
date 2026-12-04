@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script src="/shared/jp-track.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedido de estoque para janeiro · live com Gabriel Bollico · 9/12, 19h · JoomPulse</title>
+<meta name="description" content="Para quem já vende no Mercado Livre e vai repor estoque para janeiro. Ao vivo: a IA monta um pedido de estoque e Gabriel Bollico corrige na sua frente.">
+<meta property="og:title" content="Para quem já vende no Mercado Livre e vai repor estoque para janeiro">
+<meta property="og:description" content="Ao vivo: a IA monta um pedido de estoque para janeiro e Gabriel Bollico corrige na sua frente. Quarta, 9/12, 19h. Grátis.">
+<meta name="theme-color" content="#f9fbfd">
+<style>
+  :root {
+    --chrome: #f9fbfd; --toolbar: #edf2fa; --ink: #1f1f1f; --muted: #444746; --soft: #747775;
+    --line: #c4c7c5; --hair: #e1e3e1; --link: #1155cc; --blue: #0b57d0; --pill: #c2e7ff;
+    --hl: #fde293; --hl-soft: #fef0c3; --page: #ffffff; --ok: #146c2e; --bad: #b3261e;
+    --nathan: #e8710a; --nogueira: #188038;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--chrome); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  a { color: var(--link); }
+  svg { display: block; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
+
+  /* ---------- chrome ---------- */
+  .chrome { position: sticky; top: 0; z-index: 20; background: var(--chrome); }
+  .bar1 { display: flex; align-items: center; gap: 10px; padding: 8px 16px 4px; min-height: 56px; }
+  .app { height: 26px; width: auto; flex: none; }
+  .docmeta { min-width: 0; flex: 1; }
+  .title-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .doc-title { font-size: 18px; line-height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; border-radius: 4px; }
+  .title-row svg { flex: none; color: var(--muted); display: none; }
+  @media (min-width: 720px) { .title-row svg { display: block; } }
+  @media (max-width: 400px) { .avatars img + img { display: none; } }
+  .menu { display: none; gap: 2px; font-size: 14px; color: var(--ink); align-items: center; }
+  .menu span { padding: 2px 7px; border-radius: 4px; }
+  .menu .edit { color: var(--soft); text-decoration: underline; margin-left: 8px; }
+  .right { display: flex; align-items: center; gap: 10px; flex: none; }
+  .avatars { display: flex; }
+  .avatars img { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--nogueira); background: #fff; }
+  .avatars img + img { margin-left: -8px; border-color: var(--nathan); }
+  .share { display: inline-flex; align-items: center; gap: 8px; background: var(--pill); color: #001d35; text-decoration: none; font-weight: 600; font-size: 14px; padding: 9px 16px; border-radius: 999px; white-space: nowrap; }
+  .share svg { width: 16px; height: 16px; }
+  .toolbar { display: flex; align-items: center; gap: 2px; margin: 4px 12px 8px; padding: 4px 8px; background: var(--toolbar); border-radius: 24px; overflow-x: auto; scrollbar-width: none; color: var(--muted); font-size: 14px; }
+  .toolbar::-webkit-scrollbar { display: none; }
+  .tb { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 4px; border-radius: 4px; }
+  .tb.txt { padding: 0 8px; gap: 6px; }
+  .tb b, .tb i, .tb u { font-family: Arial, sans-serif; font-size: 15px; color: var(--ink); }
+  .sep { flex: none; width: 1px; height: 20px; background: var(--line); margin: 0 6px; }
+  .ruler { display: none; }
+
+  /* ---------- page ---------- */
+  .canvas { padding: 0 0 96px; }
+  .page { background: var(--page); margin: 0 8px; padding: 28px 20px 40px; border: 1px solid var(--hair); font-family: Arial, Helvetica, sans-serif; font-size: 17px; line-height: 1.55; position: relative; }
+  .page p { margin: 0 0 14px; }
+  .kicker { font-size: 13px; color: var(--soft); display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+  .kicker img { height: 18px; width: auto; }
+  h1.d-title { font-size: 34px; line-height: 1.15; font-weight: 700; margin: 0 0 10px; letter-spacing: -0.2px; }
+  .d-sub { font-size: 20px; color: var(--muted); margin: 0 0 4px; }
+  .page p.typing { margin: 0 0 6px; padding-top: 18px; height: 46px; }
+  h2 { font-size: 22px; line-height: 1.3; font-weight: 700; margin: 34px 0 12px; }
+  mark.c { background: var(--hl-soft); color: inherit; padding: 0 1px; border-bottom: 2px solid var(--hl); }
+
+  /* colaborador digitando */
+  .caret { position: relative; display: inline-block; width: 2px; height: 1.15em; background: var(--nathan); vertical-align: -0.2em; margin-left: 2px; animation: blink 1.1s steps(1) infinite; }
+  .caret::before { content: attr(data-name); position: absolute; left: -1px; bottom: 100%; background: var(--nathan); color: #fff; font: 600 11px/1 system-ui, sans-serif; padding: 3px 5px; border-radius: 3px 3px 3px 0; white-space: nowrap; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* comentários: inline no celular, na margem no desktop */
+  .anch { position: relative; }
+  .cmt { display: block; margin: 4px 0 18px; padding: 12px 14px; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15); font: 14px/1.45 system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); }
+  .cmt-h { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .cmt-h .jp { width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 1px solid var(--hair); display: grid; place-items: center; overflow: hidden; flex: none; }
+  .cmt-h .jp img { width: 24px; height: auto; }
+  .cmt-h b { font-weight: 600; font-size: 14px; }
+  .cmt-h small { display: block; color: var(--soft); font-size: 12px; }
+
+  /* quem */
+  .people { display: grid; gap: 14px; margin: 6px 0 8px; }
+  .person { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: start; }
+  .person img { width: 56px; height: 56px; border-radius: 50%; }
+  .person b { display: block; }
+
+  /* tabela da pauta */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 16px; margin: 4px 0 8px; }
+  .tbl th, .tbl td { border: 1px solid #000; padding: 8px 10px; vertical-align: top; text-align: left; }
+  .tbl th { background: #f3f3f3; font-weight: 700; }
+  .tbl td:first-child { font-weight: 700; width: 38%; }
+
+  /* checklist */
+  .check { list-style: none; padding: 0; margin: 6px 0 8px; }
+  .check li { display: grid; grid-template-columns: 26px 1fr; gap: 6px; margin-bottom: 10px; }
+  .box { width: 18px; height: 18px; border: 2px solid var(--muted); border-radius: 3px; margin-top: 4px; }
+
+  /* ficha */
+  .ficha { border: 1px solid #000; margin: 6px 0 0; }
+  .row { border-bottom: 1px solid #000; }
+  .row:last-of-type { border-bottom: 0; }
+  .row label { display: block; background: #f3f3f3; font-weight: 700; font-size: 15px; padding: 8px 12px 6px; border-bottom: 1px solid var(--hair); }
+  .row input, .row select { display: block; width: 100%; border: 0; border-radius: 0; background: #fff; font: 17px/1.4 Arial, sans-serif; color: var(--ink); padding: 12px; min-height: 48px; -webkit-appearance: none; appearance: none; }
+  .row select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 21px, calc(100% - 13px) 21px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+  .row input:focus, .row select:focus { outline: 2px solid var(--blue); outline-offset: -2px; }
+  .row .err { display: none; color: var(--bad); font: 13px/1.3 system-ui, sans-serif; padding: 0 12px 8px; }
+  .row.bad .err { display: block; }
+  .row.bad label { color: var(--bad); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .ph { position: relative; }
+  .ph .cc { position: absolute; left: 12px; top: 0; height: 48px; display: flex; align-items: center; font: 17px/1 Arial, sans-serif; color: var(--muted); pointer-events: none; }
+  .ph input { padding-left: 84px; }
+  .cb { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font: 14px/1.45 system-ui, sans-serif; color: var(--muted); margin-bottom: 4px; cursor: pointer; }
+  .cb input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--blue); }
+  .cb-err { display: none; color: var(--bad); font: 13px/1.3 system-ui, sans-serif; margin: 0 0 8px 32px; }
+  .cb.bad + .cb-err { display: block; }
+  .send .btn { margin-top: 14px; }
+  .send { margin-top: 18px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: 0; border-radius: 999px; background: var(--blue); color: #fff; font: 600 17px/1 system-ui, -apple-system, Roboto, sans-serif; padding: 16px 24px; cursor: pointer; text-decoration: none; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn[disabled] { opacity: .6; cursor: progress; }
+  .fine { font-size: 13px; color: var(--soft); margin-top: 10px; font-family: system-ui, sans-serif; }
+  .status { color: var(--bad); font: 14px/1.4 system-ui, sans-serif; margin-top: 10px; min-height: 1em; }
+  .done { border: 1px solid #000; padding: 18px 16px; }
+  .done h3 { margin: 0 0 8px; font-size: 22px; }
+  .done .btn { margin-top: 12px; background: #fff; color: var(--blue); border: 1px solid var(--line); }
+  .foot { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--hair); font: 13px/1.5 system-ui, sans-serif; color: var(--soft); }
+
+  /* CTA fixo no celular */
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(249,251,253,.96); border-top: 1px solid var(--hair); transition: transform .2s; }
+  .sticky.hide { transform: translateY(110%); }
+
+  @media (min-width: 720px) {
+    .menu { display: flex; }
+    .page { width: 760px; margin: 0 auto; padding: 72px 80px 64px; box-shadow: 0 1px 3px rgba(60,64,67,.15); border: 0; }
+    h1.d-title { font-size: 42px; }
+    .people { grid-template-columns: 1fr 1fr; }
+    .row { display: grid; grid-template-columns: 220px 1fr; }
+    .row label { border-bottom: 0; border-right: 1px solid #000; padding: 13px 12px; }
+    .row .err { grid-column: 2; }
+    .btn { width: auto; }
+    .sticky { display: none; }
+    .canvas { padding-bottom: 64px; }
+  }
+  @media (min-width: 1180px) {
+    .ruler { display: block; width: 760px; height: 22px; margin: 0 auto 6px; background:
+      repeating-linear-gradient(90deg, transparent 0 18px, var(--line) 18px 19px) 80px 14px / 600px 8px no-repeat,
+      linear-gradient(#fff, #fff) 80px 0 / 600px 22px no-repeat; }
+    .canvas-in { width: 1100px; margin: 0 auto; }
+    .page, .ruler { margin-left: 30px; }
+    .cmt { position: absolute; top: -6px; right: -366px; width: 270px; margin: 0; }
+  }
+
+  /* ---------- v2: mais cor, cursores, ficha em destaque ---------- */
+  :root { --ml: #ffe600; --ml-soft: #fff6a6; --green-hl: #c6f6d5; }
+  mark.ml { background: var(--ml); color: inherit; padding: 0 .08em; box-shadow: 0 .07em 0 #f2c200; }
+  mark.g { background: var(--green-hl); color: inherit; padding: 0 .06em; }
+  .share { background: var(--blue); color: #fff; box-shadow: 0 2px 6px rgba(11,87,208,.35); }
+  .avatars img { width: 32px; height: 32px; }
+  h2 { font-size: 23px; }
+  .person img { width: 72px; height: 72px; border: 3px solid #fff; object-fit: cover; }
+  .person img.ring-g { box-shadow: 0 0 0 3px #188038; }
+  .person img.ring-o { box-shadow: 0 0 0 3px #e8710a; }
+  .person { grid-template-columns: 72px 1fr; gap: 16px; align-items: center; }
+  .tbl th { background: var(--ml); }
+  .tbl td:first-child { background: #fffbd6; }
+  .box { border-color: var(--blue); border-radius: 4px; }
+  .mid-cta { margin: 18px 0 6px; }
+  .mid-cta .btn { width: auto; padding: 14px 26px; }
+
+  /* ficha: painel amarelo */
+  .panel { margin-top: 36px; background: var(--ml-soft); border: 2px solid #1f1f1f; border-radius: 14px; padding: 20px 16px 22px; box-shadow: 6px 6px 0 var(--ml); }
+  .panel h2 { margin: 0 0 4px; scroll-margin-top: 130px; }
+  .panel-sub { margin: 0 0 14px !important; font-size: 16px; color: var(--muted); }
+  .panel .ficha { border: 2px solid #1f1f1f; border-radius: 10px; overflow: hidden; background: #fff; }
+  .panel .row { border-bottom: 2px solid #1f1f1f; }
+  .panel .row:last-of-type { border-bottom: 0; }
+  .panel .row label { background: var(--ml); border-bottom: 1px solid rgba(0,0,0,.12); color: #1f1f1f; }
+  .panel .btn { min-height: 58px; font-size: 18px; box-shadow: 0 4px 0 #062e6f; }
+  .panel .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #062e6f; }
+  .panel .cb { color: #1f1f1f; margin-top: 14px; }
+
+  /* mesa: no celular, uma coluna (não parte a tela em duas) */
+  @media (max-width: 599px) {
+    .tbl thead { display: none; }
+    .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
+    .tbl tr { border: 2px solid #1f1f1f; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+    .tbl td { border: 0; }
+    .tbl td:first-child { width: 100%; background: var(--ml); padding: 8px 12px; }
+    .tbl td + td { padding: 10px 12px 12px; }
+  }
+  @media (min-width: 720px) {
+    .panel { padding: 28px 28px 30px; margin-left: -8px; margin-right: -8px; }
+    .panel .row label { border-bottom: 0; border-right: 2px solid #1f1f1f; }
+    .panel .btn { width: 100%; }
+    .person { align-items: start; }
+  }
+
+  /* dois cursores parados ao lado dos títulos curtos, mexendo de leve */
+  h2.has-cur { position: relative; }
+  .cur { position: absolute; right: 4%; top: 2px; display: flex; align-items: flex-start; gap: 2px; pointer-events: none; }
+  .cur svg { width: 16px; height: 20px; flex: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+  .cur svg path { fill: var(--c); stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; }
+  .cur > span { margin-top: 14px; background: var(--c); color: #fff; font: 600 11px/1 system-ui, -apple-system, Roboto, sans-serif; padding: 4px 7px; border-radius: 4px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  .cur-a { animation: wig-a 3.6s ease-in-out infinite; }
+  .cur-b { right: 10%; animation: wig-b 4.4s ease-in-out infinite; }
+  @keyframes wig-a { 0%,100%{transform:translate(0,0)} 25%{transform:translate(4px,-2px)} 50%{transform:translate(1px,3px)} 75%{transform:translate(-3px,1px)} }
+  @keyframes wig-b { 0%,100%{transform:translate(0,0)} 30%{transform:translate(-3px,2px)} 55%{transform:translate(3px,-2px)} 80%{transform:translate(1px,2px)} }
+
+  /* ---------- bollico16-doc: capa, chips, modo sugestão ---------- */
+  :root { --gab: #c5221f; --gab-soft: #fce8e6; }
+  .app.ml { height: 30px; }
+  .avatars img { border-color: var(--gab); }
+  .avatars img + img { border-color: #188038; background: #fff; object-fit: contain; padding: 3px; }
+  .cover { margin: -8px -8px 22px; background: var(--ml); border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 22px; padding: 22px 16px; position: relative; }
+  .cover .ml-e { width: 46%; max-width: 230px; }
+  .cover .sp-e { width: 24%; max-width: 120px; }
+  .cover .x { font: 700 30px/1 Arial, sans-serif; color: #2d3277; }
+  .cover-cap { text-align: center; font-size: 12px; color: var(--soft); margin: -16px 0 20px; font-family: system-ui, sans-serif; }
+  .smart { display: inline-flex; align-items: center; gap: 5px; background: #f1f3f4; border-radius: 999px; padding: 1px 9px 1px 4px; font-size: .92em; white-space: nowrap; vertical-align: 1px; }
+  .smart img { height: 18px; width: auto; }
+  .order { width: 100%; border-collapse: collapse; font-size: 16px; margin: 6px 0 4px; }
+  .order th, .order td { border: 1px solid #000; padding: 9px 10px; text-align: left; vertical-align: middle; }
+  .order th { background: var(--ml); }
+  .order td.q { width: 84px; text-align: right; white-space: nowrap; }
+  .order td.q i { font-style: normal; filter: blur(4px); user-select: none; }
+  .del { color: var(--gab); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .ins { color: var(--gab); border-bottom: 2px solid var(--gab); padding: 0 2px; }
+  .okmark { color: #188038; font-weight: 700; margin-left: 6px; }
+  .sug { display: block; margin: 6px 0 14px; padding: 10px 12px; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15); font: 13.5px/1.45 system-ui, -apple-system, Roboto, sans-serif; }
+  .sug-h { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .sug-h img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex: none; }
+  .sug-h b { font-weight: 600; } .sug-h small { display: block; color: var(--soft); font-size: 12px; }
+  .sug ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+  .sug li { display: grid; grid-template-columns: 74px 1fr; gap: 6px; }
+  .sug li span:first-child { font-weight: 600; }
+  .sug .a { color: #188038; } .sug .c { color: var(--gab); } .sug .m { color: #b06000; }
+  .ex { font-size: 13px; color: var(--soft); font-family: system-ui, sans-serif; margin: 4px 0 0 !important; }
+  @media (min-width: 720px) { .people { grid-template-columns: 1fr; } .cover { margin: -24px -24px 26px; padding: 30px; } .cover-cap { margin-top: -18px; } }
+  @media (min-width: 1180px) { .sug { position: absolute; top: 0; right: -366px; width: 270px; margin: 0; } }
+</style>
+</head>
+<body>
+
+<header class="chrome">
+  <div class="bar1">
+    <img class="app ml" src="/bollico16/assets/ml-emblem.png" alt="Mercado Livre">
+    <div class="docmeta">
+      <div class="title-row">
+        <span class="doc-title">Pedido de estoque · janeiro · Mercado Livre</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
+      </div>
+      <nav class="menu" aria-hidden="true">
+        <span>Arquivo</span><span>Editar</span><span>Ver</span><span>Inserir</span><span>Formatar</span><span>Ferramentas</span><span>Ajuda</span>
+        <span class="edit">Editado pela Equipe JoomPulse</span>
+      </nav>
+    </div>
+    <div class="right">
+      <div class="avatars" title="Gabriel Bollico e a Equipe JoomPulse estão neste documento">
+        <img src="/bollico16/assets/gabriel.jpg" alt="Gabriel Bollico" width="30" height="30">
+        <img src="/shared/logo.svg" alt="JoomPulse" width="30" height="30">
+      </div>
+      <a class="share" href="#ficha">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        Quero participar
+      </a>
+    </div>
+  </div>
+  <div class="toolbar" aria-hidden="true">
+    <span class="tb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></span>
+    <span class="tb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></span>
+    <span class="tb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></span>
+    <span class="sep"></span>
+    <span class="tb txt">100% ▾</span>
+    <span class="sep"></span>
+    <span class="tb txt">Texto normal ▾</span>
+    <span class="sep"></span>
+    <span class="tb txt">Arial ▾</span>
+    <span class="sep"></span>
+    <span class="tb">−</span><span class="tb txt" style="border:1px solid var(--line);height:24px">11</span><span class="tb">+</span>
+    <span class="sep"></span>
+    <span class="tb"><b>B</b></span><span class="tb"><i>I</i></span><span class="tb"><u>U</u></span>
+    <span class="tb"><u style="text-decoration-color:#000;text-decoration-thickness:3px">A</u></span>
+    <span class="sep"></span>
+    <span class="tb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
+    <span class="tb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M12 8v5M9.5 10.5h5"/></svg></span>
+    <span class="tb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>
+    <span class="sep"></span>
+    <span class="tb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg></span>
+    <span class="tb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span>
+    <span class="tb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 5v3M3 17h3l-3 3h3"/></svg></span>
+  </div>
+</header>
+
+<main class="canvas">
+  <div class="canvas-in">
+    <div class="ruler" aria-hidden="true"></div>
+    <article class="page">
+
+      <div class="cover" role="img" aria-label="Mercado Livre e Shopee">
+        <img class="ml-e" src="/bollico16/assets/ml-emblem.png" alt="">
+        <span class="x">+</span>
+        <img class="sp-e" src="/bollico16/assets/shopee-bag-solid.png" alt="">
+      </div>
+
+      <div class="kicker"><img src="/shared/logo.svg" alt="JoomPulse"> apresenta · live online e gratuita</div>
+
+      <h1 class="d-title">Para quem já vende no <mark class="ml">Mercado Livre</mark> e vai repor estoque para janeiro</h1>
+      <p class="d-sub">Ao vivo: a IA monta um pedido de estoque para janeiro e Gabriel Bollico corrige na sua frente.</p>
+
+      <h2>📌 O que é</h2>
+      <div class="anch">
+        <p>Na <mark class="c">quarta-feira, 9 de dezembro, às 19h</mark> (horário de Brasília). É <mark class="g">online e é grátis</mark>.</p>
+        <p>A IA escolhe os produtos e as quantidades com os números do <span class="smart"><img src="/bollico16/assets/ml-emblem.png" alt="">Mercado Livre</span>. Gabriel Bollico revisa linha por linha: o que aprova, o que corta e o que mudaria. Você leva o prompt para fazer o mesmo na sua loja.</p>
+        <aside class="cmt" aria-label="Comentário">
+          <div class="cmt-h"><span class="jp"><img src="/shared/logo.svg" alt=""></span><span><b>Equipe JoomPulse</b><small>Comentário</small></span></div>
+          Coloca na agenda: quarta, 9/12, 19h. Vale pra quem vende no Mercado Livre, na <span class="smart"><img src="/bollico16/assets/shopee-bag-solid.png" alt="">Shopee</span> ou nos dois.
+        </aside>
+      </div>
+
+      <h2 class="has-cur">🧾 O pedido<span class="cur cur-a" style="--c:#c5221f" aria-hidden="true"><svg viewBox="0 0 16 20"><path d="M1 1l13 10-6 1-3 6z"/></svg><span>Gabriel Bollico</span></span></h2>
+      <div class="anch">
+        <table class="order">
+          <thead><tr><th>Produto (rascunho da IA)</th><th style="text-align:right">Qtd</th></tr></thead>
+          <tbody>
+            <tr><td>Ventilador de mesa 40 cm <span class="okmark">✓</span></td><td class="q"><i>240</i></td></tr>
+            <tr><td><span class="del">Boia inflável gigante</span></td><td class="q"><span class="del"><i>180</i></span></td></tr>
+            <tr><td>Mochila escolar</td><td class="q"><span class="del"><i>300</i></span> <span class="ins">🔒</span></td></tr>
+            <tr><td>Garrafa térmica 1 L <span class="okmark">✓</span></td><td class="q"><i>150</i></td></tr>
+            <tr><td><span class="del">Kit organizador de gaveta</span></td><td class="q"><span class="del"><i>420</i></span></td></tr>
+          </tbody>
+        </table>
+        <p class="ex">Exemplo do formato. O pedido de verdade é montado e corrigido ao vivo, na quarta.</p>
+        <aside class="sug" aria-label="Sugestões">
+          <div class="sug-h"><img src="/bollico16/assets/gabriel.jpg" alt=""><span><b>Gabriel Bollico</b><small>Modo sugestão · 5 linhas revisadas</small></span></div>
+          <ul>
+            <li><span class="a">Aprova</span><span>2 linhas</span></li>
+            <li><span class="c">Corta</span><span>2 linhas</span></li>
+            <li><span class="m">Mudaria</span><span>1 quantidade · 🔒 ao vivo</span></li>
+          </ul>
+        </aside>
+      </div>
+
+      <h2>✅ Como funciona</h2>
+      <div class="anch">
+        <ul class="check">
+          <li><span class="box"></span><span><b>1.</b> Você preenche a ficha aqui embaixo. Leva 30 segundos.</span></li>
+          <li><span class="box"></span><span><b>2.</b> O link da live chega no seu WhatsApp.</span></li>
+          <li><span class="box"></span><span><b>3.</b> Quarta, 9/12, às 19h, você abre o link e vê a IA montar o pedido e o Gabriel Bollico corrigir.</span></li>
+        </ul>
+        <aside class="cmt" aria-label="Comentário">
+          <div class="cmt-h"><span class="jp"><img src="/shared/logo.svg" alt=""></span><span><b>Equipe JoomPulse</b><small>Comentário</small></span></div>
+          Não cobra nada. O WhatsApp é só pra te mandar o link.
+        </aside>
+      </div>
+
+      <h2>🎙️ Quem corrige</h2>
+      <div class="people">
+        <div class="person">
+          <img class="ring-o" src="/bollico16/assets/gabriel.jpg" alt="Gabriel Bollico" width="72" height="72" style="box-shadow:0 0 0 3px #c5221f">
+          <div><b>Gabriel Bollico</b>Fundador e CEO do Ecommerce Puro. 15 anos de experiência no e-commerce, com parcerias com PlayStation, Xbox e Nintendo. Liderou operações com mais de 310 colaboradores e <mark class="ml">R$ 200 milhões em faturamento anual</mark>.</div>
+        </div>
+      </div>
+      <p class="mid-cta"><a class="btn" href="#ficha">Quero participar ↓</a></p>
+
+      <div id="ficha-host" class="panel">
+        <h2 id="ficha">📝 Ficha de inscrição</h2>
+        <p class="panel-sub">Leva 30 segundos. Depois o link da live chega no seu WhatsApp.</p>
+        <form id="ficha-form" novalidate>
+          <div class="ficha">
+            <!-- Mesma forma da resenha3 (Tilda rec6262311103), só o page muda: live091226 -->
+            <div class="row" id="r-name"><label for="f-name">Nome</label><div><input id="f-name" name="name" autocomplete="name" placeholder="Nome"><div class="err">Campo obrigatório</div></div></div>
+            <div class="row" id="r-phone"><label for="f-phone">Telefone</label><div class="ph"><span class="cc">🇧🇷 +55</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(99) 99999-9999" maxlength="15"><div class="err">O telefone está incorreto</div></div></div>
+            <div class="row" id="r-email"><label for="f-email">E-mail</label><div><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="E-mail"><div class="err">O e-mail está incorreto</div></div></div>
+            <div class="row" id="r-meli"><label for="f-meli">Você já vende em marketplace?</label><div>
+              <select id="f-meli" name="meli-shopee">
+                <option value="">Escolha uma opção</option>
+                <option>Só no Mercado Livre</option>
+                <option>Só na Shopee</option>
+                <option>Nos dois (Mercado Livre e Shopee)</option>
+                <option>Estou começando / Outro</option>
+              </select><div class="err">Campo obrigatório</div></div></div>
+            <div class="row" id="r-fat"><label for="f-fat">Qual é o faturamento mensal do seu negócio?</label><div>
+              <select id="f-fat" name="faturamento">
+                <option value="">Escolha uma opção</option>
+                <option>Menos de R$ 25.000</option>
+                <option>R$ 25.000 – 100.000</option>
+                <option>R$ 100.000 – 500.000</option>
+                <option>R$ 500.000 – 2.500.000</option>
+                <option>Mais de R$ 2.500.000</option>
+              </select><div class="err">Campo obrigatório</div></div></div>
+          </div>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="send">
+            <label class="cb" id="r-cb"><input id="f-cb" type="checkbox" name="checkbox" value="yes" checked> <span>Nós processamos seus dados de acordo com nossa <a href="https://joompulse.com/policy" target="_blank" rel="noopener">política de privacidade</a></span></label>
+            <div class="cb-err">Campo obrigatório</div>
+            <button class="btn" type="submit">Quero ver o pedido ao vivo</button>
+            <div class="status" role="status" aria-live="polite"></div>
+          </div>
+        </form>
+        <div id="done" class="done" hidden>
+          <h3>✅ Vaga garantida</h3>
+          <p>Quarta, 9/12, às 19h. O link da live chega no seu WhatsApp.</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Live%3A%20pedido%20de%20estoque%20para%20janeiro%20com%20Gabriel%20Bollico&dates=20261209T220000Z/20261209T233000Z&details=Ao%20vivo%3A%20a%20IA%20monta%20um%20pedido%20de%20estoque%20para%20janeiro%20e%20Gabriel%20Bollico%20corrige.%20O%20link%20chega%20no%20WhatsApp.">Adicionar à agenda</a>
+        </div>
+      </div>
+
+      <div class="foot">JoomPulse · Live com Gabriel Bollico · <a href="https://joompulse.com/policy" target="_blank" rel="noopener">Política de privacidade</a></div>
+    </article>
+  </div>
+</main>
+
+<div class="sticky" id="sticky"><a class="btn" href="#ficha">Garantir minha vaga grátis</a></div>
+
+<script>window.LIVE_FORM = { variant: "doc", button: "Quero ver o pedido ao vivo" };</script>
+<script src="/bollico16/assets/form.js"></script>
+</body>
+</html>
