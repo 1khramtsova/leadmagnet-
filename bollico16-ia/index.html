@@ -31,11 +31,18 @@
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .nav img { height: 24px; width: auto; }
   .nav-r { display: flex; align-items: center; gap: 8px; }
-  .tmr { display: inline-flex; align-items: center; gap: 6px; background: var(--card); color: var(--ink); font: 600 14px/1 "Inter Tight", sans-serif; font-variant-numeric: tabular-nums; padding: 10px 12px; border-radius: 999px; white-space: nowrap; }
+  .tmr { display: inline-flex; align-items: center; gap: 8px; background: var(--card); color: var(--ink); padding: 6px 12px 5px; border-radius: 14px; white-space: nowrap; }
   .tmr .ic { width: 15px; height: 15px; }
-  .tmr .tl { color: var(--mute); font-weight: 500; }
-  .tmr b { font-weight: 600; }
-  @media (max-width: 480px) { .tmr .tl { display: none; } .nav .pill { padding: 12px 14px; font-size: 14px; } }
+  .tmr .tl { font: 500 13px/1 "Inter", sans-serif; color: var(--mute); }
+  .tsegs { display: flex; align-items: flex-start; gap: 2px; }
+  .seg { display: flex; flex-direction: column; align-items: center; min-width: 22px; }
+  .seg b { font: 600 15px/1 "Inter Tight", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .seg i { font: 500 8.5px/1 "Inter", sans-serif; font-style: normal; color: var(--mute); margin-top: 3px; }
+  .sep { font: 500 13px/1 "Inter Tight", sans-serif; color: var(--soft); }
+  .t-live { display: none; font: 600 14px/1 "Inter Tight", sans-serif; }
+  .is-live .tl, .is-live .tsegs { display: none; } .is-live .t-live { display: inline; }
+  @media (max-width: 480px) { .nav .pill { padding: 12px 14px; font-size: 14px; } }
+  @media (max-width: 400px) { .nav .pill { display: none; } }
   .host { display: inline-flex; align-items: center; gap: 12px; text-align: left; margin: -8px auto 24px; }
   .host img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--line); }
   .host b { display: block; font: 700 16px/1.25 "Inter Tight", sans-serif; letter-spacing: -.01em; }
@@ -221,7 +228,7 @@
 <nav class="nav"><div class="wrap">
   <img src="/shared/logo.svg" alt="JoomPulse">
   <div class="nav-r">
-    <span class="tmr" data-countdown role="timer" aria-label="Tempo até a live"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="tl">Começa em</span><span class="tv"><b data-d>00</b>d <b data-h>00</b>:<b data-m>00</b>:<b data-s>00</b></span></span>
+    <span class="tmr" data-countdown role="timer" aria-label="Tempo até a live"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="tl">Faltam</span><span class="tsegs"><span class="seg"><b data-d>00</b><i>dias</i></span><span class="sep">:</span><span class="seg"><b data-h>00</b><i>horas</i></span><span class="sep">:</span><span class="seg"><b data-m>00</b><i>min</i></span><span class="sep">:</span><span class="seg"><b data-s>00</b><i>seg</i></span></span><span class="t-live">Ao vivo agora</span></span>
     <a class="pill" href="#ficha">Garantir vaga</a>
   </div>
 </div></nav>

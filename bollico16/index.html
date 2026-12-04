@@ -40,10 +40,16 @@
   .jp img { height: 22px; width: auto; }
   .free { background: var(--ink); color: var(--y); font-weight: 900; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 7px 11px; border-radius: 999px; white-space: nowrap; }
 
-  .tmr { background: var(--ink); color: var(--y); font: 800 13px/1 "Archivo", sans-serif; font-variant-numeric: tabular-nums; padding: 9px 12px; border-radius: 999px; white-space: nowrap; letter-spacing: .02em; }
-  .tmr .tl { color: var(--white); font-weight: 700; margin-right: 2px; }
-  .tmr b { font-weight: 900; }
-  @media (max-width: 359px) { .tmr .tl { display: none; } }
+  .tmr { display: flex; align-items: center; gap: 8px; background: var(--ink); color: var(--y); border-radius: 12px; padding: 6px 10px 5px; }
+  .tmr .tl { font: 800 11px/1 "Archivo", sans-serif; color: var(--white); text-transform: uppercase; letter-spacing: .06em; }
+  .tsegs { display: flex; align-items: flex-start; gap: 2px; }
+  .seg { display: flex; flex-direction: column; align-items: center; min-width: 25px; }
+  .seg b { font: 900 17px/1 "Archivo", sans-serif; font-variant-numeric: tabular-nums; }
+  .seg i { font: 700 8px/1 "Archivo", sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .05em; color: rgba(255,255,255,.72); margin-top: 3px; }
+  .sep { font: 900 15px/1 "Archivo", sans-serif; opacity: .45; }
+  .t-live { display: none; font: 900 13px/1 "Archivo", sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+  .is-live .tl, .is-live .tsegs { display: none; } .is-live .t-live { display: inline; }
+  @media (max-width: 370px) { .jp span { display: none; } }
   .host { display: flex; align-items: center; gap: 12px; margin: -6px 0 20px; }
   .host img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--ink); background: #141416; flex: none; }
   .host b { display: block; font: 900 18px/1.15 "Archivo", sans-serif; color: var(--navy); }
@@ -215,8 +221,8 @@
   <div class="wrap">
     <div>
       <div class="top">
-        <div class="jp"><img src="/shared/logo.svg" alt="JoomPulse"> apresenta</div>
-        <div class="tmr" data-countdown role="timer" aria-label="Tempo até a live"><span class="tl">Começa em</span> <b data-d>00</b>d <b data-h>00</b>:<b data-m>00</b>:<b data-s>00</b></div>
+        <div class="jp"><img src="/shared/logo.svg" alt="JoomPulse"><span>apresenta</span></div>
+        <div class="tmr" data-countdown role="timer" aria-label="Tempo até a live"><span class="tl">Faltam</span><span class="tsegs"><span class="seg"><b data-d>00</b><i>dias</i></span><span class="sep">:</span><span class="seg"><b data-h>00</b><i>horas</i></span><span class="sep">:</span><span class="seg"><b data-m>00</b><i>min</i></span><span class="sep">:</span><span class="seg"><b data-s>00</b><i>seg</i></span></span><span class="t-live">Ao vivo agora</span></div>
       </div>
 
       <div class="logos">

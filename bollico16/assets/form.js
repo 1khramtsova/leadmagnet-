@@ -120,6 +120,7 @@
         var el = cd[i];
         var set = function (k, val) { var n = el.querySelector("[data-" + k + "]"); if (n) n.textContent = val; };
         set("d", p(d)); set("h", p(h)); set("m", p(m)); set("s", p(ss));
+        el.classList.toggle("is-live", s === 0);
       }
     };
     tick(); setInterval(tick, 1000);
