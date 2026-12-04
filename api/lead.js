@@ -87,7 +87,8 @@ module.exports = async function handler(req, res) {
   };
 
   const missing = ["Name", "Phone", "Email", "Meli_Shopee", "Faturamento por mes"].filter((k) => !payload[k]);
-  if ((payload.Phone || "").replace(/\D/g, "").length < 10) missing.push("Phone");
+  /* "+376 312345" is a full Andorran number; a bare number is Brazilian (DDD + 8–9). */
+  if ((payload.Phone || "").replace(/\D/g, "").length < (/^\+/.test(payload.Phone || "") ? 8 : 10)) missing.push("Phone");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.Email || "")) missing.push("Email");
   if (missing.length) return res.status(400).json({ ok: false, reason: "incomplete", missing: [...new Set(missing)] });
 
@@ -125,7 +126,7 @@ module.exports = async function handler(req, res) {
     const L = LIVES[liveSlug];
     const t = {
       name: payload.Name,
-      phone: "+55 " + payload.Phone,
+      phone: intl(payload.Phone),
       email: payload.Email,
       "meli-shopee": payload.Meli_Shopee,
       faturamento: payload["Faturamento por mes"],
@@ -148,7 +149,7 @@ module.exports = async function handler(req, res) {
      conversion all key off them, and the capitalised Raspadinha names above reach
      nothing there. Same field set as the Tilda form on /50-prompts. */
   payload.name = payload.Name;
-  payload.phone = "+55 " + payload.Phone;
+  payload.phone = intl(payload.Phone);
   payload.email = payload.Email;
   payload["meli-shopee"] = payload.Meli_Shopee;
   payload.faturamento = payload["Faturamento por mes"];
@@ -162,6 +163,13 @@ module.exports = async function handler(req, res) {
 
   return forward(res, hook, JSON.stringify(payload), "application/json");
 };
+
+/* The page sends the number with its country code ("+55 (11) 99999-9999",
+   "+351 912345678") since the Bollico 9/12 landings let you pick the country;
+   older pages send it bare, and bare means Brazil. */
+function intl(phone) {
+  return /^\+\d/.test(phone || "") ? phone : "+55 " + phone;
+}
 
 async function forward(res, hook, body, contentType) {
   const ctrl = new AbortController();
