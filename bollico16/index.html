@@ -40,6 +40,14 @@
   .jp img { height: 22px; width: auto; }
   .free { background: var(--ink); color: var(--y); font-weight: 900; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 7px 11px; border-radius: 999px; white-space: nowrap; }
 
+  .tmr { background: var(--ink); color: var(--y); font: 800 13px/1 "Archivo", sans-serif; font-variant-numeric: tabular-nums; padding: 9px 12px; border-radius: 999px; white-space: nowrap; letter-spacing: .02em; }
+  .tmr .tl { color: var(--white); font-weight: 700; margin-right: 2px; }
+  .tmr b { font-weight: 900; }
+  @media (max-width: 359px) { .tmr .tl { display: none; } }
+  .host { display: flex; align-items: center; gap: 12px; margin: -6px 0 20px; }
+  .host img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--ink); background: #141416; flex: none; }
+  .host b { display: block; font: 900 18px/1.15 "Archivo", sans-serif; color: var(--navy); }
+  .host span { font-weight: 600; font-size: 14px; line-height: 1.3; }
   .logos { display: flex; align-items: center; gap: 14px; margin: 6px 0 18px; }
   .logos .ml { width: 128px; filter: drop-shadow(0 6px 0 rgba(45,50,119,.18)); }
   .logos .plus { font: 900 34px/1 "Archivo", sans-serif; color: var(--navy); }
@@ -208,7 +216,7 @@
     <div>
       <div class="top">
         <div class="jp"><img src="/shared/logo.svg" alt="JoomPulse"> apresenta</div>
-        <div class="free">Live grátis</div>
+        <div class="tmr" data-countdown role="timer" aria-label="Tempo até a live"><span class="tl">Começa em</span> <b data-d>00</b>d <b data-h>00</b>:<b data-m>00</b>:<b data-s>00</b></div>
       </div>
 
       <div class="logos">
@@ -220,6 +228,7 @@
       <h1>Para quem já vende no Mercado Livre e vai repor <span class="mk">estoque<svg viewBox="0 0 200 80" preserveAspectRatio="none" class="draw" aria-hidden="true"><path d="M14 44 C 10 14, 120 2, 182 18 C 206 26, 196 66, 120 74 C 60 80, 4 66, 22 30"/></svg></span> para janeiro</h1>
 
       <p class="lead"><b>Ao vivo: a IA monta um pedido de estoque para janeiro e Gabriel Bollico corrige na sua frente.</b></p>
+      <div class="host"><img src="/bollico16/assets/gabriel.jpg" alt="Gabriel Bollico" width="72" height="72"><div><b>Gabriel Bollico</b><span>Fundador e CEO do Ecommerce Puro</span></div></div>
 
       <a class="btn" href="#ficha">Garantir minha vaga grátis</a>
       <p class="when"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Quarta, 9/12</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>19h (Brasília)</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg>Online e grátis</span></p>
