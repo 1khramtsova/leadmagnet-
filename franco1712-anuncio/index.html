@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script src="/shared/jp-track.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit Equipe de Funcionários de IA · live gratuita com Thiago Franco · 17/12, 19h</title>
+<meta name="description" content="Descubra a arma secreta pra vencer seus concorrentes no Mercado Livre em 2027: uma equipe de funcionários de IA. Live gratuita com Thiago Franco, quinta, 17/12, às 19h.">
+<meta property="og:title" content="Descubra a arma secreta pra vencer seus concorrentes no Mercado Livre em 2027">
+<meta property="og:description" content="Uma equipe de funcionários de IA. Live gratuita com Thiago Franco, quinta, 17/12, às 19h.">
+<meta name="theme-color" content="#0b1524">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* O anúncio: a live vendida como um produto de marketplace.
+     Anatomia de página de produto (título de 60 caracteres, galeria, preço,
+     entrega, variação, ficha técnica, perguntas), tudo na língua de quem
+     escreve anúncio todo dia. As cores são da JoomPulse, não do Mercado Livre. */
+  :root {
+    --page: #eceef2; --card: #fff; --ink: #0b1524; --text: #1d2735; --mute: #56606e;
+    --line: #e2e5ea; --field: #8a93a0; --blue: #0062e0; --blue-d: #0050b8; --blue-soft: #e7f0ff;
+    --green: #007a3a; --note: #fff3b0; --note-ink: #3b3200; --cover: #0060eb; --bad: #c8232f;
+    --ui: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 12px; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 400 15.5px/1.5 var(--ui); overflow-x: hidden; -webkit-font-smoothing: antialiased; caret-color: var(--blue); }
+  ::selection { background: var(--note); color: var(--note-ink); }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  :focus-visible { outline: 3px solid rgba(0,98,224,.45); outline-offset: 2px; border-radius: 6px; }
+
+  /* ---------- topo: logo, contagem, busca ---------- */
+  .top { background: var(--ink); color: #fff; }
+  .top .in { max-width: 1184px; margin: 0 auto; padding: 10px 16px 12px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; }
+  .top .logo img { height: 30px; width: auto; }
+  .count { justify-self: end; display: flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums; font-size: 13px; color: #b9c2d0; white-space: nowrap; }
+  .count b { font-weight: 700; font-size: 15px; color: #fff; }
+  .count small { font-size: 12px; margin: 0 3px 0 -3px; }
+  .count .t-live { display: none; font-weight: 700; color: #fff; }
+  .count.is-live > :not(.t-live) { display: none; }
+  .count.is-live .t-live { display: inline; }
+  .search { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; height: 42px; background: #fff; color: var(--ink); border-radius: 8px; padding: 0 12px 0 14px; font-size: 15px; overflow: hidden; white-space: nowrap; }
+  .search .q { overflow: hidden; text-overflow: ellipsis; }
+  .search .caret { width: 1.5px; height: 18px; background: var(--blue); margin-left: -6px; opacity: 0; }
+  .search.typing .caret { opacity: 1; animation: blink .8s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .search svg { margin-left: auto; flex: none; width: 19px; height: 19px; fill: none; stroke: var(--mute); stroke-width: 2; stroke-linecap: round; }
+  .results { max-width: 1184px; margin: 0 auto; padding: 9px 16px 8px; font-size: 13px; color: var(--mute); transition: opacity .5s cubic-bezier(.16,1,.3,1); }
+  .results.wait { opacity: 0; }
+
+  /* ---------- página do produto ---------- */
+  .pdp { display: flex; flex-direction: column; gap: 8px; }
+  .col-l, .col-r { display: contents; }
+  .sec { background: var(--card); padding: 18px 16px; }
+  .sec h2 { font: 600 19px/1.25 var(--ui); color: var(--ink); margin-bottom: 14px; text-wrap: balance; }
+  .head { order: 1; padding-bottom: 12px; }
+  .gallery { order: 2; }
+  .buy { order: 3; }
+  .know { order: 4; }
+  .seller { order: 5; }
+  .specs { order: 6; }
+  .descr { order: 7; }
+  .qa { order: 8; }
+  .reviews { order: 9; }
+
+  /* recado de vendedor pra vendedor */
+  .note { display: inline-block; background: var(--note); color: var(--note-ink); border-radius: 7px; padding: 5px 9px; font-size: 13.5px; line-height: 1.4; font-weight: 500; }
+
+  .status { font-size: 13px; color: var(--mute); margin-bottom: 6px; }
+  .status i { font-style: normal; margin: 0 6px; color: #b3bac4; }
+  h1 { font: 600 21px/1.25 var(--ui); color: var(--ink); letter-spacing: -.005em; }
+  .head .note { margin-top: 8px; }
+  .by { display: flex; align-items: center; gap: 9px; margin-top: 12px; font-size: 14px; color: var(--mute); text-decoration: none; }
+  .by img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: #dfe6f2; flex: none; }
+  .by b { color: var(--blue); font-weight: 600; }
+  .by span { display: block; line-height: 1.3; }
+
+  /* ---------- galeria ---------- */
+  .gallery { padding: 0 0 14px; position: relative; }
+  .gal { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .gal::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: center; aspect-ratio: 1 / 1; position: relative; overflow: hidden; }
+  .slide > img.full { width: 100%; height: 100%; object-fit: cover; }
+  .slide .cap { position: absolute; left: 14px; bottom: 14px; right: 14px; display: flex; }
+  .slide .cap span { background: #fff; color: var(--ink); border-radius: 999px; padding: 8px 14px; font-size: 14px; line-height: 1.25; box-shadow: 0 6px 18px -8px rgba(11,21,36,.45); }
+  .slide .cap b { font-weight: 700; }
+  /* transmissão: slides da apresentação passando dentro de uma tela */
+  .stream { background: var(--ink); display: flex; flex-direction: column; justify-content: center; gap: 4%; padding: 0 5% 13%; }
+  .stream .onair { display: flex; align-items: center; gap: 10px; color: #c6cedb; font: 600 clamp(12px, 3.4vw, 15px)/1 var(--ui); }
+  .stream .onair span { display: inline-flex; align-items: center; gap: 6px; background: #e0282e; color: #fff; border-radius: 5px; padding: .42em .65em; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+  .stream .onair i { width: .55em; height: .55em; border-radius: 50%; background: #fff; }
+  .stream.play .onair i { animation: live 1.4s ease-in-out infinite; }
+  @keyframes live { 50% { opacity: .25; } }
+  .stream .screen { position: relative; aspect-ratio: 1200 / 670; border-radius: 10px; overflow: hidden; background: #1a2536; box-shadow: 0 18px 40px -18px rgba(0,0,0,.8); }
+  .stream .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stream:not(.still) .screen img + img { opacity: 0; }
+  .stream.play:not(.still) .screen img { animation: deck 12s infinite backwards; }
+  .stream.play:not(.still) .screen img:first-child { animation-name: deck1; }
+  .stream.play:not(.still) .screen img:nth-child(2) { animation-delay: 4s; }
+  .stream.play:not(.still) .screen img:nth-child(3) { animation-delay: 8s; }
+  @keyframes deck1 { 0%, 31% { opacity: 1; } 36%, 95% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes deck { 0% { opacity: 0; transform: scale(1.03); } 4%, 33% { opacity: 1; transform: scale(1); } 38%, 100% { opacity: 0; transform: scale(1); } }
+  .stream .pbar { height: 3px; border-radius: 2px; background: rgba(255,255,255,.2); overflow: hidden; }
+  .stream .pbar i { display: block; height: 100%; width: 100%; background: #e0282e; transform-origin: 0 50%; transform: scaleX(.12); }
+  .stream.play .pbar i { animation: pbar 4s linear infinite; }
+  @keyframes pbar { from { transform: scaleX(0); } }
+  .stream.still { padding-bottom: 16%; }
+  /* mensagens da equipe chegando */
+  .chat { background: var(--blue-soft); display: flex; flex-direction: column; justify-content: center; padding: 0 5% 14%; }
+  .chat ul { display: grid; gap: 3.2%; }
+  .chat li { justify-self: start; max-width: 88%; background: #fff; border-radius: 4px 16px 16px 16px; padding: .7em .9em; font: 400 clamp(12.5px, 3.55vw, 15.5px)/1.38 var(--ui); color: var(--text); box-shadow: 0 6px 16px -10px rgba(11,21,36,.4); }
+  .chat.play li { opacity: 0; animation: msg 12s cubic-bezier(.16,1,.3,1) infinite; }
+  .chat li b { display: block; font-size: .86em; font-weight: 700; color: var(--blue); margin-bottom: .15em; }
+  .chat li span { display: block; }
+  .chat.play li:nth-child(2) { animation-name: msg2; }
+  .chat.play li:nth-child(3) { animation-name: msg3; }
+  @keyframes msg  { 0%, 3%   { opacity: 0; transform: translateY(10px); } 7%, 92%  { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes msg2 { 0%, 20%  { opacity: 0; transform: translateY(10px); } 24%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes msg3 { 0%, 38%  { opacity: 0; transform: translateY(10px); } 42%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  .gal-n { position: absolute; top: 12px; right: 12px; background: rgba(11,21,36,.72); color: #fff; font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
+  .gallery > .note { margin: 12px 16px 0; transition: opacity .25s; }
+  .gallery > .note.off { opacity: 0; visibility: hidden; }
+  .thumbs { display: none; }
+
+  /* capa: a "foto principal" do anúncio */
+  .cover { background: var(--cover); color: #fff; }
+  .cover::before { content: ""; position: absolute; right: -18%; bottom: -30%; width: 96%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.3), rgba(255,255,255,0)); }
+  .cover .tf { position: absolute; right: -9%; bottom: 0; width: 66%; height: auto; max-width: none; }
+  .cover .txt { position: absolute; left: 5%; top: 5.5%; width: 56%; z-index: 1; }
+  .cover .tag { display: inline-block; background: #fff; color: var(--cover); border-radius: 999px; padding: .32em .8em; font: 800 clamp(11px, 3.1vw, 15px)/1 var(--ui); letter-spacing: .05em; text-transform: uppercase; }
+  .cover .cv-h { font: 800 clamp(21px, 6.5vw, 34px)/1.04 var(--display); letter-spacing: -.015em; margin-top: .5em; text-wrap: balance; }
+  .cover .cv-when { display: inline-block; margin-top: 1em; background: var(--ink); color: #fff; border-radius: 12px; padding: .6em .85em; font: 600 clamp(13px, 3.7vw, 17px)/1.2 var(--ui); }
+  .cover .cv-when b { display: block; font-weight: 800; font-size: 1.22em; }
+
+  /* ---------- compra ---------- */
+  .price { display: flex; align-items: baseline; gap: 10px; color: var(--ink); }
+  .price .v { font: 400 44px/1 var(--ui); letter-spacing: -.02em; }
+  .price .v small { font-size: .5em; font-weight: 500; margin-right: 5px; vertical-align: .55em; letter-spacing: 0; }
+  .price .off { color: var(--green); font-weight: 600; font-size: 16px; }
+  .inst { font-size: 15.5px; margin-top: 4px; color: var(--text); }
+  .inst b { color: var(--green); font-weight: 500; }
+  .buy .note { margin-top: 8px; }
+  .ship { display: grid; grid-template-columns: 24px 1fr; gap: 10px; margin-top: 18px; }
+  .ship svg { width: 24px; height: 24px; fill: none; stroke: var(--green); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-top: 1px; }
+  .ship b { display: block; color: var(--green); font-weight: 600; font-size: 16px; line-height: 1.3; }
+  .ship span { font-size: 14px; color: var(--mute); }
+  .stock { margin-top: 16px; font-size: 15px; }
+  .stock b { display: block; font-weight: 600; color: var(--ink); }
+  .stock span { color: var(--mute); }
+
+  .vars { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .vars .lbl { font-size: 15px; color: var(--mute); }
+  .vars .lbl b { color: var(--ink); font-weight: 600; }
+  .vopts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .vopts button { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 8px 14px; border: 1.5px solid var(--field); border-radius: 8px; background: #fff; font: 600 15px/1.2 var(--ui); color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s, transform .12s; }
+  .vopts button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-d); box-shadow: 0 0 0 1px var(--blue); }
+  .vopts button:active { transform: scale(.97); }
+  .vopts .lk svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+  .vdesc { margin-top: 10px; font-size: 15.5px; color: var(--text); min-height: 3em; }
+
+  /* ---------- ficha: pra onde a gente entrega ---------- */
+  .ficha { margin-top: 20px; }
+  .ficha form, .ficha #done { background: #f2f7ff; border: 1.5px solid #b7d0fb; border-radius: 14px; padding: 18px 14px 16px; }
+  .ficha h2 { font-size: 21px; font-weight: 700; margin-bottom: 4px; }
+  .ficha .sub { font-size: 14.5px; font-weight: 600; color: var(--blue-d); margin-bottom: 16px; line-height: 1.35; }
+  .f { margin-bottom: 12px; }
+  .f > label { display: block; font-size: 14px; font-weight: 600; margin: 0 0 5px; color: var(--ink); }
+  .f input, .f select { width: 100%; height: 50px; font: 400 16px/1.25 var(--ui); color: var(--ink); background: #fff; border: 1.5px solid var(--field); border-radius: 9px; padding: 0 14px; appearance: none; -webkit-appearance: none; transition: border-color .15s, box-shadow .15s; }
+  .f input::placeholder { color: #6c7684; }
+  .f select { background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 20px) 52%, calc(100% - 14px) 52%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 38px; }
+  .f input:focus, .f select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,98,224,.2); }
+  .ph { display: flex; gap: 8px; }
+  .ph .cc { flex: none; display: flex; align-items: center; padding: 0 12px; border-radius: 9px; background: #fff; border: 1.5px solid var(--field); font-weight: 500; }
+  .cc-pick { position: relative; gap: 8px; cursor: pointer; white-space: nowrap; }
+  .cc-pick::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: translateY(-2px) rotate(45deg); }
+  .cc-pick:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,98,224,.2); }
+  .f .cc-pick select { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+  .ph input { flex: 1; min-width: 0; }
+  .err { display: none; color: var(--bad); font-size: 13.5px; font-weight: 600; margin-top: 5px; }
+  .bad .err { display: block; }
+  .bad input, .bad select { border-color: var(--bad); }
+  .sugg[hidden] { display: none; }
+  .sugg { display: inline-block; margin-top: 6px; padding: 5px 10px; border: 0; border-radius: 7px; background: var(--blue-soft); color: var(--blue-d); font: 600 13.5px/1.3 var(--ui); cursor: pointer; text-align: left; }
+  .cb { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.4; color: var(--mute); margin: 4px 0 14px; cursor: pointer; }
+  .cb input { width: 19px; height: 19px; margin: 0; accent-color: var(--blue); flex: none; }
+  #r-cb .err { margin: -8px 0 12px; }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; border: 0; border-radius: 9px; background: var(--blue); color: #fff; font: 700 17px/1.2 var(--ui); padding: 14px 20px; cursor: pointer; text-decoration: none; transition: transform .12s, background .2s; }
+  .btn:hover { background: var(--blue-d); }
+  .btn:active { transform: translateY(1px); }
+  .btn[disabled] { opacity: .65; cursor: progress; }
+  .status-msg { font-size: 14px; font-weight: 600; color: var(--bad); margin-top: 8px; min-height: 0; text-align: center; }
+  .status-msg:empty { display: none; }
+  .after { font-size: 14px; color: var(--mute); margin-top: 10px; text-align: center; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  #done { text-align: center; }
+  #done[hidden] { display: none; }
+  #done .ok { width: 58px; height: 58px; border-radius: 50%; background: var(--green); display: grid; place-items: center; margin: 0 auto 12px; }
+  #done .ok svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  #done h3 { font: 700 22px/1.2 var(--ui); color: var(--ink); margin: 0 0 6px; }
+  #done p { margin: 0 0 16px; color: var(--mute); }
+  .safe { margin-top: 18px; display: grid; gap: 10px; }
+  .safe li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 14px; color: var(--mute); line-height: 1.4; }
+  .safe svg { width: 20px; height: 20px; fill: none; stroke: var(--mute); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .safe b { color: var(--blue); font-weight: 600; }
+
+  /* ---------- o que você precisa saber ---------- */
+  .know ul { display: grid; gap: 10px; }
+  .know li { position: relative; padding-left: 16px; font-size: 15.5px; line-height: 1.45; }
+  .know li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
+
+  /* ---------- vendedor ---------- */
+  .seller .who { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; }
+  .seller .who img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 14%; background: #dfe6f2; }
+  .seller .who b { display: block; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .seller .who span { font-size: 14px; color: var(--mute); line-height: 1.35; display: block; margin-top: 2px; }
+  .thermo { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 18px 0 14px; }
+  .thermo i { height: 8px; border-radius: 2px; opacity: .28; }
+  .thermo i:nth-child(1) { background: #e5484d; } .thermo i:nth-child(2) { background: #f08a24; } .thermo i:nth-child(3) { background: #f2c230; }
+  .thermo i:nth-child(4) { background: #9ccc3c; } .thermo i:nth-child(5) { background: #00a650; opacity: 1; height: 12px; margin-top: -2px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+  .stats b { display: block; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.2; white-space: nowrap; }
+  .stats span { display: block; font-size: 12.5px; color: var(--mute); line-height: 1.3; margin-top: 3px; }
+  .stats li + li { border-left: 1px solid var(--line); padding-left: 10px; }
+  .seller .bio { margin-top: 14px; font-size: 15px; }
+  .seller .note { margin-top: 10px; }
+
+  /* ---------- ficha técnica ---------- */
+  .specs dl { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 14.5px; }
+  .specs dl > div { display: grid; grid-template-columns: 42% 1fr; }
+  .specs dl > div:nth-child(odd) { background: #f4f5f7; }
+  .specs dt { padding: 11px 12px; font-weight: 600; color: var(--ink); }
+  .specs dd { padding: 11px 12px; color: var(--text); }
+
+  /* ---------- descrição ---------- */
+  .descr p { font-size: 16px; line-height: 1.55; color: var(--text); margin-top: 12px; max-width: 62ch; }
+  .descr .caps { font-weight: 700; color: var(--ink); letter-spacing: .01em; margin-top: 0; }
+  .descr .note { margin-top: 8px; }
+
+  /* ---------- perguntas ---------- */
+  .qa > .note { margin: -6px 0 16px; }
+  .qa ol { display: grid; gap: 18px; }
+  .qa .q { font-size: 16px; color: var(--ink); }
+  .qa .a { display: grid; grid-template-columns: 16px 1fr; gap: 8px; margin-top: 5px; font-size: 15.5px; color: var(--mute); line-height: 1.45; }
+  .qa .a svg { width: 14px; height: 14px; margin-top: 3px; fill: none; stroke: #9aa3af; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .qa .more { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--mute); }
+
+  /* ---------- opiniões ---------- */
+  .reviews .stars { display: flex; gap: 3px; margin-bottom: 10px; }
+  .reviews .stars svg { width: 22px; height: 22px; fill: none; stroke: #b3bac4; stroke-width: 1.6; stroke-linejoin: round; }
+  .reviews p { font-size: 15.5px; }
+  .reviews .note { margin-top: 10px; }
+
+  /* ---------- gatilhos ---------- */
+  .triggers { order: 10; background: var(--ink); color: #fff; padding: 34px 16px 36px; }
+  .triggers .in { max-width: 560px; margin: 0 auto; }
+  .triggers h2 { font: 800 28px/1.08 var(--display); letter-spacing: -.015em; color: #fff; text-wrap: balance; margin-bottom: 22px; }
+  .triggers ul { display: grid; gap: 12px; }
+  .triggers li { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 15.5px; color: #c6cedb; }
+  .badge { font: 800 13px/1 var(--ui); letter-spacing: .04em; text-transform: uppercase; border-radius: 5px; padding: 8px 10px; white-space: nowrap; }
+  .b1 { background: #c8232f; color: #fff; } .b2 { background: #ff7a1a; color: #1c0d00; } .b3 { background: #ffd83a; color: #2b2300; } .b4 { background: #18b566; color: #00210f; }
+  .triggers .punch { margin: 22px 0 20px; font: 700 20px/1.25 var(--ui); color: #fff; }
+  .triggers .btn { background: #fff; color: var(--ink); max-width: 360px; }
+  .triggers .btn:hover { background: #e7f0ff; }
+
+  .foot { order: 11; background: var(--ink); color: #9aa6b8; border-top: 1px solid rgba(255,255,255,.12); padding: 22px 16px 110px; font-size: 13px; line-height: 1.5; }
+  .foot .in { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: center; }
+  .foot img { width: 64px; height: auto; }
+
+  /* ---------- barra de compra fixa (celular) ---------- */
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -10px 24px -16px rgba(11,21,36,.35); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+  .sticky.hide { transform: translateY(110%); }
+  .sticky .p b { display: block; font: 600 20px/1.1 var(--ui); color: var(--ink); }
+  .sticky .p span { font-size: 12.5px; color: var(--green); font-weight: 600; white-space: nowrap; }
+  .sticky .btn { min-height: 48px; padding: 10px 16px; font-size: 16px; }
+
+  @media (max-width: 380px) { .search { font-size: 14px; } .count { font-size: 12px; gap: 4px; } .count b { font-size: 14px; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; } .search.typing .caret { animation: none; } * { transition: none !important; }
+    .stream.play .onair i, .stream.play .pbar i, .chat.play li, .stream.play:not(.still) .screen img { animation: none; }
+    .chat.play li { opacity: 1; }
+  }
+
+  /* ---------- desktop ---------- */
+  @media (min-width: 960px) {
+    body { font-size: 16px; }
+    .top .in { grid-template-columns: auto minmax(0, 560px) 1fr; padding: 14px 24px; gap: 28px; }
+    .top .logo img { height: 36px; }
+    .search { grid-column: 2; grid-row: 1; }
+    .count { grid-column: 3; font-size: 14px; }
+    .count b { font-size: 17px; }
+    .results { padding: 12px 24px 0; }
+    .pdp { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 20px; max-width: 1184px; margin: 14px auto 40px; padding: 0 24px; align-items: start; }
+    .col-l, .col-r { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .col-l { grid-column: 1; grid-row: 1; }
+    .col-r { grid-column: 2; grid-row: 1; }
+    .sec { border-radius: 12px; padding: 24px; box-shadow: 0 1px 2px rgba(11,21,36,.08); }
+    .sec h2 { font-size: 21px; }
+    .head { padding-bottom: 20px; }
+    .head + .buy { margin-top: -20px; border-top-left-radius: 0; border-top-right-radius: 0; box-shadow: 0 1px 2px rgba(11,21,36,.08); padding-top: 4px; }
+    .col-r .head { border-bottom-left-radius: 0; border-bottom-right-radius: 0; box-shadow: none; }
+    h1 { font-size: 23px; }
+    .gallery { padding: 20px 20px 18px; display: grid; grid-template-columns: 68px 1fr; gap: 0 16px; }
+    .gal { grid-column: 2; border-radius: 10px; }
+    .gallery > .note { grid-column: 2; margin: 14px 0 0; justify-self: start; }
+    .gal-n { top: 32px; right: 32px; }
+    .thumbs { display: grid; grid-column: 1; grid-row: 1; gap: 8px; align-content: start; }
+    .thumbs button { width: 68px; height: 68px; padding: 0; border: 2px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--cover); cursor: pointer; }
+    .thumbs button img { width: 100%; height: 100%; object-fit: cover; }
+    .thumbs button[aria-current="true"] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+    .thumbs .t-cover img { object-fit: contain; object-position: 50% 100%; transform: scale(1.5); transform-origin: 50% 20%; }
+    .thumbs .t-dark { background: var(--ink); }
+    .thumbs .t-dark img { object-fit: contain; }
+    .thumbs .t-chat { background: var(--blue-soft); display: grid; place-items: center; }
+    .thumbs .t-chat svg { width: 30px; height: 30px; fill: none; stroke: var(--blue); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .stream .onair { font-size: 15px; }
+    .chat li { font-size: 16px; }
+    .ficha form, .ficha #done { padding: 20px 18px 18px; }
+    .cover .tag { font-size: 15px; }
+    .cover .cv-h { font-size: 38px; }
+    .cover .tf { right: -12%; width: 64%; }
+    .cover .cv-when { font-size: 19px; }
+    .triggers { grid-column: 1 / -1; border-radius: 12px; padding: 48px 40px; }
+    .triggers h2 { font-size: 38px; }
+    .foot { background: none; border: 0; color: var(--mute); padding: 0 24px 40px; }
+    .foot .in { max-width: 1136px; grid-template-columns: 72px 1fr; }
+    .foot img { filter: invert(1) brightness(.2); width: 72px; }
+    .sticky { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="#ficha" aria-label="JoomPulse"><img src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147"></a>
+    <div class="count" data-countdown aria-label="Tempo até a live">
+      <span>Faltam</span>
+      <b data-d>00</b><small>d</small><b data-h>00</b><small>h</small><b data-m>00</b><small>m</small><b data-s>00</b><small>s</small>
+      <span class="t-live">Ao vivo agora</span>
+    </div>
+    <div class="search" id="search" role="img" aria-label="Busca: como vencer meus concorrentes em 2027">
+      <span class="q" id="q" aria-hidden="true">como vencer meus concorrentes em 2027</span><i class="caret" aria-hidden="true"></i>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    </div>
+  </div>
+</header>
+<p class="results" id="results">1 resultado · seu concorrente ainda não achou este</p>
+<script>
+  /* a busca se digita sozinha uma vez; sem movimento reduzido, o texto já nasce inteiro */
+  (function () {
+    var el = document.getElementById("q"), box = document.getElementById("search"), res = document.getElementById("results");
+    if (!el || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var full = el.textContent, i = 0;
+    el.textContent = ""; box.classList.add("typing"); res.classList.add("wait");
+    setTimeout(function step() {
+      i++; el.textContent = full.slice(0, i);
+      if (i < full.length) setTimeout(step, 24 + Math.random() * 34);
+      else { res.classList.remove("wait"); setTimeout(function () { box.classList.remove("typing"); }, 1400); }
+    }, 350);
+  })();
+</script>
+
+<main class="pdp">
+  <div class="col-r">
+    <section class="sec head">
+      <p class="status">Novo<i>|</i>Live gratuita, ao vivo</p>
+      <h1>Kit Equipe de Funcionários de IA Mercado Livre 2027 Original</h1>
+      <p class="note">60/60 caracteres. Coube.</p>
+      <a class="by" href="#vendedor">
+        <img src="/franco1712/assets/thiago-head.webp" alt="" width="640" height="508">
+        <span>Vendido por <b>Thiago Franco</b><span>Embaixador oficial do Mercado Livre</span></span>
+      </a>
+    </section>
+
+    <section class="sec buy" id="ficha-host">
+      <p class="price"><span class="v"><small>R$</small>0</span><span class="off">100% OFF</span></p>
+      <p class="inst">em <b>12x R$ 0,00 sem juros</b></p>
+      <p class="note">Sem preço riscado inventado. Sempre foi grátis.</p>
+
+      <div class="ship">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3.2v3.3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+        <p><b>Chegará grátis quinta-feira, 17/12, às 19h</b><span>Ao vivo, no seu WhatsApp. Horário de Brasília.</span></p>
+      </div>
+      <p class="stock"><b>Estoque disponível</b><span>Quantidade: 1 equipe inteira</span></p>
+
+      <div class="vars">
+        <p class="lbl">Funcionário: <b id="var-name">O Vigia</b></p>
+        <div class="vopts" role="group" aria-label="Funcionário">
+          <button type="button" data-var="vigia" aria-pressed="true">O Vigia</button>
+          <button type="button" data-var="radar" aria-pressed="false">O Radar</button>
+          <button type="button" data-var="auditor" aria-pressed="false">O Auditor</button>
+          <button type="button" class="lk" data-var="surpresa" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Surpresa</button>
+        </div>
+        <p class="vdesc" id="var-desc" aria-live="polite">Acompanha seus concorrentes todos os dias: preço, estoque e anúncios novos.</p>
+        <p class="note">Não precisa escolher variação. Você leva a equipe inteira.</p>
+      </div>
+
+      <div class="ficha" id="ficha">
+        <form id="ficha-form" novalidate>
+          <h2>Inscrição na live</h2>
+          <p class="sub">Gratuita · quinta, 17/12, às 19h · com Thiago Franco</p>
+          <!-- Mesma forma da resenha3 (Tilda rec6262311103), só o page muda: live171226 -->
+          <div class="f" id="r-name"><label for="f-name">Nome</label><input id="f-name" name="name" autocomplete="name" placeholder="Como te chamam"><div class="err">Falta o seu nome</div></div>
+          <div class="f" id="r-phone"><label for="f-phone">WhatsApp</label><div class="ph"><span class="cc">🇧🇷 +55</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(99) 99999-9999" maxlength="15"></div><div class="err">Confira o número: DDD + telefone</div></div>
+          <div class="f" id="r-email"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com"><div class="err">Esse e-mail parece incompleto</div><button type="button" class="sugg" id="email-sugg" hidden></button></div>
+          <div class="f" id="r-meli"><label for="f-meli">Onde você vende hoje?</label>
+            <select id="f-meli" name="meli-shopee">
+              <option value="">Escolha uma opção</option>
+              <option>Só no Mercado Livre</option>
+              <option>Só na Shopee</option>
+              <option>Nos dois (Mercado Livre e Shopee)</option>
+              <option>Estou começando / Outro</option>
+            </select><div class="err">Escolha uma opção</div></div>
+          <div class="f" id="r-fat"><label for="f-fat">Qual é o faturamento mensal do seu negócio?</label>
+            <select id="f-fat" name="faturamento">
+              <option value="">Escolha uma opção</option>
+              <option>Menos de R$ 25.000</option>
+              <option>R$ 25.000 – 100.000</option>
+              <option>R$ 100.000 – 500.000</option>
+              <option>R$ 500.000 – 2.500.000</option>
+              <option>Mais de R$ 2.500.000</option>
+            </select><div class="err">Escolha uma opção</div></div>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div id="r-cb"><label class="cb"><input id="f-cb" type="checkbox" name="checkbox" value="yes" checked> <span>Nós processamos seus dados de acordo com a nossa <a href="https://joompulse.com/policy" target="_blank" rel="noopener">política de privacidade</a></span></label><div class="err">Marque pra continuar</div></div>
+          <button class="btn" type="submit">Garantir minha vaga grátis</button>
+          <div class="status status-msg" role="status" aria-live="polite"></div>
+          <p class="after">Grátis, sem cartão. O link da live chega no seu WhatsApp.</p>
+        </form>
+        <div id="done" hidden>
+          <div class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>Inscrição confirmada</h3>
+          <p>Quinta, 17/12, às 19h. O link da live chega no seu WhatsApp.</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Live%3A%20uma%20equipe%20de%20funcion%C3%A1rios%20de%20IA%20com%20Thiago%20Franco&dates=20261217T220000Z/20261217T233000Z&details=Live%20gratuita%20com%20Thiago%20Franco.%20O%20link%20chega%20no%20WhatsApp.">Adicionar à agenda</a>
+        </div>
+        <ul class="safe">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3 8-7.5 9.5-4.5-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></svg><span><b>Vaga garantida.</b> Um lugar na live, sem fila e sem taxa.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h11a4.5 4.5 0 0 1 0 9H8"/><path d="M7.5 6L4 9.5 7.5 13"/></svg><span><b>Devolução grátis.</b> Não gostou, é só fechar a aba.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec seller" id="vendedor" aria-labelledby="seller-h">
+      <h2 id="seller-h">Informações sobre o vendedor</h2>
+      <div class="who">
+        <img src="/franco1712/assets/thiago-head.webp" alt="Thiago Franco" width="640" height="508" loading="lazy">
+        <p><b>Thiago Franco</b><span>Fundador e CEO da ICOMM · embaixador oficial do Mercado Livre</span></p>
+      </div>
+      <div class="thermo" role="img" aria-label="Reputação no verde"><i></i><i></i><i></i><i></i><i></i></div>
+      <ul class="stats">
+        <li><b>R$ 1 mi+</b><span>por mês no próprio e-commerce</span></li>
+        <li><b>10 mil+</b><span>sellers atendidos pela consultoria</span></li>
+        <li><b>R$ 3 bi+</b><span>faturamento somado desses sellers</span></li>
+      </ul>
+      <p class="bio">Começou do zero no Mercado Livre. Sua consultoria é premiada pelo Meli.</p>
+      <p class="note">Termômetro no verde. Você sabe o trabalho que dá.</p>
+    </section>
+  </div>
+
+  <div class="col-l">
+    <section class="sec gallery" aria-label="Fotos do produto">
+      <div class="thumbs" id="thumbs" aria-label="Fotos">
+        <button type="button" class="t-cover" aria-current="true" aria-label="Foto 1: capa"><img src="/franco1712/assets/thiago-cut-clean.webp" alt="" width="900" height="1200"></button>
+        <button type="button" class="t-dark" aria-label="Foto 2: slides da live"><img src="/franco1712-anuncio/assets/slide-equipe.webp" alt="" width="1200" height="670"></button>
+        <button type="button" aria-label="Foto 3: Thiago Franco"><img src="/franco1712-anuncio/assets/thiago-palco.webp" alt="" width="960" height="960"></button>
+        <button type="button" class="t-chat" aria-label="Foto 4: mensagens da equipe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10h-8.5l-4 3.5v-3.5h-2.5z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg></button>
+        <button type="button" class="t-dark" aria-label="Foto 5: slide com prompt"><img src="/franco1712-anuncio/assets/slide-prompt.webp" alt="" width="1200" height="670"></button>
+      </div>
+      <div class="gal" id="gal" tabindex="0" aria-label="Deslize pra ver as fotos">
+        <div class="slide cover">
+          <div class="txt">
+            <span class="tag">Live gratuita</span>
+            <p class="cv-h">A arma secreta pra vencer seus concorrentes no Mercado Livre em 2027</p>
+            <p class="cv-when"><b>Quinta, 17/12</b>às 19h, ao vivo</p>
+          </div>
+          <img class="tf" src="/franco1712/assets/thiago-cut-clean.webp" alt="Thiago Franco" width="900" height="1200" fetchpriority="high">
+        </div>
+
+        <!-- 2: slides da apresentação do Thiago passando, como numa transmissão -->
+        <div class="slide stream">
+          <p class="onair"><span><i></i>Ao vivo</span>qui, 17/12 · 19h</p>
+          <div class="screen" role="img" aria-label="Slides da apresentação de Thiago Franco: você veio montar sua própria equipe de funcionários de IA; sem dados, a IA adivinha; sem programar, sem equipe técnica.">
+            <img src="/franco1712-anuncio/assets/slide-equipe.webp" alt="" width="1200" height="670" loading="lazy">
+            <img src="/franco1712-anuncio/assets/slide-dados.webp" alt="" width="1200" height="670" loading="lazy">
+            <img src="/franco1712-anuncio/assets/slide-sem-programar.webp" alt="" width="1200" height="670" loading="lazy">
+          </div>
+          <div class="pbar" aria-hidden="true"><i></i></div>
+          <p class="cap"><span><b>Na tela:</b> slides do Thiago Franco</span></p>
+        </div>
+
+        <div class="slide"><img class="full" src="/franco1712-anuncio/assets/thiago-palco.webp" alt="Thiago Franco no palco, de microfone na mão" width="960" height="960" loading="lazy"><p class="cap"><span><b>Thiago Franco</b> apresenta ao vivo</span></p></div>
+
+        <!-- 4: exemplos de mensagem da equipe de IA, chegando uma por uma -->
+        <div class="slide chat">
+          <ul>
+            <li><b>O Vigia · 06:02</b><span>Bom dia! Separei o que mudou nos seus concorrentes desde ontem: preço, estoque e anúncios novos.</span></li>
+            <li><b>O Radar · 06:03</b><span>Chegaram reclamações novas. Organizei por anúncio, com o motivo de cada uma.</span></li>
+            <li><b>O Auditor · 06:05</b><span>Terminei a revisão dos seus anúncios. Montei a lista do que corrigir primeiro.</span></li>
+          </ul>
+          <p class="cap"><span><b>Exemplo:</b> o que a equipe de IA te manda</span></p>
+        </div>
+
+        <div class="slide stream still">
+          <div class="screen"><img src="/franco1712-anuncio/assets/slide-prompt.webp" alt="Slide da apresentação: prompt número 5, prepare o print" width="1200" height="670" loading="lazy"></div>
+          <p class="cap"><span><b>Slide de uma live do Thiago.</b> Prepare o print</span></p>
+        </div>
+      </div>
+      <span class="gal-n" id="gal-n" aria-hidden="true">1/5</span>
+      <p class="note" id="gal-note">Capa com texto e fundo colorido. No Mercado Livre, essa foto caía na moderação.</p>
+    </section>
+
+    <section class="sec know" aria-labelledby="know-h">
+      <h2 id="know-h">O que você precisa saber sobre este produto</h2>
+      <ul>
+        <li>É uma live gratuita e ao vivo: quinta, 17/12, às 19h.</li>
+        <li>Thiago Franco mostra como se monta um funcionário de IA, numa loja real do Mercado Livre.</li>
+        <li>Você vê o que já dá pra delegar hoje: vigiar concorrentes, conferir preços, caçar reclamações, auditar anúncios e montar relatórios.</li>
+        <li>Sem programar. Sem equipe técnica. Se você usa WhatsApp, você consegue.</li>
+      </ul>
+    </section>
+
+    <section class="sec specs" aria-labelledby="specs-h">
+      <h2 id="specs-h">Ficha técnica</h2>
+      <dl>
+        <div><dt>Marca</dt><dd>JoomPulse</dd></div>
+        <div><dt>Modelo</dt><dd>Equipe de IA 2027</dd></div>
+        <div><dt>Formato</dt><dd>Live gratuita, ao vivo</dd></div>
+        <div><dt>Entrega</dt><dd>Quinta, 17/12, às 19h, no seu WhatsApp</dd></div>
+        <div><dt>Voltagem</dt><dd>Bivolt: Mercado Livre e Shopee</dd></div>
+        <div><dt>Itens inclusos</dt><dd>3 funcionários mostrados ao vivo + 1 surpresa</dd></div>
+        <div><dt>Precisa programar</dt><dd>Não</dd></div>
+        <div><dt>Faltas na segunda-feira</dt><dd>0</dd></div>
+      </dl>
+    </section>
+
+    <section class="sec descr" aria-labelledby="descr-h">
+      <h2 id="descr-h">Descrição</h2>
+      <p class="caps">LEIA A DESCRIÇÃO ANTES DE COMPRAR</p>
+      <p class="note">A gente sabe que ninguém lê. Mas você chegou até aqui.</p>
+      <p>Descubra a arma secreta pra vencer seus concorrentes no Mercado Livre em 2027: uma equipe de funcionários de IA.</p>
+      <p>Na live, o Thiago Franco mostra o passo a passo: escolher a função, dar o contexto e revisar o trabalho. Tudo ao vivo, numa loja real do Mercado Livre.</p>
+      <p><b>NÃO ACOMPANHA:</b> programador, equipe técnica nem curso de 40 horas.</p>
+    </section>
+
+    <section class="sec qa" aria-labelledby="qa-h">
+      <h2 id="qa-h">Perguntas e respostas</h2>
+      <p class="note">Respondidas num domingo, às 23h47. Você entende.</p>
+      <ol>
+        <li><p class="q">bom dia ainda tem</p><p class="a"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v6a3 3 0 0 0 3 3h7M10 8l3 3-3 3"/></svg><span>Tem. Quinta, 17/12, às 19h. É a primeira vez que a gente gosta de responder essa.</span></p></li>
+        <li><p class="q">faz por menos</p><p class="a"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v6a3 3 0 0 0 3 3h7M10 8l3 3-3 3"/></svg><span>Já está R$ 0. Menos que isso, só se a gente pagar o frete.</span></p></li>
+        <li><p class="q">é original</p><p class="a"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v6a3 3 0 0 0 3 3h7M10 8l3 3-3 3"/></svg><span>Original. Ao vivo, com o Thiago Franco e uma loja real do Mercado Livre na tela.</span></p></li>
+        <li><p class="q">boa noite serve pra shopee</p><p class="a"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v6a3 3 0 0 0 3 3h7M10 8l3 3-3 3"/></svg><span>Serve. É bivolt.</span></p></li>
+        <li><p class="q">precisa saber programar</p><p class="a"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v6a3 3 0 0 0 3 3h7M10 8l3 3-3 3"/></svg><span>Não. Se você usa WhatsApp, você consegue.</span></p></li>
+        <li><p class="q">ja tenho funcionario serve</p><p class="a"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v6a3 3 0 0 0 3 3h7M10 8l3 3-3 3"/></svg><span>Serve. A IA fica com o que ninguém quer fazer: vigiar concorrente, conferir preço, caçar reclamação.</span></p></li>
+        <li><p class="q">entrega hj</p><p class="a"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v6a3 3 0 0 0 3 3h7M10 8l3 3-3 3"/></svg><span>Entrega quinta, 17/12, às 19h, no seu WhatsApp. Frete grátis pra todo o Brasil.</span></p></li>
+      </ol>
+      <p class="more">Outra pergunta? Faça ao vivo, dia 17/12.</p>
+    </section>
+
+    <section class="sec reviews" aria-labelledby="rev-h">
+      <h2 id="rev-h">Opiniões do produto</h2>
+      <div class="stars" role="img" aria-label="Sem avaliações ainda">
+        <svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg>
+      </div>
+      <p>Este produto ainda não tem opiniões. A estreia é dia 17/12.</p>
+      <p class="note">E não, a gente não compra avaliação.</p>
+    </section>
+  </div>
+
+  <section class="triggers" aria-labelledby="trg-h">
+    <div class="in">
+      <h2 id="trg-h">Se nada disso te convenceu, a gente apela pros gatilhos clássicos de anúncio</h2>
+      <ul>
+        <li><span class="badge b1">Últimas unidades</span>Mentira. É live.</li>
+        <li><span class="badge b2">Só hoje</span>Mentira. É quinta, 17/12.</li>
+        <li><span class="badge b3">Mais vendido</span>É grátis. Não vendeu nenhum.</li>
+        <li><span class="badge b4">Frete grátis</span>Esse é verdade.</li>
+      </ul>
+      <p class="punch">Você usa todos. A gente só devolveu.</p>
+      <a class="btn" href="#ficha">Comprar agora · R$ 0</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <img src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147" loading="lazy">
+    <p>Página da JoomPulse. Não é um anúncio do Mercado Livre: é o convite pra uma live gratuita com Thiago Franco, quinta, 17/12, às 19h.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <p class="p"><b>R$ 0</b><span>qui, 17/12 · 19h</span></p>
+  <a class="btn" href="#ficha">Comprar agora</a>
+</div>
+
+<script>
+  window.LIVE_FORM = { variant: "anuncio", button: "Garantir minha vaga grátis" };
+
+  /* galeria: contador, miniaturas e setas do teclado */
+  (function () {
+    var gal = document.getElementById("gal"), n = document.getElementById("gal-n");
+    var thumbs = document.querySelectorAll("#thumbs button"), total = gal.children.length, cur = 0, raf = 0;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var note = document.getElementById("gal-note");
+    function mark(i) {
+      cur = i; n.textContent = (i + 1) + "/" + total;
+      for (var t = 0; t < thumbs.length; t++) thumbs[t].setAttribute("aria-current", t === i ? "true" : "false");
+      if (note) note.classList.toggle("off", i !== 0);
+      /* a animação de cada foto começa quando ela entra, do primeiro quadro */
+      for (var k = 0; k < total; k++) gal.children[k].classList.toggle("play", k === i);
+    }
+    function go(i) { gal.scrollTo({ left: i * gal.clientWidth, behavior: calm ? "auto" : "smooth" }); }
+    gal.addEventListener("scroll", function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; var i = Math.round(gal.scrollLeft / gal.clientWidth); if (i !== cur) mark(i); });
+    }, { passive: true });
+    for (var t = 0; t < thumbs.length; t++) (function (i) { thumbs[i].addEventListener("click", function () { go(i); }); })(t);
+    gal.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(Math.min(total - 1, cur + 1)); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(Math.max(0, cur - 1)); }
+    });
+  })();
+
+  /* variação: escolher um funcionário troca a descrição */
+  (function () {
+    var opts = document.querySelectorAll("[data-var]"), name = document.getElementById("var-name"), desc = document.getElementById("var-desc");
+    var V = {
+      vigia: ["O Vigia", "Acompanha seus concorrentes todos os dias: preço, estoque e anúncios novos."],
+      radar: ["O Radar", "Caça reclamações e cancelamentos antes da nota cair."],
+      auditor: ["O Auditor", "Revisa preços, fotos e palavras-chave, anúncio por anúncio."],
+      surpresa: ["Surpresa", "O funcionário que você cria com uma frase. Revelado ao vivo, dia 17/12."]
+    };
+    for (var o = 0; o < opts.length; o++) opts[o].addEventListener("click", function () {
+      var k = this.getAttribute("data-var");
+      name.textContent = V[k][0]; desc.textContent = V[k][1];
+      for (var i = 0; i < opts.length; i++) opts[i].setAttribute("aria-pressed", opts[i] === this ? "true" : "false");
+    });
+  })();
+
+  /* e-mail digitado torto: sugere o conserto, não trava o envio */
+  (function () {
+    var el = document.getElementById("f-email"), s = document.getElementById("email-sugg");
+    if (!el || !s) return;
+    var FIX = { "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmal.com": "gmail.com", "gmail.con": "gmail.com", "gmail.co": "gmail.com", "gmail.com.br": "gmail.com", "gamil.com": "gmail.com", "gnail.com": "gmail.com",
+      "hotmial.com": "hotmail.com", "hotmai.com": "hotmail.com", "hotmail.con": "hotmail.com", "hotmal.com": "hotmail.com", "hotmil.com": "hotmail.com",
+      "outlok.com": "outlook.com", "outloo.com": "outlook.com", "outlook.con": "outlook.com", "yaho.com": "yahoo.com", "yahoo.con": "yahoo.com", "yahoo.com.b": "yahoo.com.br", "iclod.com": "icloud.com", "icloud.con": "icloud.com" };
+    function check() {
+      var v = el.value.trim(), at = v.lastIndexOf("@"), fix = at > 0 ? FIX[v.slice(at + 1).toLowerCase()] : null;
+      if (!fix) { s.hidden = true; return; }
+      s.textContent = "Você quis dizer " + v.slice(0, at + 1) + fix + "?";
+      s.dataset.fix = v.slice(0, at + 1) + fix; s.hidden = false;
+    }
+    el.addEventListener("blur", check);
+    el.addEventListener("input", function () { s.hidden = true; });
+    s.addEventListener("click", function () { el.value = s.dataset.fix; s.hidden = true; el.dispatchEvent(new Event("input", { bubbles: true })); });
+  })();
+</script>
+<script src="/franco1712/assets/form.js"></script>
+</body>
+</html>
