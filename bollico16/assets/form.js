@@ -15,7 +15,7 @@
   var FORM_ID = "form6262311103"; /* mesma forma Tilda da resenha3 (projeto 10871411) */
   /* Depois do envio vai direto pro grupo da live no WhatsApp (Karolina, 04.12),
      como na resenha3. Vazio = mostra a confirmação aqui mesmo. */
-  var SUCCESS_URL = "https://chat.whatsapp.com/DI8dgVMEv6QE8VmoVkNwei";
+  var SUCCESS_URL = "https://chat.whatsapp.com/EkZGuESM6FeLCXqBMykdTy";
   var BTN = CFG.button || "Garantir minha vaga grátis";
 
   var q = new URLSearchParams(location.search);
