@@ -11,7 +11,9 @@
 (function () {
   "use strict";
   var CFG = window.LIVE_FORM || {};
-  var LIVE = "live091226";
+  /* Código do lead no Make (page). A página pode trocar com LIVE_FORM.live:
+     /bollico16-ia manda auto-bollico16-ia (Karolina, 09.12). */
+  var LIVE = CFG.live || "live091226";
   var FORM_ID = "form6262311103"; /* mesma forma Tilda da resenha3 (projeto 10871411) */
   /* Depois do envio vai direto pro grupo da live no WhatsApp (Karolina, 04.12),
      como na resenha3. Vazio = mostra a confirmação aqui mesmo. */
