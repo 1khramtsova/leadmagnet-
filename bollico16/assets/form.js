@@ -4,16 +4,16 @@
 
      window.LIVE_FORM = { variant: "brilho" | "ia" | "doc", button: "texto do botão" };
 
-   A forma é a mesma da resenha3, só muda o page (live091226): POST /api/lead
-   com live = "live091226"; o servidor repassa pro Make exatamente o que a
+   A forma é a mesma da resenha3, só muda o page (auto-bollico16-ia): POST /api/lead
+   com live = "auto-bollico16-ia"; o servidor repassa pro Make exatamente o que a
    forma Tilda manda (page, formid, tranid, COOKIES, utm_*). As versões A/B/C
    se separam no CRM pelo utm_content = nome do conjunto (_lpA / _lpB / _lpC). */
 (function () {
   "use strict";
   var CFG = window.LIVE_FORM || {};
-  /* Código do lead no Make (page). A página pode trocar com LIVE_FORM.live:
-     /bollico16-ia manda auto-bollico16-ia (Karolina, 09.12). */
-  var LIVE = CFG.live || "live091226";
+  /* Código do lead no Make (page): auto-bollico16-ia nas três versões desde 10.12
+     (Karolina); antes era live091226. A página pode trocar com LIVE_FORM.live. */
+  var LIVE = CFG.live || "auto-bollico16-ia";
   var FORM_ID = "form6262311103"; /* mesma forma Tilda da resenha3 (projeto 10871411) */
   /* Depois do envio vai direto pro grupo da live no WhatsApp (Karolina, 04.12),
      como na resenha3. Vazio = mostra a confirmação aqui mesmo. */
