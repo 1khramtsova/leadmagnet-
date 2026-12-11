@@ -15,7 +15,7 @@
   var FORM_ID = "form6262311103"; /* mesma forma Tilda da resenha3 (projeto 10871411) */
   /* Depois do envio: grupo da live no WhatsApp, como na resenha3 e na Bollico.
      O link do grupo ainda não chegou (04.12) — vazio = mostra a confirmação aqui mesmo. */
-  var SUCCESS_URL = "";
+  var SUCCESS_URL = "https://chat.whatsapp.com/HpAcoE4W8MVFJFZkevWI06";
   var BTN = CFG.button || "Garantir minha vaga grátis";
 
   var q = new URLSearchParams(location.search);
