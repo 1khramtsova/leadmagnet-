@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script src="/shared/jp-track.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipe de IA pra sua loja no Mercado Livre · live gratuita com Thiago Franco · 17/12, 19h</title>
+<meta name="description" content="Você vende no Mercado Livre e ainda confere preço de concorrente na mão? Ao vivo, Thiago Franco monta numa loja real uma equipe de IA que faz isso todo dia. Quinta, 17/12, às 19h. Grátis.">
+<meta property="og:title" content="Você vende no Mercado Livre e ainda confere preço de concorrente na mão?">
+<meta property="og:description" content="Ao vivo, Thiago Franco monta numa loja real uma equipe de IA que faz isso todo dia. Sem programar. Quinta, 17/12, 19h. Grátis.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Branco no preto: continua o criativo "preto" (fr1712b2_02-preto / 05-preto-data).
+     Mesmo título e mesma oferta, contagem até a live e a ficha clássica
+     (campos à vista, como em /franco1712) logo na primeira tela. */
+  :root {
+    --bg: #0b0b0c; --panel: #141416; --hair: #2c2c30; --rule: #3a3a40;
+    --white: #fff; --text: #d6d6da; --mute: #a6a6ad; --sun: #ffe600; --sun-d: #e6cf00;
+    --field: #fff; --ink: #111113; --ph: #6a6a72; --bad: #ff7a7a;
+    --display: "Archivo", "Inter", system-ui, sans-serif;
+    --ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --out: cubic-bezier(.16, 1, .3, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 16px; color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.5 var(--ui); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--sun); color: var(--ink); }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  a { color: var(--white); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- topo ---------- */
+  .top { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 6px; }
+  .top .jp { height: 34px; width: auto; }
+  .top .mle { height: 46px; width: auto; }
+
+  /* ---------- primeira tela ---------- */
+  .hero { display: grid; gap: 22px; padding-top: 14px; padding-bottom: 40px; }
+  h1 { font: 900 31px/1.05 var(--display); letter-spacing: -.02em; color: var(--white); text-wrap: balance; }
+  h1 .y { color: var(--sun); white-space: nowrap; }
+  .offer { margin-top: 14px; font-size: 17px; line-height: 1.45; color: var(--text); max-width: 46ch; }
+  .offer b { color: var(--white); font-weight: 700; }
+  .spk { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; margin-top: 18px; }
+  .spk img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 10%; background: #2a2a2e; }
+  .spk p { font-size: 15px; line-height: 1.35; color: var(--text); }
+  .spk b { color: var(--white); font-weight: 700; }
+
+  /* ---------- contagem + ficha ---------- */
+  .signup { scroll-margin-top: 12px; }
+  .timer { border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); padding: 14px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .timer .tl { font: 600 14px/1.25 var(--ui); color: var(--mute); max-width: 9ch; }
+  .cells { display: flex; gap: 6px; font-variant-numeric: tabular-nums; }
+  .cell { width: 54px; padding: 8px 0 7px; background: var(--panel); border: 1px solid var(--hair); border-radius: 10px; text-align: center; }
+  .cell b { display: block; font: 800 25px/1 var(--display); color: var(--white); letter-spacing: -.01em; }
+  .cell i { display: block; font: 500 11px/1 var(--ui); font-style: normal; color: var(--mute); margin-top: 5px; }
+  .t-live { display: none; font: 800 20px/1.2 var(--display); color: var(--sun); }
+  .timer.is-live .tl, .timer.is-live .cells { display: none; }
+  .timer.is-live .t-live { display: block; }
+
+  .form-h { margin: 20px 0 14px; }
+  .form-h h2 { font: 800 22px/1.15 var(--display); letter-spacing: -.01em; color: var(--white); }
+  .form-h p { margin-top: 5px; font-size: 15px; color: var(--text); }
+  .f { margin-bottom: 11px; }
+  .f > label { display: block; font-size: 14px; font-weight: 500; margin: 0 0 6px; color: var(--text); }
+  .f > label.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .f input, .f select { width: 100%; font: 400 16px/1.25 var(--ui); color: var(--ink); background: var(--field); border: 2px solid var(--field); border-radius: 10px; padding: 14px 15px; appearance: none; -webkit-appearance: none; caret-color: var(--ink); color-scheme: light; }
+  .f input::placeholder { color: var(--ph); }
+  .f select { background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 20px) 52%, calc(100% - 14px) 52%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 38px; }
+  .f input:focus, .f select:focus { outline: none; border-color: var(--sun); box-shadow: 0 0 0 3px rgba(255,230,0,.35); }
+  .ph { display: flex; gap: 8px; }
+  .ph .cc { flex: none; display: flex; align-items: center; padding: 0 13px; border-radius: 10px; background: var(--field); border: 2px solid var(--field); color: var(--ink); font-weight: 500; }
+  .cc-pick { position: relative; gap: 8px; cursor: pointer; white-space: nowrap; }
+  .cc-pick::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: translateY(-2px) rotate(45deg); }
+  .cc-pick:focus-within { border-color: var(--sun); box-shadow: 0 0 0 3px rgba(255,230,0,.35); }
+  .f .cc-pick select { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+  .ph input { flex: 1; min-width: 0; }
+  .err { display: none; color: var(--bad); font-size: 13px; font-weight: 600; margin-top: 5px; }
+  .bad .err { display: block; }
+  .bad input, .bad select { border-color: var(--bad); }
+  .cb { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.4; color: var(--mute); margin: 6px 0 16px; cursor: pointer; }
+  .cb input { width: 19px; height: 19px; margin: 0; accent-color: var(--sun); flex: none; }
+  .cb a { color: var(--text); }
+  #r-cb .err { margin: -10px 0 12px; }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; border: 0; border-radius: 999px; background: var(--sun); color: var(--ink); font: 900 17px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; padding: 19px 22px; cursor: pointer; text-decoration: none; transition: transform .16s var(--out), background .2s; }
+  .btn:hover { background: #fff04d; }
+  .btn:active { transform: translateY(1px) scale(.99); background: var(--sun-d); }
+  .btn[disabled] { opacity: .65; cursor: progress; }
+  .status { font-size: 14px; font-weight: 600; color: var(--bad); margin-top: 10px; min-height: 1em; text-align: center; }
+  .status:empty { display: none; }
+  .after { font-size: 13.5px; color: var(--mute); margin-top: 12px; text-align: center; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  #done { padding: 22px 0 6px; }
+  #done h3 { font: 800 22px/1.2 var(--display); color: var(--sun); margin-bottom: 6px; }
+  #done p { margin-bottom: 16px; color: var(--text); }
+
+  /* ---------- o que a equipe faz ---------- */
+  .tasks h2, .sec h2 { font: 800 24px/1.12 var(--display); letter-spacing: -.012em; color: var(--white); text-wrap: balance; }
+  .tasks ul { margin-top: 14px; border-bottom: 1px solid var(--hair); }
+  .tasks li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: center; padding: 13px 0; border-top: 1px solid var(--hair); font: 800 20px/1.15 var(--display); color: var(--white); }
+  .tasks li svg { width: 24px; height: 24px; fill: none; stroke: var(--sun); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .tasks .note { margin-top: 14px; font-size: 16px; color: var(--text); }
+  .tasks .note b { color: var(--white); }
+
+  .sec { padding: 44px 0; border-top: 1px solid var(--hair); }
+  .sec .lede { margin-top: 10px; font-size: 16px; color: var(--text); max-width: 60ch; }
+
+  /* exemplo: mensagens da equipe de IA */
+  .msgs { margin-top: 20px; display: grid; gap: 10px; max-width: 620px; }
+  .msgs li { background: var(--panel); border: 1px solid var(--hair); border-radius: 14px 14px 14px 4px; padding: 12px 14px 13px; }
+  .msgs .who-m { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; color: var(--sun); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .msgs .who-m time { color: var(--mute); font-weight: 500; }
+  .msgs p { font-size: 15.5px; line-height: 1.45; color: var(--white); }
+  .cap { margin-top: 12px; font-size: 13.5px; color: var(--mute); }
+  .js .msgs li { opacity: 0; transform: translateY(12px); }
+  .js .msgs.in li { opacity: 1; transform: none; transition: opacity .6s var(--out), transform .6s var(--out); }
+  .js .msgs.in li:nth-child(2) { transition-delay: .35s; }
+  .js .msgs.in li:nth-child(3) { transition-delay: .7s; }
+
+  /* quem */
+  .who { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; }
+  .who img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: 50% 10%; background: #2a2a2e; }
+  .who h2 { font-size: 22px; }
+  .who .role { margin-top: 3px; font-size: 14.5px; color: var(--sun); font-weight: 600; }
+  .bio { margin-top: 16px; font-size: 16px; color: var(--text); max-width: 62ch; }
+  .bio b { color: var(--white); }
+
+  .final { text-align: center; }
+  .final h2 { max-width: 20ch; margin: 0 auto; }
+  .final p { margin: 10px auto 22px; color: var(--text); }
+  .final .btn { max-width: 420px; margin: 0 auto; }
+
+  .foot { border-top: 1px solid var(--hair); padding-top: 22px; padding-bottom: 110px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--mute); }
+  .foot img { height: 40px; width: auto; }
+  .foot a { color: var(--mute); }
+
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 22px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, rgba(11,11,12,1) 62%, rgba(11,11,12,0)); transition: transform .3s var(--out); }
+  .sticky .btn { max-width: 460px; margin: 0 auto; }
+  .sticky.hide { transform: translateY(110%); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .msgs li { opacity: 1; transform: none; transition: none !important; }
+    .btn, .sticky { transition: none; }
+  }
+  @media (max-width: 379px) { h1 { font-size: 28px; } }
+  @media (max-width: 339px) { .cell { width: 48px; } .cell b { font-size: 22px; } }
+
+  /* ---------- desktop ---------- */
+  @media (min-width: 900px) {
+    .wrap { padding: 0 32px; }
+    .top { padding-top: 24px; padding-bottom: 0; }
+    .top .jp { height: 44px; } .top .mle { height: 64px; }
+    .hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); grid-template-areas: "pitch signup" "tasks signup"; grid-template-rows: auto 1fr; column-gap: 56px; row-gap: 30px; padding-top: 34px; padding-bottom: 72px; align-items: start; }
+    .pitch { grid-area: pitch; }
+    .tasks { grid-area: tasks; }
+    .signup { grid-area: signup; background: var(--panel); border: 1px solid var(--hair); border-radius: 22px; padding: 22px 26px 26px; }
+    h1 { font-size: 52px; line-height: 1.02; }
+    .offer { font-size: 20px; margin-top: 20px; }
+    .spk { grid-template-columns: 60px 1fr; gap: 14px; margin-top: 24px; }
+    .spk img { width: 60px; height: 60px; }
+    .spk p { font-size: 17px; }
+    .timer { border-top: 0; padding: 0 0 18px; }
+    .cell { width: 62px; background: var(--bg); }
+    .cell b { font-size: 28px; }
+    .form-h h2 { font-size: 26px; }
+    .tasks h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .tasks ul { margin-top: 0; }
+    .tasks li { font-size: 23px; padding: 14px 0; }
+    .tasks .note { font-size: 17px; }
+    .sec { padding: 72px 0; }
+    .sec h2, .tasks h2 { font-size: 34px; }
+    .sec .lede { font-size: 18px; }
+    .two { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: 64px; align-items: start; }
+    .two .msgs { margin-top: 0; }
+    .who { grid-template-columns: 132px 1fr; gap: 26px; }
+    .who img { width: 132px; height: 132px; }
+    .who h2 { font-size: 30px; }
+    .who .role { font-size: 16px; }
+    .bio { font-size: 18px; margin: 22px 0 0 158px; }
+    .foot { padding-bottom: 28px; }
+    .sticky { display: none; }
+  }
+  @media (min-width: 900px) and (max-width: 1080px) { h1 { font-size: 44px; } .hero { column-gap: 40px; } .cell { width: 54px; } }
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <img class="jp" src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147">
+  <img class="mle" src="/bollico16/assets/ml-emblem.png" alt="Mercado Livre" width="1032" height="718">
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="pitch">
+      <h1>Você vende no <span class="y">Mercado Livre</span> e ainda confere preço de concorrente na mão?</h1>
+      <p class="offer">Ao vivo, <b>Thiago Franco</b> monta numa loja real uma equipe de IA que faz isso todo dia. Sem programar.</p>
+      <div class="spk">
+        <img src="/franco1712/assets/thiago-bust.webp" alt="Thiago Franco" width="560" height="560" fetchpriority="high">
+        <p>Live gratuita e online com <b>Thiago Franco</b>, embaixador oficial do Mercado Livre</p>
+      </div>
+    </div>
+
+    <div class="signup" id="ficha-host">
+      <div class="timer" data-countdown role="timer" aria-label="Tempo até a live">
+        <span class="tl">A live começa em</span>
+        <div class="cells">
+          <span class="cell"><b data-d>00</b><i>dias</i></span>
+          <span class="cell"><b data-h>00</b><i>horas</i></span>
+          <span class="cell"><b data-m>00</b><i>min</i></span>
+          <span class="cell"><b data-s>00</b><i>seg</i></span>
+        </div>
+        <span class="t-live">Ao vivo agora</span>
+      </div>
+
+      <div class="form-h" id="ficha">
+        <h2>Garanta sua vaga grátis</h2>
+        <p>Quinta, 17/12, às 19h. O link chega no seu WhatsApp.</p>
+      </div>
+      <form id="ficha-form" novalidate>
+        <!-- Mesma forma da resenha3 (Tilda rec6262311103), só o page muda: live171226 -->
+        <div class="f" id="r-name"><label class="sr" for="f-name">Nome</label><input id="f-name" name="name" autocomplete="name" placeholder="Nome"><div class="err">Campo obrigatório</div></div>
+        <div class="f" id="r-phone"><label class="sr" for="f-phone">Telefone</label><div class="ph"><span class="cc">🇧🇷 +55</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(99) 99999-9999" maxlength="15"></div><div class="err">O telefone está incorreto</div></div>
+        <div class="f" id="r-email"><label class="sr" for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="E-mail"><div class="err">O e-mail está incorreto</div></div>
+        <div class="f" id="r-meli"><label for="f-meli">Onde você vende hoje?</label>
+          <select id="f-meli" name="meli-shopee">
+            <option value="">Escolha uma opção</option>
+            <option>Só no Mercado Livre</option>
+            <option>Só na Shopee</option>
+            <option>Nos dois (Mercado Livre e Shopee)</option>
+            <option>Estou começando / Outro</option>
+          </select><div class="err">Campo obrigatório</div></div>
+        <div class="f" id="r-fat"><label for="f-fat">Qual é o faturamento mensal do seu negócio?</label>
+          <select id="f-fat" name="faturamento">
+            <option value="">Escolha uma opção</option>
+            <option>Menos de R$ 25.000</option>
+            <option>R$ 25.000 – 100.000</option>
+            <option>R$ 100.000 – 500.000</option>
+            <option>R$ 500.000 – 2.500.000</option>
+            <option>Mais de R$ 2.500.000</option>
+          </select><div class="err">Campo obrigatório</div></div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div id="r-cb"><label class="cb"><input id="f-cb" type="checkbox" name="checkbox" value="yes" checked> <span>Nós processamos seus dados de acordo com a nossa <a href="https://joompulse.com/policy" target="_blank" rel="noopener">política de privacidade</a></span></label><div class="err">Campo obrigatório</div></div>
+        <button class="btn" type="submit">Garantir minha vaga grátis</button>
+        <div class="status" role="status" aria-live="polite"></div>
+        <p class="after">Não cobra nada. O WhatsApp é só pra te mandar o link.</p>
+      </form>
+      <div id="done" hidden>
+        <h3>Vaga garantida</h3>
+        <p>Quinta, 17/12, às 19h. O link da live chega no seu WhatsApp.</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Live%3A%20equipe%20de%20IA%20pra%20sua%20loja%20no%20Mercado%20Livre%20com%20Thiago%20Franco&dates=20261217T220000Z/20261217T233000Z&details=Live%20gratuita%20com%20Thiago%20Franco.%20O%20link%20chega%20no%20WhatsApp.">Adicionar à agenda</a>
+      </div>
+    </div>
+
+    <div class="tasks">
+      <h2>O que essa equipe de IA faz na sua loja</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>vigia seus concorrentes</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>confere preços</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>caça reclamações</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>revisa seus anúncios</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>monta relatórios</li>
+      </ul>
+      <p class="note"><b>Sem programar. Sem equipe técnica.</b> Se você usa WhatsApp, você consegue.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap two">
+      <div>
+        <h2>O que a equipe de IA te manda de manhã</h2>
+        <p class="lede">Na live, Thiago Franco mostra o que já dá pra delegar hoje e monta cada função ao vivo, numa loja real do Mercado Livre.</p>
+      </div>
+      <div>
+      <ul class="msgs" id="msgs">
+        <li><div class="who-m"><span>IA · concorrentes</span><time>06:02</time></div><p>Separei o que mudou nos seus concorrentes desde ontem: preço, estoque e anúncios novos.</p></li>
+        <li><div class="who-m"><span>IA · reclamações</span><time>06:03</time></div><p>Chegaram reclamações novas. Organizei por anúncio, com o motivo de cada uma.</p></li>
+        <li><div class="who-m"><span>IA · anúncios</span><time>06:05</time></div><p>Terminei a revisão dos seus anúncios. Montei a lista do que corrigir primeiro.</p></li>
+      </ul>
+      <p class="cap">Exemplo. A equipe de verdade é montada ao vivo, na quinta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="who">
+        <img src="/franco1712/assets/thiago-bust.webp" alt="Thiago Franco" width="560" height="560" loading="lazy">
+        <div>
+          <h2>Thiago Franco</h2>
+          <p class="role">Embaixador oficial do Mercado Livre</p>
+        </div>
+      </div>
+      <p class="bio">Começou do zero no Mercado Livre e hoje fatura <b>mais de R$ 1 milhão por mês</b> com seu e-commerce. É fundador e CEO da ICOMM. Sua consultoria, premiada pelo Meli, já ajudou mais de 10 mil sellers.</p>
+    </div>
+  </section>
+
+  <section class="sec final">
+    <div class="wrap">
+      <h2>Quinta, 17/12, às 19h. Ao vivo e de graça.</h2>
+      <p>Você se inscreve agora e o link chega no seu WhatsApp.</p>
+      <a class="btn" href="#ficha">Garantir minha vaga grátis</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <img src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147" loading="lazy">
+  <a href="https://joompulse.com/policy" target="_blank" rel="noopener">Política de privacidade</a>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#ficha">Garantir minha vaga grátis</a></div>
+
+<script>
+  window.LIVE_FORM = { variant: "preto", button: "Garantir minha vaga grátis" };
+  /* as três mensagens do exemplo chegam uma depois da outra quando entram na tela */
+  (function () {
+    var m = document.getElementById("msgs");
+    if (!m || !("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("js");
+    new IntersectionObserver(function (en, io) { if (en[0].isIntersecting) { m.classList.add("in"); io.disconnect(); } }, { threshold: .25 }).observe(m);
+  })();
+</script>
+<script src="/franco1712/assets/form.js"></script>
+</body>
+</html>
