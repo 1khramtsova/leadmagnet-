@@ -1,8 +1,8 @@
 /* Ficha de inscrição — live Thiago Franco, quinta 17/12/2026, 19h.
-   Uma lógica pras três versões do lendingue (/franco1712, /franco1712-vaga,
-   /franco1712-equipe). Cada página define antes deste script:
+   Uma lógica pra todas as versões do lendingue (/franco1712, -vaga, -equipe,
+   -anuncio, -preto, -live...). Cada página define antes deste script:
 
-     window.LIVE_FORM = { variant: "a" | "vaga" | "equipe", button: "texto do botão" };
+     window.LIVE_FORM = { variant: "a" | "vaga" | "equipe" | ..., button: "texto do botão" };
 
    Mesma forma da resenha3 e da Bollico 9/12, só muda o page (live171226):
    POST /api/lead com live = "live171226"; o servidor repassa pro Make
@@ -17,6 +17,19 @@
      Link do grupo da live171226 (Karolina, 11.12). Vazio = mostra a confirmação aqui mesmo. */
   var SUCCESS_URL = "https://chat.whatsapp.com/HpAcoE4W8MVFJFZkevWI06";
   var BTN = CFG.button || "Garantir minha vaga grátis";
+
+  /* Depois da ficha (Karolina, 15.12: "corrige tudo isso"): todo mundo passa pelo
+     robô, como em br.joompulse.com/inscricao-confirmada da Tilda: a pessoa manda
+     "Confirmo minha participação!" e é por lá que recebe lembretes e o link pessoal
+     da live. Depois, o botão do grupo. De 11.12 a 15.12 a ficha levava direto pro
+     grupo; a divisão por hora (L1 no HYPOTHESES-LOG) não foi pro ar.
+     ?after=group leva direto pro grupo, só pra conferir. */
+  var CONFIRM_URL = "https://wa.me/5511939265561?text=" + encodeURIComponent("Confirmo minha participação!");
+  function afterArm() {
+    var f = q.get("after") || CFG.after;
+    return f === "group" ? "group" : "confirm";
+  }
+  function track(ev, arm) { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: ev, after_form_arm: arm }); }
 
   var q = new URLSearchParams(location.search);
   var UTM = {};
@@ -137,10 +150,35 @@
     return ok;
   }
 
-  function done() {
-    if (SUCCESS_URL) { setTimeout(function () { location.href = SUCCESS_URL; }, 500); return; }
+  /* passo de confirmação: reaproveita o bloco #done e o botão de cada página */
+  function confirmStep(d) {
+    var old = d.querySelector("a"), cls = old ? old.className : "btn";
+    var hadTitle = !!d.querySelector("h3");
+    Array.prototype.slice.call(d.querySelectorAll("h3, p, a")).forEach(function (n) { n.remove(); });
+    var el = function (tag, text) { var n = document.createElement(tag); n.textContent = text; d.appendChild(n); return n; };
+    var ghost = "background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none;";
+    var link = function (text, href, ev) {
+      var a = el("a", text); a.className = cls; a.href = href; a.target = "_blank"; a.rel = "noopener";
+      a.addEventListener("click", function () { track(ev, "confirm"); });
+      return a;
+    };
+    var t = el(hadTitle ? "h3" : "p", "Falta um passo: confirme sua participação");
+    if (!hadTitle) t.style.fontWeight = "700";
+    el("p", "Toque no botão e envie a mensagem pronta pro nosso robô no WhatsApp. É por lá que chegam os lembretes e o link da live.");
+    var robot = link("Confirmar no WhatsApp", CONFIRM_URL, "after_form_confirm_click");
+    var next = el("p", "Depois, entre no grupo da live:"); next.style.margin = "18px 0 10px";
+    var group = link("Entrar no grupo da live", SUCCESS_URL, "after_form_group_click");
+    group.style.cssText = ghost;
+    /* depois do toque no robô, o destaque passa pro grupo */
+    robot.addEventListener("click", function () { robot.style.cssText = ghost; group.style.cssText = ""; });
+  }
+
+  function done(arm) {
+    track("after_form", SUCCESS_URL ? arm : "inline");
+    if (SUCCESS_URL && arm !== "confirm") { setTimeout(function () { location.href = SUCCESS_URL; }, 500); return; }
     form.hidden = true;
     var d = $("done");
+    if (d && SUCCESS_URL) confirmStep(d);
     if (d) { d.hidden = false; d.scrollIntoView({ behavior: "smooth", block: "center" }); }
   }
 
@@ -154,6 +192,7 @@
     if (!validate(v)) { var b = form.querySelector(".bad"); if (b) b.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     var btn = form.querySelector("button[type=submit]"), st = form.querySelector(".status");
     sending = true; btn.disabled = true; btn.textContent = "Enviando…"; st.textContent = "";
+    var arm = afterArm(); /* decidido na hora do envio, que é a hora que fica no CRM */
     var body = {
       live: LIVE, submission_id: sid(),
       Name: v.name, Phone: "+" + CODES[country] + " " + (country === "BR" ? fmt(v.phone) : v.phone), Email: v.email,
@@ -169,7 +208,7 @@
         if (x.j && x.j.ok) {
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: "submit_" + FORM_ID });
-          done();
+          done(arm);
           return;
         }
         btn.disabled = false; btn.textContent = BTN;
