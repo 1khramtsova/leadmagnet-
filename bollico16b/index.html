@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/jp-track.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pedido de estoque para janeiro, ao vivo com Gabriel Bollico · 19h · JoomPulse</title>
+<title>Para quem vende no Mercado Livre: pedido de estoque para janeiro, ao vivo com Gabriel Bollico · 19h · JoomPulse</title>
 <meta name="description" content="Para quem já vende no Mercado Livre e vai repor estoque para janeiro. Ao vivo: a IA monta um pedido de estoque para janeiro e Gabriel Bollico corrige na sua frente. Às 19h (Brasília), online e grátis.">
 <meta property="og:title" content="Pedido de estoque para janeiro, ao vivo com Gabriel Bollico">
 <meta property="og:description" content="A IA monta o pedido, Gabriel Bollico corrige na sua frente. Live gratuita às 19h (Brasília).">
@@ -17,14 +17,14 @@
      но улучшенный"). Esqueleto do autolive bollico-15 na Tilda (barra do timer, primeira tela azul
      com a ficha, passos 01–03, bloco amarelo, quem apresenta) com o tema da live de 9/12.
      O que muda em relação ao bollico-15: a ficha começa na primeira tela do celular; o rosto e a
-     credencial do Gabriel ficam ao lado do título; Mercado Livre e Shopee em logo grande; o passo 02
+     credencial do Gabriel ficam ao lado do título; "Para quem vende no Mercado Livre" em destaque
+     (15.12, Karolina: sem o logo do Mercado Livre e sem o azul — primeira tela amarela); o passo 02
      fala do Gabriel (no bollico-15 diz "Alexandre Nogueira"); o botão diz o que acontece (no
      bollico-15 é "Quero montar minha equipe de IA", de outra live); um bloco explica o passo do robô
      do WhatsApp antes de a pessoa chegar nele. Data e timer: form.js (todo dia, 19h de Brasília). */
   :root {
     --ink: #121316; --ink-2: #2a2c33; --muted: #5b5e68;
-    --blue: #2d4bf0; --blue-2: #4466ff; --blue-d: #1f37c4; --sky: #e8edff;
-    --sun: #ffe600; --sun-d: #f2d600; --cream: #f6f4ef; --white: #fff;
+    --sun: #ffe600; --sun-2: #fff47a; --sun-d: #f5d900; --cream: #f6f4ef; --white: #fff;
     --red: #e0332b; --green: #12a150; --line: #d9dbe4;
     --wide: "Archivo", "Arial Black", sans-serif;
   }
@@ -48,44 +48,42 @@
   .sep { color: #5b5e68; font-weight: 700; padding-top: 3px; }
 
   /* primeira tela */
-  .hero { background: radial-gradient(120% 90% at 85% 0%, var(--blue-2) 0%, var(--blue) 45%, var(--blue-d) 100%); color: var(--white); padding: 20px 0 28px; position: relative; overflow: hidden; }
+  .hero { background: radial-gradient(110% 80% at 90% 0%, var(--sun-2) 0%, var(--sun) 50%, var(--sun-d) 100%); color: var(--ink); padding: 20px 0 28px; position: relative; overflow: hidden; }
   .hero-grid { display: grid; gap: 18px; }
-  .logos { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .logos .jp { height: 34px; width: auto; }
-  .logos .div { width: 1px; height: 30px; background: rgba(255,255,255,.35); }
-  .logos .ml { height: 40px; width: auto; }
-  .logos .sp { height: 38px; width: auto; }
-  .pill { display: inline-block; background: var(--sun); color: var(--ink); font-weight: 700; font-size: 13px; padding: 5px 12px; border-radius: 999px; margin: 16px 0 12px; }
-  h1 { font-size: clamp(25px, 6.9vw, 29px); color: var(--sun); }
-  .lead { font-weight: 700; font-size: 17px; line-height: 1.4; margin: 12px 0 0; max-width: 40ch; }
+  .jp-logo { height: 34px; width: auto; }
+  /* o público, grande: no lugar do logo do Mercado Livre */
+  .for { font-family: var(--wide); font-stretch: 125%; font-weight: 800; font-size: clamp(19px, 5.3vw, 22px); line-height: 1.35; margin: 18px 0 12px; }
+  .for .ml { display: inline-block; background: var(--ink); color: var(--sun); padding: 1px 9px 3px; border-radius: 6px; transform: rotate(-1.5deg); white-space: nowrap; }
+  h1 { font-size: clamp(25px, 6.9vw, 29px); color: var(--ink); }
+  .lead { font-weight: 600; font-size: 17px; line-height: 1.4; margin: 12px 0 0; max-width: 40ch; color: var(--ink-2); }
   .host { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; }
-  .host img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid var(--sun); flex: none; }
+  .host img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid var(--ink); flex: none; }
   .host b { display: block; font-size: 16px; }
-  .host span { display: block; font-size: 13px; color: #dfe4ff; line-height: 1.35; }
+  .host span { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.35; }
   .hero-photo { display: none; }
 
   /* ficha */
-  .card { background: var(--white); color: var(--ink); border-radius: 22px; padding: 18px 16px 18px; box-shadow: 0 18px 50px rgba(10, 20, 90, .28); }
-  .datechip { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--sky); color: var(--blue-d); border-radius: 12px; padding: 10px 12px; font-weight: 700; font-size: 15px; text-align: center; margin-bottom: 14px; }
+  .card { background: var(--white); color: var(--ink); border-radius: 22px; padding: 18px 16px 18px; box-shadow: 0 18px 50px rgba(70, 55, 0, .25); }
+  .datechip { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--ink); color: var(--sun); border-radius: 12px; padding: 10px 12px; font-weight: 700; font-size: 15px; text-align: center; margin-bottom: 14px; }
   .datechip svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
   .f { margin-bottom: 12px; }
   .f label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; color: var(--ink-2); }
   .f input, .f select { width: 100%; font: 500 16px/1.25 "Inter", sans-serif; color: var(--ink); background: #f7f8fb; border: 2px solid var(--line); border-radius: 12px; padding: 13px 13px; appearance: none; -webkit-appearance: none; }
   .f select { background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
-  .f input:focus, .f select:focus { outline: none; border-color: var(--blue); background-color: #fff; }
+  .f input:focus, .f select:focus { outline: none; border-color: var(--ink); background-color: #fff; }
   .ph { display: flex; gap: 8px; }
   .ph .cc { flex: none; display: flex; align-items: center; padding: 0 12px; border-radius: 12px; background: #f7f8fb; border: 2px solid var(--line); font-weight: 600; }
   .cc-pick { position: relative; gap: 8px; cursor: pointer; white-space: nowrap; }
   .cc-pick::after { content: ""; width: 6px; height: 6px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-2px) rotate(45deg); }
-  .cc-pick:focus-within { border-color: var(--blue); background: #fff; }
+  .cc-pick:focus-within { border-color: var(--ink); background: #fff; }
   .f .cc-pick select { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
   .ph input { flex: 1; min-width: 0; }
   .err { display: none; color: var(--red); font-size: 13px; font-weight: 600; margin-top: 5px; }
   .bad .err { display: block; }
   .bad input, .bad select { border-color: var(--red); }
   .cb { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); margin: 4px 0 14px; }
-  .cb input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--blue); flex: none; }
-  .cb a { color: var(--blue-d); }
+  .cb input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--ink); flex: none; }
+  .cb a { color: var(--ink); }
   #r-cb .err { margin: -8px 0 12px; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 14px 20px; border: 0; border-radius: 14px; background: var(--ink); color: var(--sun); font: 700 17px/1.2 "Inter", sans-serif; text-decoration: none; text-align: center; cursor: pointer; transition: transform .15s, background .15s; }
@@ -96,38 +94,39 @@
   .after svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
   #done { text-align: center; padding: 10px 0; }
   #done h3 { font-family: var(--wide); font-stretch: 125%; font-size: 22px; margin-bottom: 8px; }
-  .when { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; font-weight: 600; font-size: 14px; color: #e6eaff; }
+  .when { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; font-weight: 600; font-size: 14px; color: var(--ink); }
   .when span { display: inline-flex; align-items: center; gap: 6px; }
-  .when svg { width: 16px; height: 16px; fill: none; stroke: var(--sun); stroke-width: 2; }
+  .when svg { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 2; }
 
   /* seções */
   section { padding: 56px 0; }
-  .eyebrow { font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); margin: 0 0 10px; }
+  .eyebrow { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); margin: 0 0 10px; }
+  .eyebrow::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--sun); box-shadow: 0 0 0 2px var(--ink); }
   h2 { font-size: clamp(25px, 6.6vw, 40px); }
-  h2 .blue { color: var(--blue); }
+  h2 .hl { background: linear-gradient(transparent 55%, var(--sun) 55%, var(--sun) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .intro { font-size: 17px; color: var(--ink-2); margin: 14px 0 0; max-width: 56ch; }
   .steps { display: grid; gap: 14px; margin: 28px 0 0; }
   .step { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 20px 18px 22px; position: relative; }
-  .step .n { font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: 44px; line-height: 1; color: var(--blue); }
+  .step .n { font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: 44px; line-height: 1; color: var(--ink); }
   .step .ic { position: absolute; top: 18px; right: 18px; width: 42px; height: 42px; border-radius: 11px; background: var(--sun); display: grid; place-items: center; }
   .step .ic svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .step h3 { font-family: var(--wide); font-stretch: 125%; font-weight: 800; font-size: 18px; margin: 14px 0 6px; }
   .step p { margin: 0; color: var(--ink-2); }
   .cta { max-width: 420px; margin: 28px auto 0; }
 
-  .take { background: var(--sun); }
+  .take { background: var(--ink); color: var(--white); }
+  .take h2 .hl { background: none; color: var(--sun); }
   .take-grid { display: grid; gap: 28px; align-items: center; }
   .take ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
-  .take li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.45; }
-  .take li svg { width: 24px; height: 24px; flex: none; fill: var(--ink); }
-  .take .cta .btn { background: var(--blue); color: var(--white); }
-  .take .cta .btn:hover { background: var(--blue-d); }
+  .take li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.45; color: #e9eaee; }
+  .take li svg { width: 24px; height: 24px; flex: none; fill: var(--sun); }
+  .take .cta .btn { background: var(--sun); color: var(--ink); }
+  .take .cta .btn:hover { background: var(--sun-2); }
 
   /* o pedido, com a caneta do Gabriel */
-  .receipt { background: var(--white); border-radius: 6px; padding: 18px 16px 14px; box-shadow: 0 14px 34px rgba(60, 50, 0, .22); transform: rotate(-1.2deg); max-width: 440px; margin: 0 auto; font-family: "Inter", sans-serif; }
+  .receipt { background: var(--white); color: var(--ink); border-radius: 6px; padding: 18px 16px 14px; box-shadow: 0 16px 40px rgba(0, 0, 0, .45); transform: rotate(-1.2deg); max-width: 440px; margin: 0 auto; font-family: "Inter", sans-serif; }
   .r-head { text-align: center; border-bottom: 2px dashed #c7c9d2; padding-bottom: 12px; }
-  .r-logos { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 8px; }
-  .r-logos img { height: 30px; width: auto; }
+  .r-head .tag { display: inline-block; background: var(--sun); color: var(--ink); font-weight: 700; font-size: 11.5px; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
   .r-head b { display: block; font-family: var(--wide); font-stretch: 125%; font-weight: 800; font-size: 15px; letter-spacing: .02em; }
   .r-head small { color: var(--muted); font-size: 12.5px; }
   .r-cols, .r-row { display: grid; grid-template-columns: 1fr 64px 92px; align-items: center; gap: 6px; }
@@ -154,8 +153,8 @@
   .next { background: var(--white); }
   .flow { display: grid; gap: 14px; margin: 26px 0 0; padding: 0; }
   .flow li { list-style: none; display: flex; gap: 14px; align-items: flex-start; background: var(--cream); border-radius: 18px; padding: 16px 16px; }
-  .flow .k { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--wide); font-stretch: 125%; font-weight: 900; color: var(--white); background: var(--blue); }
-  .flow .wa .k { background: var(--green); }
+  .flow .k { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--wide); font-stretch: 125%; font-weight: 900; color: var(--sun); background: var(--ink); }
+  .flow .wa .k { background: var(--green); color: var(--white); }
   .flow b { display: block; font-size: 17px; margin-bottom: 2px; }
   .flow span { color: var(--ink-2); }
 
@@ -167,10 +166,10 @@
   .who-role { color: #c86a00; font-weight: 600; font-style: italic; margin: 4px 0 12px; }
   .facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   .facts li { padding-left: 22px; position: relative; color: var(--ink-2); }
-  .facts li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 3px; background: var(--blue); }
+  .facts li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 3px; background: var(--sun); box-shadow: 0 0 0 2px var(--ink); }
 
   .foot { background: var(--ink); color: #b9bcc6; padding: 28px 0 96px; font-size: 13px; }
-  .foot .logos { justify-content: center; margin-bottom: 14px; }
+  .foot .jp-logo { margin: 0 auto 14px; }
   .foot p { text-align: center; margin: 0; }
   .foot a { color: #e6e8ee; }
 
@@ -196,10 +195,11 @@
     .hero-low { flex: 1; display: grid; grid-template-columns: 1fr 270px; gap: 12px; align-items: end; margin-top: 4px; }
     .hero-low > div:first-child { align-self: start; padding-bottom: 40px; }
     .lead { font-size: 19px; }
-    .logos .jp { height: 42px; } .logos .ml { height: 52px; } .logos .sp { height: 48px; }
+    .hero .jp-logo { height: 40px; }
+    .for { font-size: 28px; margin: 22px 0 14px; }
     .host { display: none; }
-    .hero-photo { display: block; position: relative; width: 270px; filter: drop-shadow(0 20px 30px rgba(0,0,30,.35)); }
-    .hero-photo .tag { position: absolute; left: -40px; bottom: 36px; background: var(--white); color: var(--ink); border-radius: 14px; padding: 9px 13px; font-size: 12.5px; line-height: 1.35; box-shadow: 0 10px 24px rgba(0,0,40,.25); }
+    .hero-photo { display: block; position: relative; width: 270px; filter: drop-shadow(0 20px 30px rgba(70,55,0,.3)); }
+    .hero-photo .tag { position: absolute; left: -40px; bottom: 36px; background: var(--ink); color: var(--white); border-radius: 14px; padding: 9px 13px; font-size: 12.5px; line-height: 1.35; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
     .hero-photo .tag b { display: block; font-size: 14px; }
     .card { margin-bottom: 40px; padding: 22px 22px 20px; }
     section { padding: 80px 0; }
@@ -232,13 +232,8 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <div class="logos">
-        <img class="jp" src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147">
-        <span class="div" aria-hidden="true"></span>
-        <img class="ml" src="/bollico16/assets/ml-emblem.png" alt="Mercado Livre" width="1032" height="718">
-        <img class="sp" src="/bollico16/assets/shopee-bag-solid.png" alt="Shopee" width="400" height="400">
-      </div>
-      <span class="pill">Live gratuita para sellers do Mercado Livre</span>
+      <img class="jp-logo" src="/shared/logo.svg" alt="JoomPulse" width="115" height="56">
+      <p class="for">Para quem vende no <span class="ml">Mercado Livre</span></p>
       <h1 class="wide">Pedido de estoque para janeiro, ao vivo com Gabriel Bollico</h1>
       <div class="hero-low">
         <div>
@@ -301,7 +296,7 @@
 <section>
   <div class="wrap">
     <p class="eyebrow">Como é a live</p>
-    <h2 class="wide">Pedido de estoque na prática. <span class="blue">Com os números do Mercado Livre e a caneta do Gabriel.</span></h2>
+    <h2 class="wide">Pedido de estoque na prática. <span class="hl">Com os números do Mercado Livre e a caneta do Gabriel.</span></h2>
     <p class="intro">Sem apresentação longa: o pedido é montado e corrigido ao vivo, linha por linha.</p>
     <div class="steps">
       <div class="step">
@@ -330,7 +325,7 @@
 <section class="take">
   <div class="wrap take-grid">
     <div>
-      <h2 class="wide">O que você leva desta live</h2>
+      <h2 class="wide">O que você leva <span class="hl">desta live</span></h2>
       <ul>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2l-4-4 1.4-1.4 2.6 2.6 7.6-7.6 1.4 1.4z"/></svg><span>Um pedido de estoque para janeiro montado pela IA com os números do Mercado Livre.</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2l-4-4 1.4-1.4 2.6 2.6 7.6-7.6 1.4 1.4z"/></svg><span>As correções de quem liderou operações com R$ 200 milhões em faturamento anual: o que aprovar, o que cortar, o que mudar.</span></li>
@@ -340,7 +335,7 @@
     </div>
     <div class="receipt" id="receipt">
       <div class="r-head">
-        <div class="r-logos"><img src="/bollico16/assets/ml-emblem.png" alt="Mercado Livre" width="1032" height="718"><img src="/bollico16/assets/shopee-bag-solid.png" alt="Shopee" width="400" height="400"></div>
+        <span class="tag">Loja no Mercado Livre</span>
         <b>PEDIDO DE ESTOQUE · JANEIRO</b>
         <small>montado pela IA com os números do Mercado Livre</small>
       </div>
@@ -388,13 +383,8 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div class="logos">
-      <img class="jp" src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147" loading="lazy">
-      <span class="div" aria-hidden="true"></span>
-      <img class="ml" src="/bollico16/assets/ml-emblem.png" alt="Mercado Livre" width="1032" height="718" loading="lazy">
-      <img class="sp" src="/bollico16/assets/shopee-bag-solid.png" alt="Shopee" width="400" height="400" loading="lazy">
-    </div>
-    <p>JoomPulse · Live com Gabriel Bollico · <a href="https://joompulse.com/policy" target="_blank" rel="noopener">Política de privacidade</a></p>
+    <img class="jp-logo" src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147" loading="lazy">
+    <p>JoomPulse · Live para quem vende no Mercado Livre · <a href="https://joompulse.com/policy" target="_blank" rel="noopener">Política de privacidade</a></p>
   </div>
 </footer>
 
