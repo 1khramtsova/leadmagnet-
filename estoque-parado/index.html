@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script src="/shared/jp-track.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>10 prompts pra girar estoque parado em 2027 · kit grátis pra seller do Mercado Livre | JoomPulse</title>
+<meta name="description" content="Seller do Mercado Livre: 10 prompts pra girar estoque parado em 2027. Grátis. Copia e cola. Os 3 primeiros te dão em uns 15 minutos quanto dinheiro tá parado, variação por variação.">
+<meta property="og:title" content="Seller do Mercado Livre: 10 prompts pra girar estoque parado em 2027.">
+<meta property="og:description" content="Grátis. Copia e cola.">
+<meta name="theme-color" content="#ecebe6">
+<!--
+  Kit «Estoque Parado» (slug estoque-parado). Motor: /shared/kit.js (formulário, lista, WhatsApp).
+  Os prompts estão em /estoque-parado/content.js.
+  Todo bloco com data-proof é cópia de um log da rodada de teste (Leadmagnet kits/2027/tests/estoque-parado/runs):
+  o atributo diz de qual arquivo. tests/estoque-parado/proof_check.py confere cada número contra o log.
+  Loja-exemplo inventada; respostas da IA reais; contas conferidas em Python (verify.py).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/kit-extras.css">
+<style>
+:root{
+  --ground:#ecebe6;         /* a mesa */
+  --paper:#ffffff;          /* a folha */
+  --paper-2:#f6f5f1;        /* um tom abaixo, dentro da folha */
+  --ink:#15171c;
+  --muted:#575b64;
+  --rule:#d6d5cf;           /* pauta das tabelas */
+  --pen:#1546d8;            /* caneta azul: o único acento */
+  --pen-ink:#ffffff;
+  --bad:#b3261e;
+  --f:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace; /* taste-skill-ignore: só no texto literal dos prompts, que é pra copiar */
+  --t-small:14px; --t-body:16px; --t-lead:19px; --t-h2:27px; --t-h1:30px;
+  --gap:16px;
+  /* cena copia-cola do motor */
+  --cp-surface:var(--paper); --cp-ink:var(--ink); --cp-muted:var(--muted); --cp-line:var(--rule);
+  --cp-accent:var(--pen); --cp-accent-ink:var(--pen-ink); --cp-var:#dfe7ff; --cp-chat:var(--paper-2);
+  --cp-font:var(--f); --cp-mono:var(--mono); --cp-r:4px; --kf-ph:#7b7f88;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--t-body)/1.5 var(--f);-webkit-font-smoothing:antialiased;font-synthesis:none;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--pen)}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+table{border-collapse:collapse;width:100%}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gap)}
+.n{font-variant-numeric:tabular-nums}
+
+/* ---------- faixa do topo ---------- */
+.top{padding:14px 0 0}
+.top .wrap{display:flex;align-items:center;gap:12px}
+.top b{flex:1;min-width:0;font:700 16px/1.2 var(--f)}
+.top .jp{height:26px;width:auto;flex:none}
+
+/* ---------- primeira tela ---------- */
+.first{display:grid;gap:14px;padding-top:14px;padding-bottom:40px}
+h1{font:900 var(--t-h1)/1.06 var(--f);letter-spacing:-.022em;text-wrap:balance}
+.sub{font:700 var(--t-lead)/1.25 var(--f);margin-top:8px}
+
+.sheet{background:var(--paper);padding:14px 14px 12px}
+.sheet .ask{font-size:var(--t-body);line-height:1.35;color:var(--muted)}
+.total{margin-top:6px;font:900 32px/1.05 var(--f);letter-spacing:-.025em}
+.total span{display:block;font:700 18px/1.25 var(--f);letter-spacing:-.005em;margin-top:8px}
+.total i{font-style:normal;position:relative;white-space:nowrap}
+.total i::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-5px;height:5px;background:var(--pen);transform:rotate(-.7deg);border-radius:3px}
+.t5{font-size:var(--t-small);line-height:1.2}
+.t5 th{font-weight:600;color:var(--muted);text-align:right;padding:0 0 6px 8px;vertical-align:bottom}
+.t5 th:first-child,.t5 td:first-child{text-align:left;padding-left:0}
+.t5 th:last-child,.t5 td:last-child{text-align:left;padding-left:10px}
+.t5 td{padding:8px 0 8px 8px;border-top:1px solid var(--rule);text-align:right;vertical-align:top;white-space:nowrap}
+.t5 td:first-child{font-weight:700;white-space:normal}
+.t5 td:first-child small,.frag td:first-child small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+.t5 td:last-child{font-weight:700;color:var(--pen);white-space:normal}
+.cap{margin-top:10px;font-size:var(--t-small);line-height:1.4;color:var(--muted)}
+
+.formcard{background:var(--paper);padding:16px 14px 18px;scroll-margin-top:12px}
+.formcard .time{font-size:var(--t-body);line-height:1.4;margin-bottom:14px}
+.formcard .time b{font-weight:700}
+
+.exits{background:var(--ink);color:#fff;padding:16px 14px}
+.exits .sku{font-size:var(--t-small);color:#c9ccd3;margin-top:2px}
+.exits p{font-size:var(--t-body);line-height:1.4}
+.exits p b{font-weight:700}
+.exits ol{margin-top:12px;display:grid;gap:10px}
+.exits li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
+.exits li span{font-size:var(--t-body)}
+.exits li b{font:700 20px/1.1 var(--f);text-align:right}
+.exits li small{grid-column:1/-1;font-size:var(--t-small);color:#c9ccd3}
+.exits li.win b{background:#fff;color:var(--ink);padding:2px 6px;margin-right:-6px}
+.exits .cap{color:#c9ccd3}
+
+/* tabelas de prova no celular: cada linha vira um bloco, com o nome da coluna na frente do valor */
+.first>*,.show>*,.two>*{min-width:0}
+@media (max-width:599px){
+  .stk,.stk tbody{display:block}
+  .stk thead{display:none}
+  .stk tr{display:flex;flex-wrap:wrap;gap:3px 14px;padding:10px 0;border-top:1px solid var(--rule)}
+  .stk tr:first-child{border-top:0;padding-top:2px}
+  .stk td,.frag .stk td,.t5.stk td{display:block;border:0;padding:0;text-align:left;white-space:normal;font-size:15px;line-height:1.3}
+  .stk td:first-child{flex:1 1 100%;font-size:16px}
+  .stk td[data-l]::before{content:attr(data-l) " ";color:var(--muted);font-weight:400}
+  .stk td:first-child small{display:inline;margin-left:8px}
+}
+
+/* ---------- formulário (motor: kf-*) ---------- */
+.kf{display:grid;gap:13px}
+.kf-head{font-size:22px;line-height:1.15}
+.kf-field,.kf-q{display:grid;gap:6px}
+.kf-label{font-size:15px;color:var(--ink)}
+.kf-input{font-size:17px;line-height:1.3;color:var(--ink);background:var(--paper);border:1.5px solid #8b8f98;border-radius:4px;padding:13px 12px;width:100%;min-height:50px;outline:none}
+.kf-input::placeholder{color:var(--kf-ph)}
+.kf-input:focus{border-color:var(--pen);outline:3px solid #dfe7ff;outline-offset:0}
+.kf-bad .kf-input{border-color:var(--bad)}
+.kf-err{font-size:14px;color:var(--bad);min-height:0}
+.kf-err:empty{display:none}
+.kf-hp{position:absolute;left:-9999px;width:2px;height:2px;opacity:0}
+.kf-submit{display:block;width:100%;text-align:center;text-decoration:none;font-size:19px;line-height:1.1;color:var(--pen-ink);background:var(--pen);border:0;border-radius:4px;padding:18px 16px;min-height:58px;cursor:pointer;transition:transform .12s,background .12s}
+.kf-submit:hover{background:#0f37b3}
+.kf-submit:active{transform:translateY(1px)}
+.kf-submit:disabled{opacity:.6;cursor:progress}
+.kf-status{font-size:15px;color:var(--bad);margin:0}
+.kf-status:empty{display:none}
+.kf-fine{font-size:13px;line-height:1.45;color:var(--muted);margin:0}
+.kf-done{text-align:left}
+.kf-check{width:44px;height:44px;border-radius:50%;background:var(--pen);color:var(--pen-ink);display:grid;place-items:center;font-size:24px;font-weight:700}
+.kf-done p{font-size:var(--t-body);margin:0}
+
+/* ---------- seções ---------- */
+.sec{padding-top:56px;padding-bottom:56px}
+.sec h2{font:900 var(--t-h2)/1.08 var(--f);letter-spacing:-.02em;text-wrap:balance;max-width:20ch}
+.sec .intro{margin-top:12px;max-width:60ch}
+
+/* o que o painel não mostra: afirmação + pedaço real da resposta */
+.shows{margin-top:28px;display:grid;gap:36px}
+.show .say{font:700 21px/1.2 var(--f);letter-spacing:-.01em}
+.show .why{margin-top:8px;max-width:52ch}
+.frag{margin-top:14px;background:var(--paper);padding:14px}
+.frag .ask{font-size:var(--t-small);color:var(--muted);margin-bottom:8px}
+.frag table{font-size:var(--t-small);line-height:1.25}
+.frag th{font-weight:600;color:var(--muted);text-align:right;padding:0 0 6px 10px;vertical-align:bottom}
+.frag td{padding:8px 0 8px 10px;border-top:1px solid var(--rule);text-align:right;vertical-align:top}
+.frag th:first-child,.frag td:first-child{text-align:left;padding-left:0}
+.frag td:first-child{font-weight:700}
+.frag td.l,.frag th.l{text-align:left}
+.frag td.v{font-weight:700;color:var(--pen);text-align:left}
+.frag .sum{margin-top:12px;font:400 var(--t-lead)/1.3 var(--f)}
+.frag .sum b{font-weight:700}
+.frag .quote{font-size:var(--t-body);line-height:1.45}
+
+/* o que separar */
+.need{margin-top:24px;display:grid;gap:3px}
+.need li{display:grid;gap:2px;padding:12px 14px;background:var(--paper)}
+.need b{font-weight:700}
+.need span{color:var(--muted)}
+.need em{font-style:normal;font-weight:600;color:var(--ink)}
+.notes{margin-top:20px;display:grid;gap:14px;max-width:62ch}
+.notes b{font-weight:700}
+
+/* cena copia-cola (motor: cp-*) */
+.cp{margin-top:24px;max-width:none}
+.cp-steps span{font-weight:700;font-size:17px}
+.cp-prompt,.cp-chat{box-shadow:none;border:0}
+.cp-code{font-size:13px}
+.cp-tag,.cp-bar{font-size:13px;text-transform:none;letter-spacing:0;font-family:var(--f)}
+.cp-btn{border-radius:4px;font-weight:700}
+.cp-me,.cp-ai{font-size:14px;border-radius:4px}
+.cp-ai{font-family:var(--f);border:0;background:var(--paper)}
+.cp-ai div{white-space:normal}
+.cp-ai b{font-size:12px;border-radius:3px}
+@media (max-width:620px){.cp-chat{display:flex}}
+.cp-me,.cp-ai{animation:none}
+
+/* lista de prompts (motor: kl-*) */
+.list{margin-top:24px;display:grid;gap:10px;counter-reset:k}
+.kl-card{background:var(--paper);padding:16px 14px;display:grid;gap:12px;position:relative}
+.kl-top{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.kl-num{font:700 22px/1 var(--f);font-variant-numeric:tabular-nums;color:var(--ink);min-width:28px;padding-top:2px}
+.kl-title{font:700 18px/1.22 var(--f);letter-spacing:-.005em}
+.kl-why{margin-top:5px;color:var(--muted);line-height:1.4}
+.kl-teaser{display:none}
+.kl-lock{justify-self:start;font-size:0;text-decoration:none;color:var(--pen);font-weight:700;padding:6px 0;margin-left:40px}
+.kl-lock::after{content:"Liberar com o formulário";font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.kl-prompt{margin:0;font:13.5px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;background:var(--paper-2);padding:14px;max-height:340px;overflow:auto;border-radius:4px}
+.kl-var{background:#dfe7ff;color:var(--ink);font-weight:700;border-radius:2px;padding:0 2px}
+.kl-copy{justify-self:start;font:700 16px/1 var(--f);color:var(--pen-ink);background:var(--pen);border:0;border-radius:4px;padding:14px 18px;min-height:48px;cursor:pointer;transition:transform .12s,background .12s}
+.kl-copy:hover{background:#0f37b3}
+.kl-copy:active{transform:translateY(1px)}
+.kl-copied{background:var(--ink)}
+.kl-card:nth-child(3)::after{content:"Até aqui, uns 15 minutos: você já tem o número, os grupos e a conta do Full.";display:block;font:700 var(--t-body)/1.35 var(--f);color:var(--pen);padding-top:2px}
+.kl-card:nth-child(10)::after{content:"Fim da conversa: pedido ao fornecedor, envio pro Full e o plano de 14 dias.";display:block;font:700 var(--t-body)/1.35 var(--f);color:var(--pen);padding-top:2px}
+
+/* perguntas */
+.faq{margin-top:24px;display:grid;gap:18px;max-width:66ch}
+.faq p b{font-weight:700}
+
+/* fecho */
+.close{padding-top:8px;padding-bottom:72px}
+.close p{font:700 var(--t-lead)/1.3 var(--f);max-width:30ch}
+.btn{display:inline-block;margin-top:16px;font:700 18px/1.1 var(--f);color:var(--pen-ink);background:var(--pen);text-decoration:none;border-radius:4px;padding:17px 22px;transition:transform .12s,background .12s}
+.btn:hover{background:#0f37b3}
+.btn:active{transform:translateY(1px)}
+footer{padding:0 0 96px;font-size:var(--t-small);color:var(--muted)}
+footer .wrap{display:grid;gap:10px}
+footer img{height:28px;width:auto}
+footer a{color:var(--ink)}
+
+/* barra fixa no celular */
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ground);padding:10px var(--gap) calc(10px + env(safe-area-inset-bottom));transition:transform .2s}
+.stick .btn{display:block;margin:0;text-align:center}
+.stick.off{transform:translateY(110%)}
+.kit-open .stick,.kit-open .close,.kit-open .formcard .time{display:none}
+
+/* entrada: só quando o script roda; sem script tudo já está visível */
+.js .rise{opacity:0;transform:translateY(18px)}
+.js .rise.in{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rise{opacity:1;transform:none}.js .rise.in{transition:none}}
+
+@media (min-width:600px){
+  :root{--gap:24px;--t-body:17px;--t-h1:40px;--t-h2:34px;--t-lead:21px}
+  .sheet,.formcard,.exits,.frag,.kl-card{padding-left:22px;padding-right:22px}
+  .need li{grid-template-columns:1fr 1.25fr;gap:16px;padding:14px 22px}
+  .t5{font-size:15px}
+  .total{font-size:40px}
+}
+@media (min-width:980px){
+  :root{--gap:32px;--t-h1:54px;--t-h2:42px;--t-lead:22px}
+  .top{padding-top:20px}
+  .top b{font-size:18px}
+  .top .jp{height:30px}
+  .first{grid-template-columns:minmax(0,1fr) 384px;column-gap:40px;row-gap:18px;align-items:start;padding-top:24px;padding-bottom:72px}
+  .first{row-gap:0;grid-template-rows:auto auto auto auto 1fr}
+  .first .head,.first .sheet,.first .exits{grid-column:1}
+  .first .head{margin-bottom:20px}
+  .first .formcard{grid-column:2;grid-row:1 / span 5;position:sticky;top:20px;padding:24px 24px 26px}
+  h1{max-width:21ch}
+  .sheet{padding:20px 26px 4px 40px;position:relative}
+  .sheet.tbl{padding:14px 26px 16px 40px}
+  .sheet.top::before,.sheet.tbl::before{content:"";position:absolute;left:-13px;width:26px;height:26px;border-radius:50%;background:var(--ground)}
+  .sheet.top::before{top:44px}
+  .sheet.tbl::before{bottom:44px}
+  .total{font-size:42px}
+  .total span{font-size:20px;display:inline-block;margin:0 0 0 12px;white-space:nowrap}
+  .t5 td:first-child{white-space:nowrap}
+  .t5 td:first-child small{display:inline;margin-left:8px}
+  h1{font-size:48px}
+  .t5{font-size:16px}
+  .t5 td{padding:8px 0 8px 12px}
+  .t5 th{padding-left:12px}
+  .first .exits{margin-top:12px}
+  .exits ol{margin-top:10px}
+  .exits{padding:16px 26px 18px 40px}
+  .exits ol{grid-template-columns:repeat(3,1fr);gap:20px}
+  .exits li{grid-template-columns:1fr;gap:4px}
+  .exits li b{text-align:left;font-size:22px}
+  .exits li.win b{justify-self:start;margin:0 0 0 -6px}
+  .sec{padding-top:96px;padding-bottom:96px}
+  .shows{gap:64px;margin-top:44px}
+  .show{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:48px;align-items:start}
+  .show .say{font-size:28px;line-height:1.14}
+  .show .frag{margin-top:0;padding:20px 24px}
+  .show:nth-child(even) .txt{order:2}
+  .frag table{font-size:15px}
+  .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:48px;align-items:start}
+  .two .need,.two .faq,.two .list,.two .cp{margin-top:0}
+  .two .side{position:sticky;top:24px}
+  .kl-card{padding:22px 26px}
+  .kl-title{font-size:20px}
+  .kl-prompt{font-size:14px;max-height:420px}
+  .close{padding-bottom:96px}
+  footer{padding-bottom:48px}
+  .stick{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <b>Pra quem já vende no Mercado Livre</b>
+    <img class="jp" src="/shared/logo.svg" alt="JoomPulse" width="115" height="56">
+  </div>
+</header>
+
+<main>
+<section class="first wrap">
+  <div class="head rise">
+    <h1>Seller do Mercado Livre: 10 prompts pra girar estoque parado em 2027.</h1>
+    <p class="sub">Grátis. Copia e cola.</p>
+  </div>
+
+  <figure class="sheet top rise" data-ui style="--d:80ms">
+    <p class="ask">A IA leu as 212 variações de uma loja-exemplo e respondeu:</p>
+    <p class="total n" data-proof="r2-sol/01b"><i>R$ 143.248,25</i> <span>parados em 73 variações.</span></p>
+  </figure>
+
+  <aside class="formcard rise" id="form" style="--d:160ms">
+    <p class="time">Os <b>3 primeiros prompts</b> te dão o número em <b>uns 15 minutos</b>. Os outros 7 levam até o pedido do fornecedor.</p>
+    <div data-kit-form data-title="Recebe os 10 prompts agora" data-cta="Quero os 10 prompts"></div>
+  </aside>
+
+  <figure class="sheet tbl rise" data-ui style="--d:120ms">
+    <table class="t5 n stk" data-proof="r2-sol/06">
+      <thead><tr><th>Variação</th><th>Cobertura<br>(dias)</th><th>Parado<br>(R$)</th><th>Full/mês<br>(R$)</th><th>Veredito</th></tr></thead>
+      <tbody>
+<!--T5-->
+        <tr><td>Manta de inverno Queen<small>MAN-QN-CZ</small></td><td data-l="cobertura (dias):">916</td><td data-l="parado R$">8.417,25</td><td data-l="Full/mês R$">58,50</td><td data-l="veredito:">LIQUIDAR</td></tr>
+        <tr><td>Jogo de cama King Mostarda<small>JCM-KG-MO</small></td><td data-l="cobertura (dias):">5700</td><td data-l="parado R$">8.420,61</td><td data-l="Full/mês R$">247,50</td><td data-l="veredito:">VIRAR KIT</td></tr>
+        <tr><td>Jogo de toalhas Branco<small>JTO-BR</small></td><td data-l="cobertura (dias):">99</td><td data-l="parado R$">6.853,28</td><td data-l="Full/mês R$">43,20</td><td data-l="veredito:">EMPURRAR</td></tr>
+        <tr><td>Protetor de colchão Queen<small>PCI-QN</small></td><td data-l="cobertura (dias):">116</td><td data-l="parado R$">5.962,30</td><td data-l="Full/mês R$">189,00</td><td data-l="veredito:">SEGURAR COMPRA</td></tr>
+        <tr><td>Kit organizador de gaveta<small>ORG-CZ</small></td><td data-l="cobertura (dias):">4800</td><td data-l="parado R$">4.281,39</td><td data-l="Full/mês R$">392,00</td><td data-l="veredito:">LIQUIDAR</td></tr>
+<!--/T5-->
+      </tbody>
+    </table>
+    <figcaption class="cap">Loja inventada de cama, banho e organização: R$ 320 mil por mês, 64 anúncios. Resposta real da IA no teste de 15/12/2026, com cada conta conferida.</figcaption>
+  </figure>
+
+  <figure class="exits rise" data-ui data-proof="r2-sol/07" style="--d:200ms">
+<!--EXITS-->
+    <p><b>O mesmo produto parado, três saídas, a conta da IA no prompt 7:</b></p>
+    <p class="sku">ORG-CZ · 160 kits organizadores de gaveta no Full</p>
+    <ol>
+      <li class="win"><span>Vender a R$ 39,90</span><b>entra R$ 3.867,60</b><small>saída que ganha: VENDER</small></li>
+      <li><span>Retirar do Full</span><b>−R$ 1.372,80</b><small>sem comprador fora do Mercado Livre</small></li>
+      <li><span>Descartar</span><b>custa R$ 19,01</b><small>e a mercadoria se perde</small></li>
+    </ol>
+<!--/EXITS-->
+  </figure>
+</section>
+
+<section class="sec wrap">
+  <h2 class="rise">O que o teu painel não mostra</h2>
+  <p class="intro rise">Quatro pedaços da mesma conversa, na mesma loja-exemplo. Nada aqui foi escrito à mão: é o que a IA devolveu.</p>
+  <div class="shows">
+    <article class="show">
+      <div class="txt">
+        <p class="say rise">O anúncio vende. A cor encalhada dentro dele some na média.</p>
+        <p class="why rise">O prompt 1 calcula por variação e o 2 cruza com a curva ABC. No mesmo anúncio, uma linha gira e a outra segura o dinheiro.</p>
+      </div>
+      <figure class="frag rise" data-ui data-proof="r2-sol/01b">
+<!--SHOW1-->
+        <p class="ask">Prompt 1 · duas variações do mesmo anúncio</p>
+        <table class="n stk">
+          <thead><tr><th>Variação</th><th>Vendidas<br>60 dias</th><th>Estoque</th><th>Cobertura<br>(dias)</th><th class="l">Faixa</th><th>Parado<br>(R$)</th></tr></thead>
+          <tbody>
+          <tr><td>Jogo de cama Queen Cinza<small>JCM-QN-CZ</small></td><td data-l="vendidas em 60 dias:">285</td><td data-l="estoque:">158</td><td data-l="cobertura (dias):">33</td><td class="v" data-l="faixa:">SAUDÁVEL</td><td data-l="parado R$">0,00</td></tr>
+          <tr><td>Jogo de cama King Mostarda<small>JCM-KG-MO</small></td><td data-l="vendidas em 60 dias:">2</td><td data-l="estoque:">190</td><td data-l="cobertura (dias):">5700</td><td class="v" data-l="faixa:">PARADO</td><td data-l="parado R$">8.420,61</td></tr>
+          </tbody>
+        </table>
+<!--/SHOW1-->
+      </figure>
+    </article>
+    <article class="show">
+      <div class="txt">
+        <p class="say rise">O Full tem data marcada pra cobrar mais.</p>
+        <p class="why rise">O prompt 3 soma armazenagem e estoque antigo de cada parado e põe no calendário o dia em que o lote muda de faixa ou vence o prazo de descarte.</p>
+      </div>
+      <figure class="frag rise" data-ui data-proof="r3-sol/03">
+<!--SHOW2-->
+        <p class="ask">Prompt 3 · as 73 variações paradas que estão no Full</p>
+        <p class="sum">Hoje: <b>R$ 5.366,52 por mês</b>. Daqui a 30 dias, sem vender nada: <b>R$ 12.215,52 por mês</b>.</p>
+        <table class="n cal stk">
+          <thead><tr><th>Data</th><th class="l">O que acontece</th><th>Aumento<br>por mês</th></tr></thead>
+          <tbody>
+          <tr><td>22/12/2026</td><td class="l">Descarte: ORG-BG completa 120 dias sem vendas se continuar sem vender.</td><td data-l="aumento por mês:">—</td></tr>
+          <tr><td>23/12/2026</td><td class="l">180 dias: JCM-KG-MO, lote de 90 un. (+R$ 1.251,00).</td><td data-l="aumento por mês:">1.251,00</td></tr>
+          <tr><td>30/12/2026</td><td class="l">Descarte: CAL-MO completa 120 dias sem vendas se continuar sem vender.</td><td data-l="aumento por mês:">—</td></tr>
+          <tr><td>11/01/2027</td><td class="l">180 dias: ORG-CZ, 160 un. (+R$ 2.224,00); ORG-BG, 140 un. (+R$ 1.946,00) se ainda estiver no Full.</td><td data-l="aumento por mês:">4.170,00</td></tr>
+          </tbody>
+        </table>
+<!--/SHOW2-->
+      </figure>
+    </article>
+    <article class="show">
+      <div class="txt">
+        <p class="say rise">Desconto não traz visita.</p>
+        <p class="why rise">Antes de mexer no preço, o prompt 4 separa o que é tráfego, o que é oferta e o que é trava. Três anúncios parados, três remédios diferentes.</p>
+      </div>
+      <figure class="frag rise" data-ui data-proof="r2-sol/04">
+<!--SHOW3-->
+        <p class="ask">Prompt 4 · 30 dias anteriores → últimos 30 dias</p>
+        <table class="n stk">
+          <thead><tr><th>Anúncio</th><th>Visitas</th><th>Conversão</th><th class="l">Diagnóstico</th></tr></thead>
+          <tbody>
+          <tr><td>Jogo de Toalhas 5 Peças Algodão</td><td data-l="visitas:">9.308 → 2.040 (−78,08%)</td><td data-l="conversão:">2,60% → 2,50% (−3,85%)</td><td class="v" data-l="diagnóstico:">TRÁFEGO</td></tr>
+          <tr><td>Saia para Cama Box</td><td data-l="visitas:">1.760 → 1.905 (+8,24%)</td><td data-l="conversão:">1,25% → 0,84% (−32,80%)</td><td class="v" data-l="diagnóstico:">OFERTA</td></tr>
+          <tr><td>Lençol com Elástico Malha Avulso</td><td data-l="visitas:">8.502 → 8.296 (−2,42%)</td><td data-l="conversão:">3,07% → 2,23% (−27,36%)</td><td class="v" data-l="diagnóstico:">TRAVA</td></tr>
+          </tbody>
+        </table>
+<!--/SHOW3-->
+      </figure>
+    </article>
+    <article class="show">
+      <div class="txt">
+        <p class="say rise">A queima engana a tua reposição.</p>
+        <p class="why rise">Produto em liquidação vende rápido e a sugestão de envio pede mais dele. O prompt 9 tira os dias de queima da conta.</p>
+      </div>
+      <figure class="frag rise" data-ui data-proof="r3b-sol/09">
+<!--SHOW4-->
+        <p class="ask">Prompt 9 · roupão GG Cinza (ROU-GG-CZ), 14 dias em queima</p>
+        <table class="n stk">
+          <thead><tr><th>Venda/dia<br>do passo 1</th><th>Venda/dia<br>corrigida</th><th>Cobertura<br>nova (dias)</th><th class="l">Faixa nova</th></tr></thead>
+          <tbody>
+          <tr><td data-l="venda/dia do passo 1:">0,62</td><td data-l="corrigida:">0,11</td><td data-l="cobertura nova (dias):">138</td><td class="v" data-l="faixa nova:">PARADO</td></tr>
+          </tbody>
+        </table>
+        <p class="sum">A sugestão de envio pedia <b>24 unidades</b>. Destino na lista da IA: <b>NÃO REPOR</b>.</p>
+<!--/SHOW4-->
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <div class="two">
+    <div class="side">
+      <h2 class="rise">O que separar antes de começar</h2>
+      <p class="intro rise">Relatório que você já tem. Ninguém precisa arrumar planilha.</p>
+      <div class="notes">
+        <p class="rise"><b>O prompt 1 lê o arquivo do jeito que ele sai.</b> Ele lista as colunas que achou, diz qual vai usar pra estoque, venda e custo, e espera o teu “confirmo” antes de fazer conta. O nome das colunas muda de conta pra conta, por isso nenhum prompt depende dele.</p>
+        <p class="rise"><b>Sem Full também roda.</b> O prompt 3 é só do Full e avisa: pula. No 7, retirar e descartar viram vender por fora e dar baixa. O resto usa o estoque do teu depósito.</p>
+      </div>
+    </div>
+    <ul class="need rise">
+      <li><b>Relatório geral de estoque Full</b><span>Anúncios → Gestão de estoque Full → Controle de estoque. <em>Prompts 1, 2, 3 e 9. Só Full.</em></span></li>
+      <li><b>Relatório de vendas, últimos 60 dias</b><span>Seção Vendas. Uma linha por venda: anexa o arquivo, ou cola o resumo por SKU do ERP. <em>Prompts 1, 2, 9 e 10.</em></span></li>
+      <li><b>Custo unitário e estoque do depósito</b><span>Teu ERP ou tua planilha. <em>Prompts 1, 7 e 10.</em></span></li>
+      <li><b>Custos por estoque antigo</b><span>Anúncios → Gestão de estoque Full → Custos por estoque antigo. <em>Prompts 3 e 7. Só Full.</em></span></li>
+      <li><b>Pontuação do Full</b><span>Métricas → Estoque Full: os pontos das quatro métricas. <em>Prompt 3. Só Full.</em></span></li>
+      <li><b>Visitas e conversão por anúncio</b><span>Métricas, dois períodos de 30 dias. <em>Prompt 4.</em></span></li>
+      <li><b>Campanhas de Product Ads</b><span>Publicidade, com o bloco “Desempenho ao competir por impressões”. <em>Prompt 5.</em></span></li>
+      <li><b>Sugestão de envio</b><span>Gestão de estoque Full → Planejamento de envios. <em>Prompts 9 e 10. Só Full.</em></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec wrap" id="kit">
+  <h2 class="rise">Os 10 prompts, na ordem</h2>
+  <p class="intro rise">Uma conversa só, no ChatGPT, no Claude ou no Gemini. Copia o prompt, cola com o teu relatório, usa a resposta. Cada passo aproveita o anterior.</p>
+  <div class="rise" data-kit-cp></div>
+  <div class="list" data-kit-list></div>
+</section>
+
+<section class="sec wrap">
+  <div class="two">
+    <div class="side">
+      <h2 class="rise">Perguntas de quem opera</h2>
+    </div>
+    <div class="faq">
+      <p class="rise"><b>Funciona pra quem não usa Full?</b> Funciona. O prompt 3 é só do Full e começa avisando: pula. No 7, as saídas “retirar” e “descartar” viram vender por fora e dar baixa. Os outros oito rodam com o estoque do teu depósito.</p>
+      <p class="rise"><b>Quanto tempo leva?</b> Os três primeiros, uns 15 minutos com os relatórios já baixados: sai o número, os grupos e a conta do Full. Do 4 ao 10 cada passo pede mais um dado do painel: reserva uma hora pra conversa inteira.</p>
+      <p class="rise"><b>Em qual IA eu colo?</b> ChatGPT, Claude ou Gemini, sempre no modelo completo. No nosso teste, o modelo completo acertou duas vezes as 212 linhas do prompt 1, coladas como texto. O modelo menor, o “rápido”, leu errado 14 das 212 e o total saiu 3% acima. Com arquivo anexado o prompt manda a IA calcular por código; esse caminho ainda não passou pelo nosso teste.</p>
+      <p class="rise"><b>A IA não erra conta?</b> Erra pouco, e erra. Em duas rodadas completas o prompt 1 fechou certo. Nos passos seguintes apareceram três deslizes: três letras trocadas na curva ABC, um total R$ 120 abaixo e uma linha esquecida na lista de conflitos. Por isso os prompts mandam a IA escrever as letras e as somas antes de usar. Refeitos assim, um passo fechou certo e nos outros dois ainda sobrou um SKU no grupo errado em cada. Bate o olho nos grupos antes de agir.</p>
+      <p class="rise"><b>As tarifas do Full estão certas?</b> Armazenagem diária, estoque antigo, retirada e descarte foram conferidos na ajuda do Mercado Livre em dezembro de 2026 e entram no prompt com essa data. Podem mudar em janeiro: o próprio prompt te manda comparar com o painel e usar o valor do painel.</p>
+      <p class="rise"><b>De onde saem as regras?</b> Do que sellers que operam Full mostram na prática e das páginas de ajuda do Mercado Livre. O teto de 35 dias de cobertura é regra prática, não regra da plataforma: no prompt 1 você troca pelo teu, inclusive por fornecedor.</p>
+      <p class="rise"><b>Vocês veem a minha planilha?</b> Não. Você cola na tua IA, na tua conta. Aqui a gente só pede o contato pra mandar o kit no WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section class="close wrap">
+  <p class="rise">Teu estoque já tá no relatório. Falta fazer a conta.</p>
+  <a class="btn rise" href="#form" data-kit-cta>Quero os 10 prompts</a>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="/shared/logo.svg" alt="JoomPulse" width="115" height="56">
+    <p>Kit gratuito do JoomPulse pra sellers do Mercado Livre. As tarifas do Full citadas nos prompts foram conferidas na ajuda do Mercado Livre em dezembro de 2026 e podem mudar. <a href="https://joompulse.com/policy" target="_blank" rel="noopener">Política de privacidade</a></p>
+    <p>Material independente da JoomPulse, sem vínculo com o Mercado Livre.</p>
+  </div>
+</footer>
+
+<div class="stick" id="stick"><a class="btn" href="#form" data-kit-cta>Quero os 10 prompts</a></div>
+
+<script src="/estoque-parado/content.js"></script>
+<script src="/shared/kit.js"></script>
+<script>
+(function () {
+  var d = document, root = d.documentElement;
+  /* entrada das partes: o conteúdo nunca depende disso pra aparecer */
+  if ("IntersectionObserver" in window) {
+    root.classList.add("js");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    d.querySelectorAll(".rise").forEach(function (el) { io.observe(el); });
+    setTimeout(function () { d.querySelectorAll(".rise:not(.in)").forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add("in"); }); }, 1200);
+  }
+  /* barra fixa some quando o formulário está na tela */
+  var stick = d.getElementById("stick"), form = d.getElementById("form");
+  if (stick && form && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { stick.classList.toggle("off", es[0].isIntersecting); }, { threshold: 0.15 }).observe(form);
+  }
+})();
+</script>
+</body>
+</html>

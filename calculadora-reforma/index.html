@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script src="/shared/jp-track.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Calculadora da Reforma 2027 para sellers do Mercado Livre | JoomPulse</title>
+<meta name="description" content="Seller do Mercado Livre: calcula o que a reforma de 2027 muda na tua margem. Por regime: MEI, Simples, Lucro Presumido e Lucro Real. Grátis.">
+<meta property="og:title" content="Seller do Mercado Livre: calcula o que a reforma de 2027 muda na tua margem.">
+<meta property="og:description" content="Grátis. Com os números que você já tem.">
+<meta name="theme-color" content="#ffe600">
+<!--
+  Calculadora da Reforma 2027 (slug calculadora-reforma)
+  Files: rates.js (every rate, threshold and date) · calc.js (pure calculation)
+         sample.js (sample store) · form.js (lead form) · app.js (this page's UI)
+
+  [CONTADOR] LAUNCH GATE. No formula on this page is signed by an accountant yet.
+  Sign-off list: research/calculadora-reforma/outline.md, «Подпись бухгалтера до запуска».
+  Until rates.js meta.accountant is filled, the disclaimer prints a PENDENTE mark.
+  The proof strip below is calc.js output on sample.js; it must be re-run after sign-off.
+-->
+<style>
+  :root {
+    --ink: #1c2041; --ink-2: #50556f; --ink-3: #767b93;
+    --ml: #ffe600; --ml-soft: #fff8b8; --ml-blue: #2d3277;
+    --paper: #ffffff; --canvas: #eceef4; --hair: #cdd1dc; --field: #f6f7fa;
+    --up: #b3261e; --up-bg: #fdeceb; --down: #0c6a35; --down-bg: #e4f5ea; --focus: #1558d6;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, "Roboto Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: var(--focus); }
+  button, input, select { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .cap { font: 700 13px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+
+  /* ---------- faixa do topo ---------- */
+  .band { background: var(--ml); border-bottom: 2px solid var(--ink); }
+  .band .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+  .band .ml { height: 46px; width: auto; flex: none; }
+  .band b { font: 800 16px/1.15 var(--sans); color: var(--ml-blue); flex: 1; min-width: 0; }
+  .band .jp { flex: none; background: var(--paper); border-radius: 8px; padding: 6px 9px; }
+  .band .jp img { height: 24px; width: auto; }
+
+  /* ---------- primeira tela ---------- */
+  .hero { padding-top: 16px; padding-bottom: 28px; display: grid; gap: 14px; }
+  h1 { font: 900 30px/1.08 var(--sans); letter-spacing: -0.025em; margin: 0 0 8px; text-wrap: balance; }
+  .sub { font: 700 18px/1.3 var(--sans); margin: 0 0 4px; }
+  .who { margin: 0; color: var(--ink-2); }
+  .who .when { display: none; } /* the date line shows from 720 px up; on a phone it would push the first input below the fold */
+
+  /* faixa de prova: a mesma loja em três contas */
+  .proof { margin-top: 12px; background: var(--paper); border: 1.5px solid var(--ink); }
+  .proof-h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; white-space: nowrap; padding: 5px 12px; border-bottom: 1.5px solid var(--ink); background: var(--ml-soft); }
+  .proof-h span:last-child { font: 600 13px/1.3 var(--mono); letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+  .proof-r { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; padding: 6px 12px; border-bottom: 1px solid var(--hair); }
+  .proof-r:last-of-type { border-bottom: 0; }
+  .proof-r p { margin: 0; font: 15px/1.25 var(--sans); }
+  .proof-r div { text-align: right; white-space: nowrap; }
+  .proof-r b { display: block; font: 700 19px/1.1 var(--mono); letter-spacing: -0.03em; }
+  .proof-r small { font: 13px/1.2 var(--sans); color: var(--ink-2); }
+  .proof-r.down b, .proof-r.down small { color: var(--down); }
+  .proof-r.up b, .proof-r.up small { color: var(--up); }
+  .proof-f { margin: 0; padding: 5px 12px; border-top: 1.5px solid var(--ink); font: 13px/1.35 var(--sans); color: var(--ink-2); }
+
+  /* ---------- a calculadora ---------- */
+  .calc { background: var(--paper); border: 1.5px solid var(--ink); scroll-margin-top: 12px; }
+  .calc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 14px; border-bottom: 1.5px solid var(--ink); background: var(--ink); color: #fff; }
+  .calc-top .cap { color: #fff; }
+  .calc-top .dots { display: flex; gap: 6px; font: 700 12px/1 var(--mono); }
+  .calc-top .dots i { font-style: normal; width: 22px; height: 22px; display: grid; place-items: center; border: 1.5px solid rgba(255,255,255,.55); border-radius: 50%; color: rgba(255,255,255,.7); }
+  .calc-top .dots i.on { background: var(--ml); border-color: var(--ml); color: var(--ink); }
+  .step { padding: 14px 14px 16px; }
+  .step h2 { font: 900 21px/1.2 var(--sans); letter-spacing: -0.015em; margin: 0 0 10px; }
+  .step h2 + .lead { margin-top: -6px; }
+  .step .lead { margin: 0 0 12px; color: var(--ink-2); }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opt { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 54px; padding: 8px 10px 8px 38px; border: 1.5px solid var(--ink); background: var(--paper); cursor: pointer; }
+  .opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .opt::before { content: ""; position: absolute; left: 11px; top: 50%; width: 16px; height: 16px; margin-top: -9.5px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--paper); }
+  .opt.on, .opt:has(input:checked) { background: var(--ml); }
+  .opt.on::before, .opt:has(input:checked)::before { box-shadow: inset 0 0 0 3.5px var(--paper); background: var(--ink); }
+  .opt:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .opt b { font: 700 16px/1.2 var(--sans); }
+  .opt small { font: 13px/1.25 var(--sans); color: var(--ink-2); }
+  .opt.on small, .opt:has(input:checked) small { color: var(--ink); }
+  .opt.wide { grid-column: 1 / -1; }
+  .help { margin: 12px 0 0; font: 15px/1.45 var(--sans); color: var(--ink-2); }
+  .help b { color: var(--ink); font-weight: 700; }
+
+  .verdict { margin: 0 0 14px; padding: 10px 12px; background: var(--ml-soft); border-left: 5px solid var(--ml); font: 600 16px/1.4 var(--sans); }
+  .verdict small { display: block; margin-top: 4px; font: 400 15px/1.4 var(--sans); color: var(--ink-2); }
+  .back { background: none; border: 0; padding: 0; margin: 0 0 10px; font: 600 14px/1.2 var(--sans); color: var(--focus); text-decoration: underline; cursor: pointer; }
+
+  .fld { display: block; margin: 0 0 12px; }
+  .fld-l { display: block; font: 700 15px/1.3 var(--sans); margin-bottom: 5px; }
+  .fld-box { display: flex; align-items: stretch; border: 1.5px solid var(--ink); background: var(--paper); }
+  .fld-box i { flex: none; display: grid; place-items: center; min-width: 46px; padding: 0 10px; background: var(--field); font: 700 15px/1 var(--mono); font-style: normal; color: var(--ink-2); }
+  .fld-box i:first-child { border-right: 1px solid var(--hair); }
+  .fld-box i:last-child { border-left: 1px solid var(--hair); }
+  .fld-box input, .fld-box select { flex: 1; min-width: 0; width: 100%; height: 50px; border: 0; border-radius: 0; background: transparent; padding: 0 12px; font: 600 19px/1 var(--mono); letter-spacing: -0.02em; -webkit-appearance: none; appearance: none; }
+  .fld-box select { font: 600 16px/1 var(--sans); letter-spacing: 0; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 19px) 22px, calc(100% - 13px) 22px; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
+  .fld-box input::placeholder { color: #a9adbd; font-weight: 400; }
+  .fld-box:focus-within { outline: 3px solid var(--focus); outline-offset: 1px; }
+  .fld-box input:focus, .fld-box select:focus { outline: 0; }
+  .fld-h { display: block; margin-top: 4px; font: 14px/1.4 var(--sans); color: var(--ink-2); }
+  .fld-e { display: none; margin-top: 4px; font: 600 14px/1.35 var(--sans); color: var(--up); }
+  .fld.bad .fld-e { display: block; }
+  .fld.bad .fld-box { border-color: var(--up); background: var(--up-bg); }
+  .mini { background: none; border: 0; padding: 0; font: 600 14px/1.3 var(--sans); color: var(--focus); text-decoration: underline; cursor: pointer; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); }
+  .seg label { position: relative; display: block; padding: 9px 10px; font: 600 14px/1.25 var(--sans); cursor: pointer; text-align: center; }
+  .seg label + label { border-left: 1.5px solid var(--ink); }
+  .seg input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .seg label.on, .seg label:has(input:checked) { background: var(--ml); }
+  .seg label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 1px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+  details.more { border: 1.5px dashed var(--ink-3); margin: 0 0 12px; }
+  details.more summary { cursor: pointer; padding: 11px 12px; font: 700 15px/1.3 var(--sans); list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::after { content: "+"; font: 700 18px/1 var(--mono); }
+  details.more[open] summary::after { content: "−"; }
+  details.more summary small { display: block; font: 400 14px/1.35 var(--sans); color: var(--ink-2); }
+  details.more .in { padding: 2px 12px 2px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 56px; padding: 12px 18px; border: 2px solid var(--ink); background: var(--ink); color: #fff; font: 800 18px/1.2 var(--sans); text-decoration: none; cursor: pointer; text-align: center; }
+  .btn:hover { background: var(--ml-blue); }
+  .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .btn.alt { background: var(--paper); color: var(--ink); }
+  .btn.alt:hover { background: var(--ml-soft); }
+  .note { margin: 10px 0 0; font: 15px/1.45 var(--sans); color: var(--ink-2); }
+
+  /* passo 3: prévia travada + formulário */
+  .locked { margin: 0 0 14px; border: 1.5px solid var(--ink); }
+  .locked li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--hair); font: 16px/1.3 var(--sans); }
+  .locked li:last-child { border-bottom: 0; background: var(--field); color: var(--ink-2); font-size: 14px; }
+  .locked b { font: 700 16px/1.2 var(--mono); color: var(--ink-3); letter-spacing: 0.06em; white-space: nowrap; }
+  ul.locked { list-style: none; padding: 0; }
+  .rf-head { font: 900 21px/1.2 var(--sans); letter-spacing: -0.015em; margin: 0 0 4px; }
+  .rf-sub { margin: 0 0 12px; color: var(--ink-2); }
+  .rf-field { display: block; margin: 0 0 10px; }
+  .rf-label { display: block; font: 700 15px/1.3 var(--sans); margin-bottom: 5px; }
+  .rf-input { display: block; width: 100%; height: 50px; border: 1.5px solid var(--ink); border-radius: 0; background: var(--paper); padding: 0 12px; font: 17px/1.2 var(--sans); -webkit-appearance: none; appearance: none; }
+  .rf-input:focus { outline: 3px solid var(--focus); outline-offset: 1px; }
+  .rf-sel { display: block; position: relative; }
+  .rf-sel::after { content: ""; position: absolute; right: 16px; top: 20px; width: 8px; height: 8px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); pointer-events: none; }
+  .rf-select { padding-right: 38px; }
+  .rf-err { display: none; margin-top: 4px; font: 600 14px/1.35 var(--sans); color: var(--up); }
+  .rf-bad .rf-err { display: block; }
+  .rf-bad .rf-input { border-color: var(--up); background: var(--up-bg); }
+  .rf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .rf-submit { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; margin-top: 14px; padding: 12px 18px; border: 2px solid var(--ink); background: var(--ink); color: #fff; font: 800 18px/1.2 var(--sans); text-decoration: none; cursor: pointer; }
+  .rf-submit:hover { background: var(--ml-blue); }
+  .rf-submit:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .rf-submit[disabled] { opacity: .6; cursor: progress; }
+  .rf-status { margin: 8px 0 0; min-height: 1em; font: 600 14px/1.4 var(--sans); color: var(--up); }
+  .rf-fine { margin: 8px 0 0; font: 13px/1.45 var(--sans); color: var(--ink-2); }
+  .rf-done p { margin: 0 0 4px; color: var(--ink-2); }
+
+  /* ---------- resultado: «Tua conta de 2027» ---------- */
+  .result { padding-bottom: 36px; scroll-margin-top: 10px; }
+  .sheet { background: var(--paper); border: 1.5px solid var(--ink); max-width: 880px; margin: 0 auto; }
+  .sheet-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; padding: 10px 14px; background: var(--ml); border-bottom: 1.5px solid var(--ink); }
+  .sheet-top h2 { font: 900 24px/1.15 var(--sans); letter-spacing: -0.02em; margin: 0; }
+  .sheet-top span { font: 13px/1.3 var(--sans); color: var(--ink); }
+  .blk { padding: 14px 14px 16px; border-bottom: 1.5px solid var(--ink); }
+  .blk:last-child { border-bottom: 0; }
+  .blk h3 { font: 900 19px/1.25 var(--sans); letter-spacing: -0.01em; margin: 0 0 8px; }
+  .blk p { margin: 0 0 10px; }
+  .blk p:last-child { margin-bottom: 0; }
+  .blk .muted { color: var(--ink-2); }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); margin: 0 0 10px; }
+  .duo > div { padding: 10px 12px 12px; min-width: 0; }
+  .duo > div + div { border-left: 1.5px solid var(--ink); background: var(--ml-soft); }
+  .duo .cap { display: block; margin-bottom: 6px; }
+  .duo b { display: block; font: 700 25px/1.1 var(--mono); letter-spacing: -0.04em; overflow-wrap: anywhere; }
+  .duo small { display: block; margin-top: 5px; font: 15px/1.35 var(--sans); color: var(--ink-2); }
+  .delta { display: grid; gap: 2px; padding: 12px 14px; border: 1.5px solid var(--ink); background: var(--field); }
+  .delta b { font: 900 27px/1.12 var(--sans); letter-spacing: -0.025em; }
+  .delta span { font: 16px/1.4 var(--sans); color: var(--ink-2); }
+  .delta.up { background: var(--up-bg); } .delta.up b { color: var(--up); }
+  .delta.down { background: var(--down-bg); } .delta.down b { color: var(--down); }
+  .tag { display: inline-block; margin: 8px 0 0; padding: 4px 8px; border: 1.5px dashed var(--ink); font: 600 13px/1.35 var(--sans); background: var(--paper); }
+  table.kv { width: 100%; border-collapse: collapse; margin: 0 0 10px; }
+  table.kv td { padding: 7px 0; border-bottom: 1px solid var(--hair); vertical-align: top; font: 16px/1.35 var(--sans); }
+  table.kv td:last-child { text-align: right; white-space: nowrap; padding-left: 12px; font: 600 16px/1.35 var(--mono); letter-spacing: -0.03em; }
+  table.kv tr.sum td { border-top: 1.5px solid var(--ink); border-bottom: 0; font-weight: 800; }
+  table.kv tr.sum td:last-child { font-weight: 700; }
+  table.kv tr.head td { padding-top: 12px; border-bottom: 1.5px solid var(--ink); text-align: left; }
+  table.kv small { display: block; color: var(--ink-2); font: 14px/1.35 var(--sans); }
+  .price b { font: 900 24px/1.15 var(--sans); letter-spacing: -0.02em; display: block; margin-bottom: 4px; }
+  .price [data-out] { margin-bottom: 12px; }
+  .price .fee { max-width: 280px; }
+  .cal { list-style: none; margin: 0; padding: 0; }
+  .cal li { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 9px 0; border-bottom: 1px solid var(--hair); }
+  .cal li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .cal b { font: 700 15px/1.3 var(--mono); letter-spacing: -0.02em; }
+  .cal li.next b::after { content: "próxima decisão"; margin-left: 8px; padding: 2px 6px; background: var(--ml); font: 700 12px/1.3 var(--sans); letter-spacing: 0; }
+  .open { background: var(--field); }
+  .open .item { padding: 10px 0; border-bottom: 1px solid var(--hair); }
+  .open .item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .open .item > b { display: block; font: 700 16px/1.3 var(--sans); margin-bottom: 2px; }
+  .open .item p { margin: 0 0 8px; color: var(--ink-2); }
+  .sw { display: grid; grid-template-columns: 46px 1fr; gap: 10px; align-items: center; padding: 9px 10px; background: var(--paper); border: 1.5px solid var(--ink); cursor: pointer; }
+  .sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .sw-ui { width: 46px; height: 26px; border: 1.5px solid var(--ink); border-radius: 13px; background: var(--paper); position: relative; transition: background .15s; }
+  .sw-ui::after { content: ""; position: absolute; left: 2px; top: 2px; width: 19px; height: 19px; border-radius: 50%; background: var(--ink); transition: transform .15s; }
+  .sw input:checked + .sw-ui { background: var(--ml); }
+  .sw input:checked + .sw-ui::after { transform: translateX(20px); }
+  .sw input:focus-visible + .sw-ui { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .sw-t { font: 600 16px/1.35 var(--sans); }
+  .sw-t small { display: block; font: 400 15px/1.35 var(--sans); color: var(--ink-2); }
+  .law { display: inline-block; padding: 2px 6px; margin-right: 6px; background: var(--ink); color: #fff; font: 700 12px/1.4 var(--sans); letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 1px; }
+  .scen .line { padding: 12px 0; border-bottom: 1px solid var(--hair); }
+  .scen .line:last-of-type { border-bottom: 0; }
+  .scen .line > b { display: block; font: 700 16px/1.3 var(--sans); margin-bottom: 2px; }
+  .scen .line > p { color: var(--ink-2); margin: 0 0 8px; }
+  .scen .out { margin: 8px 0 0; font: 600 16px/1.35 var(--sans); }
+  .ask { margin: 0; padding-left: 22px; }
+  .ask li { margin-bottom: 6px; }
+  .disc { font: 14px/1.5 var(--sans); color: var(--ink-2); }
+  .pend { display: inline; padding: 1px 5px; border: 1.5px dashed var(--up); color: var(--up); font-weight: 700; background: var(--up-bg); }
+  .acts { display: grid; gap: 10px; }
+
+  /* ---------- abaixo da calculadora ---------- */
+  .below { padding-bottom: 28px; display: grid; gap: 18px; }
+  .card { background: var(--paper); border: 1.5px solid var(--ink); max-width: 880px; margin: 0 auto; width: 100%; }
+  .card > h2 { font: 900 22px/1.2 var(--sans); letter-spacing: -0.015em; margin: 0; padding: 12px 14px; border-bottom: 1.5px solid var(--ink); }
+  .card .in { padding: 14px; }
+  .card .in > p { margin: 0 0 10px; }
+  .where { list-style: none; margin: 0; padding: 0; }
+  .where li { padding: 9px 0; border-bottom: 1px solid var(--hair); }
+  .where li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .where b { display: block; }
+  .foot { padding: 4px 0 40px; }
+  .foot .wrap { max-width: 912px; }
+  .foot .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 16px; font: 14px/1.4 var(--sans); color: var(--ink-2); }
+  .foot .row img { height: 26px; width: auto; }
+  .ribbon { background: var(--down-bg); border-bottom: 1.5px solid var(--ink); text-align: center; padding: 8px 12px; font: 600 15px/1.35 var(--sans); }
+
+  @media (max-width: 359px) { h1 { font-size: 29px; } .band b { font-size: 14px; } .duo b { font-size: 21px; } }
+  @media (min-width: 720px) {
+    .wrap { padding: 0 28px; }
+    .band .wrap { min-height: 76px; }
+    .band .ml { height: 56px; }
+    .band b { font-size: 19px; }
+    .band .jp img { height: 28px; }
+    h1 { font-size: 44px; }
+    .sub { font-size: 21px; }
+    .who .when { display: inline; }
+    .step { padding: 20px 22px 22px; }
+    .blk { padding: 20px 22px 22px; }
+    .sheet-top { padding: 14px 22px; }
+    .card > h2 { padding: 14px 22px; } .card .in { padding: 20px 22px; }
+    .cal li { grid-template-columns: 210px 1fr; gap: 16px; }
+    .duo b { font-size: 31px; }
+    .delta b { font-size: 32px; }
+    .acts { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1040px) {
+    .hero { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: 48px; align-items: start; padding-top: 44px; padding-bottom: 48px; }
+    h1 { font-size: 54px; line-height: 1.04; margin-bottom: 16px; }
+    .sub { font-size: 23px; }
+    .who { font-size: 18px; }
+    .proof { margin-top: 28px; }
+    .proof-r p { font-size: 17px; } .proof-r b { font-size: 23px; }
+    .proof-r { padding: 11px 14px; } .proof-h, .proof-f { padding-left: 14px; padding-right: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ribbon" id="ribbon" hidden>Acesso liberado. Calcula quantas vezes quiser, sem formulário.</div>
+
+<header class="band">
+  <div class="wrap">
+    <b>Calculadora da Reforma 2027</b>
+    <span class="jp"><img src="/shared/logo.svg" width="115" height="56" alt="JoomPulse"></span>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="pitch">
+      <h1>Seller do Mercado Livre: calcula o que a reforma de 2027 muda na tua margem.</h1>
+      <p class="sub">Grátis. Com os números que você já tem.</p>
+      <p class="who">Pra MEI, Simples, Lucro Presumido e Lucro Real.<span class="when"> As regras novas valem a partir de <span data-date="start">1º de janeiro de 2027</span>.</span></p>
+
+      <!-- Proof strip: real output of calc.js on sample.js (the outline's sample store).
+           app.js recomputes these three cells on load; the numbers typed here are the
+           no-JS fallback and tests/calculadora-reforma/calc.test.js keeps them equal.
+           [CONTADOR] publish only after the accountant signs the formulas. -->
+      <div class="proof" id="proof">
+        <div class="proof-h"><span class="cap">Mesma loja, três contas</span><span>R$ 300 mil/mês</span></div>
+        <div class="proof-r">
+          <p>Simples Nacional</p>
+          <div><b data-proof="simples">R$ 0</b><small>de diferença no DAS</small></div>
+        </div>
+        <div class="proof-r down">
+          <p>Lucro Presumido, <span data-proof-share>70%</span> das compras com crédito</p>
+          <div><b data-proof="presumido">R$ 1.428</b><small data-proof-word="presumido">a menos por mês</small></div>
+        </div>
+        <div class="proof-r up">
+          <p>Lucro Presumido, só fornecedor do Simples</p>
+          <div><b data-proof="presumidoSoSimples">R$ 4.518</b><small data-proof-word="presumidoSoSimples">a mais por mês</small></div>
+        </div>
+        <p class="proof-f">Loja fictícia. No Presumido, a conta supõe crédito nas faturas do Mercado Livre, o que ainda não é certo.</p>
+      </div>
+    </div>
+
+    <div class="calc" id="calc">
+      <div class="calc-top">
+        <span class="cap">Leva de 2 a 15 minutos</span>
+        <span class="dots" aria-hidden="true"><i class="on" data-dot="1">1</i><i data-dot="2">2</i><i data-dot="3">3</i></span>
+      </div>
+
+      <div class="step" data-step="1">
+        <h2>1. Qual é o teu regime?</h2>
+        <div class="opts" role="radiogroup" aria-label="Regime tributário">
+          <label class="opt"><input type="radio" name="regime" value="mei"><b>MEI</b></label>
+          <label class="opt"><input type="radio" name="regime" value="simples"><b>Simples</b><small>tudo no DAS</small></label>
+          <label class="opt"><input type="radio" name="regime" value="presumido"><b>Lucro Presumido</b></label>
+          <label class="opt"><input type="radio" name="regime" value="real"><b>Lucro Real</b></label>
+          <label class="opt wide"><input type="radio" name="regime" value="hibrido"><b>Simples híbrido</b><small>IBS e CBS fora do DAS</small></label>
+        </div>
+        <p class="help"><b>Não sabe?</b> No Mercado Livre: Faturamento &gt; Emissor de NF-e &gt; Configurações fiscais e Regras Tributárias. Ou pergunta pro teu contador.</p>
+      </div>
+
+      <div class="step" data-step="2" hidden></div>
+      <div class="step" data-step="3" hidden></div>
+    </div>
+  </section>
+
+  <section class="result wrap" id="resultado" hidden aria-live="polite"></section>
+
+  <section class="below wrap">
+    <div class="card" id="exemplo">
+      <h2>É isto que sai no final</h2>
+      <div class="in" id="exemplo-in">
+        <p>Uma página com a tua conta: o imposto sobre a venda hoje e a partir de <span data-date="start">1º de janeiro de 2027</span>, a diferença em reais, o preço que mantém a margem, o calendário do teu regime e o que ainda não dá pra calcular.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Onde achar cada número</h2>
+      <div class="in">
+        <ul class="where">
+          <li><b>Regime e ICMS da venda</b>No Mercado Livre: Faturamento &gt; Emissor de NF-e &gt; Configurações fiscais e Regras Tributárias. O ICMS está na tua Planilha de Regras Tributárias.</li>
+          <li><b>Faturamento de 12 meses (RBT12) e alíquota do Simples</b>No extrato do PGDAS-D. Teu contador tem.</li>
+          <!-- [CONTADOR #11] CRT como forma de saber o regime do fornecedor -->
+          <li><b>Compras por tipo de fornecedor</b>Nas tuas notas de entrada ou no ERP. O campo CRT da nota mostra o regime de quem te vendeu: 1 é Simples, 3 é regime normal, 4 é MEI.</li>
+          <li><b>Faturas do Mercado Livre</b>O que o Mercado Livre te cobrou no mês: tarifa de venda, frete, Ads e Full.</li>
+          <li><b>Importação</b>Na DI ou DUIMP e no DARF. Teu contador ou despachante tem.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>O que esta calculadora faz e o que ela não faz</h2>
+      <div class="in">
+        <p><b>Faz:</b> compara o imposto sobre consumo da tua venda em 2026 e em 2027, com teu preço parado. No Lucro Presumido e no Real, desconta os créditos das tuas compras e das faturas do Mercado Livre.</p>
+        <p><b>Não faz:</b> não calcula IRPJ, CSLL nem folha. Não mostra número depois de <span data-date="until">2028</span>, porque as alíquotas do IBS de estados e municípios ainda não existem. Não substitui teu contador.</p>
+        <p id="fontes"><b>De onde vêm as alíquotas:</b> Lei Complementar 214/2025 e alíquota de referência da CBS aprovada pelo Senado em <span data-date="senate">9/12/2026</span>. Tudo conferido em <span data-date="checked">14/12/2026</span>.</p>
+        <p><a class="btn" href="#calc" data-act="top">Calcular minha conta</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="disc" id="disclaimer"></p>
+    <div class="row">
+      <img src="/shared/logo.svg" width="115" height="56" alt="JoomPulse">
+      <span>Calculadora gratuita da JoomPulse para sellers do Mercado Livre. Ferramenta independente, sem vínculo com o Mercado Livre.</span>
+      <a href="https://joompulse.com/policy" target="_blank" rel="noopener">Política de privacidade</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/calculadora-reforma/rates.js"></script>
+<script src="/calculadora-reforma/calc.js"></script>
+<script src="/calculadora-reforma/sample.js"></script>
+<script src="/calculadora-reforma/form.js"></script>
+<script src="/calculadora-reforma/app.js"></script>
+</body>
+</html>

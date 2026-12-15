@@ -14,6 +14,8 @@ const KITS = new Set([
   "raio-x-concorrente",
   "cacador-de-produto",
   "lucro-escondido",
+  "estoque-parado", // 10 prompts pra girar estoque parado (/estoque-parado), dezembro de 2026
+  "calculadora-reforma", // Calculadora da Reforma 2027 (/calculadora-reforma e a landing /reforma-2027)
 ]);
 
 /* Live landings hosted here instead of Tilda. Every value is copied from that
