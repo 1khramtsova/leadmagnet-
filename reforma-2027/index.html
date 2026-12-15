@@ -84,6 +84,7 @@ h1 em span{background:linear-gradient(90deg,#009de2 0%,#7b4fd6 55%,#e0218a 100%)
 .rf-done{text-align:center;padding:8px 0}
 .rf-done .rf-head{display:block;font:800 19px/1.2 var(--fd);margin-bottom:8px}
 .rf-done p{font:400 15.5px/1.4 var(--ft);margin-bottom:8px}
+.rf-direct{display:inline-block;margin-top:14px;font:700 15.5px/1.3 var(--ft);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
 /* a prova: saída real do calc.js na loja de exemplo */
 .show{display:grid;gap:14px;align-content:start}
@@ -256,7 +257,14 @@ h1 em span{background:linear-gradient(90deg,#009de2 0%,#7b4fd6 55%,#e0218a 100%)
   function pct(v, d) { return (v * 100).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }) + "%"; }
 
   /* ---------- formulário: mesmo módulo e mesmo kit da calculadora ---------- */
-  var form = window.ReformaForm.create({ slug: "calculadora-reforma", name: "Calculadora da Reforma 2027" });
+  /* depois do envio a pessoa vai pro WhatsApp, mas o cartão também deixa o link direto: quem volta
+     pra esta aba (ou não recebe a mensagem) abre a calculadora sem preencher nada de novo */
+  var form = window.ReformaForm.create({ slug: "calculadora-reforma", name: "Calculadora da Reforma 2027", onUnlock: function () {
+    var done = document.querySelector("[data-form] .rf-done"); if (!done) return;
+    var a = document.createElement("a");
+    a.className = "rf-direct"; a.href = TOOL + "?acesso=liberado"; a.textContent = "Ou abre a calculadora agora →";
+    done.appendChild(a);
+  } });
   form.mount($("[data-form]"), {
     cta: "Calcular de graça",
     fine: "Calculadora gratuita para sellers do Mercado Livre.",
