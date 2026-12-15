@@ -1,8 +1,13 @@
-/* Ficha de inscrição — live Gabriel Bollico, 9/12/2026.
-   Uma lógica pras três versões do lendingue (/bollico16, /bollico16-ia,
-   /bollico16-doc). Cada página define antes deste script:
+/* Ficha de inscrição — live Gabriel Bollico (ao vivo 9/12/2026, autolive todo dia às 19h desde 15.12).
+   Uma lógica pras versões do lendingue (/bollico16, /bollico16-ia, /bollico16-doc,
+   /bollico16b). Cada página define antes deste script:
 
-     window.LIVE_FORM = { variant: "brilho" | "ia" | "doc", button: "texto do botão" };
+     window.LIVE_FORM = { variant: "brilho" | "ia" | "doc" | "b", button: "texto do botão" };
+
+   Datas na página: qualquer elemento com data-when="word|Word|WORD|date|short|mid|long"
+   recebe a data da próxima live (hoje ou amanhã, 19h de Brasília); links com
+   data-cal viram "Adicionar à agenda" pra essa data. No HTML fica um texto neutro
+   ("hoje") pra quem estiver sem JS.
 
    A forma é a mesma da resenha3, só muda o page (auto-bollico16-ia): POST /api/lead
    com live = "auto-bollico16-ia"; o servidor repassa pro Make exatamente o que a
@@ -15,9 +20,11 @@
      (Karolina); antes era live091226. A página pode trocar com LIVE_FORM.live. */
   var LIVE = CFG.live || "auto-bollico16-ia";
   var FORM_ID = "form6262311103"; /* mesma forma Tilda da resenha3 (projeto 10871411) */
-  /* Depois do envio vai direto pro grupo da live no WhatsApp (Karolina, 04.12),
-     como na resenha3. Vazio = mostra a confirmação aqui mesmo. */
-  var SUCCESS_URL = "https://chat.whatsapp.com/EkZGuESM6FeLCXqBMykdTy";
+  /* Depois do envio: a página de confirmação do autolive, com o robô do WhatsApp
+     (lembrete, link da live), como o bollico-15 na Tilda (Karolina, 15.12).
+     Até 15.12 ia direto pro grupo da live de 9/12 (chat.whatsapp.com/EkZGuESM6FeLCXqBMykdTy).
+     Vazio = mostra a confirmação aqui mesmo. */
+  var SUCCESS_URL = CFG.successUrl != null ? CFG.successUrl : "https://br.joompulse.com/inscricao-confirmada";
   var BTN = CFG.button || "Garantir minha vaga grátis";
 
   var q = new URLSearchParams(location.search);
@@ -189,21 +196,54 @@
     new IntersectionObserver(function (en) { sticky.classList.toggle("hide", en[0].isIntersecting); }, { rootMargin: "0px 0px -15% 0px" }).observe(host);
   }
 
-  /* contagem regressiva até quarta, 9/12, 19h de Brasília (22h UTC) */
-  var cd = document.querySelectorAll("[data-countdown]");
-  if (cd.length) {
-    var T = Date.UTC(2026, 11, 9, 22, 0, 0);
-    var tick = function () {
-      var s = Math.max(0, Math.floor((T - Date.now()) / 1000));
-      var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
-      var p = function (n) { return (n < 10 ? "0" : "") + n; };
-      for (var i = 0; i < cd.length; i++) {
-        var el = cd[i];
-        var set = function (k, val) { var n = el.querySelector("[data-" + k + "]"); if (n) n.textContent = val; };
-        set("d", p(d)); set("h", p(h)); set("m", p(m)); set("s", p(ss));
-        el.classList.toggle("is-live", s === 0);
-      }
-    };
-    tick(); setInterval(tick, 1000);
+  /* Autolive (Karolina, 15.12): a live é todo dia às 19h de Brasília, como o bollico-15
+     na Tilda. O timer conta até as 19h de hoje; passou das 19h, conta até as 19h de amanhã,
+     e as datas da página mudam junto. Brasília é UTC−3 o ano todo (sem horário de verão
+     desde 2019), então 19h = 22h UTC. */
+  var LIVE_UTC_HOUR = 22, BRT = 3 * 3600000, DAY = 86400000;
+  var WD = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+  var MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  function p2(n) { return (n < 10 ? "0" : "") + n; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function nextLive(now) {
+    var t = new Date(now); t.setUTCHours(LIVE_UTC_HOUR, 0, 0, 0);
+    return t.getTime() > now ? t.getTime() : t.getTime() + DAY;
   }
+  function labels(T, now) {
+    var rel = Math.floor((T - BRT) / DAY) - Math.floor((now - BRT) / DAY) === 0 ? "hoje" : "amanhã";
+    var b = new Date(T - BRT), dm = p2(b.getUTCDate()) + "/" + p2(b.getUTCMonth() + 1);
+    return {
+      word: rel, Word: cap(rel), WORD: rel.toUpperCase(), date: dm,
+      short: cap(rel) + ", " + dm,                                                         /* Hoje, 15/12 */
+      mid: cap(rel) + ", " + b.getUTCDate() + " de " + MES[b.getUTCMonth()],              /* Hoje, 15 de dezembro */
+      long: cap(rel) + ", " + WD[b.getUTCDay()] + ", " + b.getUTCDate() + " de " + MES[b.getUTCMonth()], /* Hoje, terça-feira, 15 de dezembro */
+    };
+  }
+  function gcal(T) {
+    var f = function (ms) { return new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, ""); };
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Live: pedido de estoque para janeiro com Gabriel Bollico") +
+      "&dates=" + f(T) + "/" + f(T + 90 * 60000) +
+      "&details=" + encodeURIComponent("Ao vivo: a IA monta um pedido de estoque para janeiro e Gabriel Bollico corrige. O link chega no WhatsApp.");
+  }
+  var cd = document.querySelectorAll("[data-countdown]"), shownT = 0;
+  function tick() {
+    var now = Date.now(), T = nextLive(now);
+    if (T !== shownT) {
+      shownT = T;
+      var L = labels(T, now);
+      var ws = document.querySelectorAll("[data-when]");
+      for (var j = 0; j < ws.length; j++) { var v = L[ws[j].getAttribute("data-when")]; if (v) ws[j].textContent = v; }
+      var cs = document.querySelectorAll("a[data-cal]");
+      for (var k = 0; k < cs.length; k++) cs[k].href = gcal(T);
+    }
+    var s = Math.max(0, Math.floor((T - now) / 1000));
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    for (var i = 0; i < cd.length; i++) {
+      var el = cd[i];
+      var set = function (key, val) { var n = el.querySelector("[data-" + key + "]"); if (n) n.textContent = val; };
+      set("d", p2(d)); set("h", p2(h)); set("m", p2(m)); set("s", p2(ss));
+      el.classList.remove("is-live");
+    }
+  }
+  tick(); setInterval(tick, 1000);
 })();

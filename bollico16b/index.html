@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script src="/shared/jp-track.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedido de estoque para janeiro, ao vivo com Gabriel Bollico · 19h · JoomPulse</title>
+<meta name="description" content="Para quem já vende no Mercado Livre e vai repor estoque para janeiro. Ao vivo: a IA monta um pedido de estoque para janeiro e Gabriel Bollico corrige na sua frente. Às 19h (Brasília), online e grátis.">
+<meta property="og:title" content="Pedido de estoque para janeiro, ao vivo com Gabriel Bollico">
+<meta property="og:description" content="A IA monta o pedido, Gabriel Bollico corrige na sua frente. Live gratuita às 19h (Brasília).">
+<meta name="theme-color" content="#121316">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,700;125,800;125,900&family=Inter:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  /* /bollico16b, 15.12.2026 (Karolina: "проанализируй боллико 15 лендинг и сделай похожий на 16б,
+     но улучшенный"). Esqueleto do autolive bollico-15 na Tilda (barra do timer, primeira tela azul
+     com a ficha, passos 01–03, bloco amarelo, quem apresenta) com o tema da live de 9/12.
+     O que muda em relação ao bollico-15: a ficha começa na primeira tela do celular; o rosto e a
+     credencial do Gabriel ficam ao lado do título; Mercado Livre e Shopee em logo grande; o passo 02
+     fala do Gabriel (no bollico-15 diz "Alexandre Nogueira"); o botão diz o que acontece (no
+     bollico-15 é "Quero montar minha equipe de IA", de outra live); um bloco explica o passo do robô
+     do WhatsApp antes de a pessoa chegar nele. Data e timer: form.js (todo dia, 19h de Brasília). */
+  :root {
+    --ink: #121316; --ink-2: #2a2c33; --muted: #5b5e68;
+    --blue: #2d4bf0; --blue-2: #4466ff; --blue-d: #1f37c4; --sky: #e8edff;
+    --sun: #ffe600; --sun-d: #f2d600; --cream: #f6f4ef; --white: #fff;
+    --red: #e0332b; --green: #12a150; --line: #d9dbe4;
+    --wide: "Archivo", "Arial Black", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 400 16px/1.5 "Inter", system-ui, sans-serif; overflow-x: hidden; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+  .wide { font-family: var(--wide); font-stretch: 125%; font-weight: 900; letter-spacing: -.01em; }
+  h1, h2, h3 { margin: 0; line-height: 1.08; }
+
+  /* barra do timer, como no bollico-15 */
+  .bar { background: var(--ink); color: var(--white); }
+  .bar .wrap { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 56px; }
+  .bar .lbl { display: none; font-weight: 600; font-size: 14px; color: #c9cbd3; }
+  .cells { display: flex; align-items: flex-start; gap: 6px; }
+  .cell { text-align: center; min-width: 44px; }
+  .cell b { display: block; font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: 26px; line-height: 1; color: var(--sun); font-variant-numeric: tabular-nums; }
+  .cell i { display: block; font-style: normal; font-size: 9px; font-weight: 700; letter-spacing: .08em; color: #c9cbd3; margin-top: 3px; }
+  .sep { color: #5b5e68; font-weight: 700; padding-top: 3px; }
+
+  /* primeira tela */
+  .hero { background: radial-gradient(120% 90% at 85% 0%, var(--blue-2) 0%, var(--blue) 45%, var(--blue-d) 100%); color: var(--white); padding: 20px 0 28px; position: relative; overflow: hidden; }
+  .hero-grid { display: grid; gap: 18px; }
+  .logos { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .logos .jp { height: 34px; width: auto; }
+  .logos .div { width: 1px; height: 30px; background: rgba(255,255,255,.35); }
+  .logos .ml { height: 40px; width: auto; }
+  .logos .sp { height: 38px; width: auto; }
+  .pill { display: inline-block; background: var(--sun); color: var(--ink); font-weight: 700; font-size: 13px; padding: 5px 12px; border-radius: 999px; margin: 16px 0 12px; }
+  h1 { font-size: clamp(25px, 6.9vw, 29px); color: var(--sun); }
+  .lead { font-weight: 700; font-size: 17px; line-height: 1.4; margin: 12px 0 0; max-width: 40ch; }
+  .host { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; }
+  .host img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid var(--sun); flex: none; }
+  .host b { display: block; font-size: 16px; }
+  .host span { display: block; font-size: 13px; color: #dfe4ff; line-height: 1.35; }
+  .hero-photo { display: none; }
+
+  /* ficha */
+  .card { background: var(--white); color: var(--ink); border-radius: 22px; padding: 18px 16px 18px; box-shadow: 0 18px 50px rgba(10, 20, 90, .28); }
+  .datechip { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--sky); color: var(--blue-d); border-radius: 12px; padding: 10px 12px; font-weight: 700; font-size: 15px; text-align: center; margin-bottom: 14px; }
+  .datechip svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
+  .f { margin-bottom: 12px; }
+  .f label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; color: var(--ink-2); }
+  .f input, .f select { width: 100%; font: 500 16px/1.25 "Inter", sans-serif; color: var(--ink); background: #f7f8fb; border: 2px solid var(--line); border-radius: 12px; padding: 13px 13px; appearance: none; -webkit-appearance: none; }
+  .f select { background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
+  .f input:focus, .f select:focus { outline: none; border-color: var(--blue); background-color: #fff; }
+  .ph { display: flex; gap: 8px; }
+  .ph .cc { flex: none; display: flex; align-items: center; padding: 0 12px; border-radius: 12px; background: #f7f8fb; border: 2px solid var(--line); font-weight: 600; }
+  .cc-pick { position: relative; gap: 8px; cursor: pointer; white-space: nowrap; }
+  .cc-pick::after { content: ""; width: 6px; height: 6px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-2px) rotate(45deg); }
+  .cc-pick:focus-within { border-color: var(--blue); background: #fff; }
+  .f .cc-pick select { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+  .ph input { flex: 1; min-width: 0; }
+  .err { display: none; color: var(--red); font-size: 13px; font-weight: 600; margin-top: 5px; }
+  .bad .err { display: block; }
+  .bad input, .bad select { border-color: var(--red); }
+  .cb { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); margin: 4px 0 14px; }
+  .cb input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--blue); flex: none; }
+  .cb a { color: var(--blue-d); }
+  #r-cb .err { margin: -8px 0 12px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 14px 20px; border: 0; border-radius: 14px; background: var(--ink); color: var(--sun); font: 700 17px/1.2 "Inter", sans-serif; text-decoration: none; text-align: center; cursor: pointer; transition: transform .15s, background .15s; }
+  .btn:hover { background: #000; transform: translateY(-1px); }
+  .btn:disabled { opacity: .7; cursor: default; transform: none; }
+  .status { font-size: 14px; font-weight: 600; color: var(--red); margin-top: 8px; min-height: 1em; }
+  .after { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; color: var(--muted); margin: 6px 0 0; line-height: 1.4; }
+  .after svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+  #done { text-align: center; padding: 10px 0; }
+  #done h3 { font-family: var(--wide); font-stretch: 125%; font-size: 22px; margin-bottom: 8px; }
+  .when { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; font-weight: 600; font-size: 14px; color: #e6eaff; }
+  .when span { display: inline-flex; align-items: center; gap: 6px; }
+  .when svg { width: 16px; height: 16px; fill: none; stroke: var(--sun); stroke-width: 2; }
+
+  /* seções */
+  section { padding: 56px 0; }
+  .eyebrow { font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); margin: 0 0 10px; }
+  h2 { font-size: clamp(25px, 6.6vw, 40px); }
+  h2 .blue { color: var(--blue); }
+  .intro { font-size: 17px; color: var(--ink-2); margin: 14px 0 0; max-width: 56ch; }
+  .steps { display: grid; gap: 14px; margin: 28px 0 0; }
+  .step { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 20px 18px 22px; position: relative; }
+  .step .n { font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: 44px; line-height: 1; color: var(--blue); }
+  .step .ic { position: absolute; top: 18px; right: 18px; width: 42px; height: 42px; border-radius: 11px; background: var(--sun); display: grid; place-items: center; }
+  .step .ic svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .step h3 { font-family: var(--wide); font-stretch: 125%; font-weight: 800; font-size: 18px; margin: 14px 0 6px; }
+  .step p { margin: 0; color: var(--ink-2); }
+  .cta { max-width: 420px; margin: 28px auto 0; }
+
+  .take { background: var(--sun); }
+  .take-grid { display: grid; gap: 28px; align-items: center; }
+  .take ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
+  .take li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.45; }
+  .take li svg { width: 24px; height: 24px; flex: none; fill: var(--ink); }
+  .take .cta .btn { background: var(--blue); color: var(--white); }
+  .take .cta .btn:hover { background: var(--blue-d); }
+
+  /* o pedido, com a caneta do Gabriel */
+  .receipt { background: var(--white); border-radius: 6px; padding: 18px 16px 14px; box-shadow: 0 14px 34px rgba(60, 50, 0, .22); transform: rotate(-1.2deg); max-width: 440px; margin: 0 auto; font-family: "Inter", sans-serif; }
+  .r-head { text-align: center; border-bottom: 2px dashed #c7c9d2; padding-bottom: 12px; }
+  .r-logos { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .r-logos img { height: 30px; width: auto; }
+  .r-head b { display: block; font-family: var(--wide); font-stretch: 125%; font-weight: 800; font-size: 15px; letter-spacing: .02em; }
+  .r-head small { color: var(--muted); font-size: 12.5px; }
+  .r-cols, .r-row { display: grid; grid-template-columns: 1fr 64px 92px; align-items: center; gap: 6px; }
+  .r-cols { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--muted); padding: 10px 0 4px; }
+  .r-cols span:nth-child(2) { text-align: right; }
+  .r-row { padding: 9px 0; border-bottom: 1px solid #eceef3; font-size: 15px; }
+  .r-row .p { position: relative; font-weight: 600; }
+  .r-row .q { text-align: right; font-variant-numeric: tabular-nums; position: relative; padding-right: 6px; }
+  .r-row .q svg { position: absolute; right: -10px; top: 50%; width: 58px; height: 34px; transform: translateY(-50%); overflow: visible; }
+  .mk { display: inline-flex; align-items: center; gap: 4px; padding-left: 8px; font-family: "Permanent Marker", cursive; color: var(--red); font-size: 15px; line-height: 1; transform: rotate(-4deg); opacity: 0; transition: opacity .35s; white-space: nowrap; }
+  .mk svg { width: 20px; height: 18px; flex: none; overflow: visible; }
+  .strike { position: absolute; left: -3px; right: -3px; top: 52%; height: 3px; background: var(--red); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .45s; }
+  .receipt svg path, .receipt svg ellipse { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 200; stroke-dashoffset: 200; transition: stroke-dashoffset .6s; }
+  .on .mk { opacity: 1; }
+  .on .strike { transform: scaleX(1); }
+  .on svg path, .on svg ellipse { stroke-dashoffset: 0; }
+  .on .d2 .mk, .on .d2 .strike { transition-delay: .5s; }
+  .on .d3 .mk, .on .d3 svg ellipse { transition-delay: 1s; }
+  .on .d4 .mk, .on .d4 svg path { transition-delay: 1.5s; }
+  .on .d5 .mk, .on .d5 .strike { transition-delay: 2s; }
+  .r-foot { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 10px; }
+
+  /* depois da inscrição */
+  .next { background: var(--white); }
+  .flow { display: grid; gap: 14px; margin: 26px 0 0; padding: 0; }
+  .flow li { list-style: none; display: flex; gap: 14px; align-items: flex-start; background: var(--cream); border-radius: 18px; padding: 16px 16px; }
+  .flow .k { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--wide); font-stretch: 125%; font-weight: 900; color: var(--white); background: var(--blue); }
+  .flow .wa .k { background: var(--green); }
+  .flow b { display: block; font-size: 17px; margin-bottom: 2px; }
+  .flow span { color: var(--ink-2); }
+
+  /* quem apresenta */
+  .who-grid { display: grid; gap: 22px; align-items: center; margin-top: 26px; }
+  .who-photo { width: 220px; aspect-ratio: 1; border-radius: 18px; background: linear-gradient(160deg, #ffb21a, #ff8a00); overflow: hidden; }
+  .who-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
+  .who-name { font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: 26px; margin: 0; line-height: 1.1; }
+  .who-role { color: #c86a00; font-weight: 600; font-style: italic; margin: 4px 0 12px; }
+  .facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .facts li { padding-left: 22px; position: relative; color: var(--ink-2); }
+  .facts li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 3px; background: var(--blue); }
+
+  .foot { background: var(--ink); color: #b9bcc6; padding: 28px 0 96px; font-size: 13px; }
+  .foot .logos { justify-content: center; margin-bottom: 14px; }
+  .foot p { text-align: center; margin: 0; }
+  .foot a { color: #e6e8ee; }
+
+  .sticky { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; transition: transform .25s, opacity .25s; }
+  .sticky .btn { box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  .sticky.hide { transform: translateY(140%); opacity: 0; pointer-events: none; }
+
+  @media (min-width: 600px) {
+    .bar .lbl { display: block; }
+    .cell { min-width: 52px; }
+    .cell b { font-size: 30px; }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .flow { grid-template-columns: repeat(3, 1fr); }
+    .flow li { flex-direction: column; }
+  }
+  @media (min-width: 960px) {
+    .hero { padding: 40px 0 0; }
+    .hero-grid { grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: stretch; }
+    .hero-text { display: flex; flex-direction: column; align-items: flex-start; }
+    .hero-text > * { max-width: 100%; }
+    .hero-low { width: 100%; }
+    h1 { font-size: 44px; }
+    .hero-low { flex: 1; display: grid; grid-template-columns: 1fr 270px; gap: 12px; align-items: end; margin-top: 4px; }
+    .hero-low > div:first-child { align-self: start; padding-bottom: 40px; }
+    .lead { font-size: 19px; }
+    .logos .jp { height: 42px; } .logos .ml { height: 52px; } .logos .sp { height: 48px; }
+    .host { display: none; }
+    .hero-photo { display: block; position: relative; width: 270px; filter: drop-shadow(0 20px 30px rgba(0,0,30,.35)); }
+    .hero-photo .tag { position: absolute; left: -40px; bottom: 36px; background: var(--white); color: var(--ink); border-radius: 14px; padding: 9px 13px; font-size: 12.5px; line-height: 1.35; box-shadow: 0 10px 24px rgba(0,0,40,.25); }
+    .hero-photo .tag b { display: block; font-size: 14px; }
+    .card { margin-bottom: 40px; padding: 22px 22px 20px; }
+    section { padding: 80px 0; }
+    .take-grid { grid-template-columns: 1fr 1fr; gap: 56px; }
+    .who-grid { grid-template-columns: 240px 1fr; gap: 40px; }
+    .who-photo { width: 240px; }
+    .sticky { display: none; }
+    .foot { padding-bottom: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar" role="timer" aria-label="Tempo até a live">
+  <div class="wrap" data-countdown>
+    <span class="lbl">A live começa em</span>
+    <div class="cells">
+      <div class="cell"><b data-d>00</b><i>DIAS</i></div><span class="sep">:</span>
+      <div class="cell"><b data-h>00</b><i>HORAS</i></div><span class="sep">:</span>
+      <div class="cell"><b data-m>00</b><i>MIN</i></div><span class="sep">:</span>
+      <div class="cell"><b data-s>00</b><i>SEG</i></div>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="logos">
+        <img class="jp" src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147">
+        <span class="div" aria-hidden="true"></span>
+        <img class="ml" src="/bollico16/assets/ml-emblem.png" alt="Mercado Livre" width="1032" height="718">
+        <img class="sp" src="/bollico16/assets/shopee-bag-solid.png" alt="Shopee" width="400" height="400">
+      </div>
+      <span class="pill">Live gratuita para sellers do Mercado Livre</span>
+      <h1 class="wide">Pedido de estoque para janeiro, ao vivo com Gabriel Bollico</h1>
+      <div class="hero-low">
+        <div>
+          <p class="lead">A IA monta um pedido de estoque para janeiro e Gabriel Bollico corrige na sua frente.</p>
+          <div class="host">
+            <img src="/bollico16/assets/gabriel.jpg" alt="Gabriel Bollico" width="56" height="56">
+            <div><b>Gabriel Bollico</b><span>Fundador e CEO do Ecommerce Puro · 15 anos de e-commerce</span></div>
+          </div>
+          <p class="when">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>19h (Brasília)</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg>Online e grátis</span>
+          </p>
+        </div>
+        <div class="hero-photo" aria-hidden="true">
+          <img src="/bollico16/assets/gabriel-cut.webp" alt="" width="800" height="1000">
+          <div class="tag"><b>Gabriel Bollico</b>Fundador e CEO do Ecommerce Puro</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="ficha-host">
+      <div class="datechip" id="ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><time data-when="mid">Hoje</time>, às 19h</span></div>
+      <form id="ficha-form" novalidate>
+        <!-- Mesma forma da Tilda (rec6262311103) e das outras páginas bollico16: page = auto-bollico16-ia -->
+        <div class="f" id="r-name"><label for="f-name">Nome</label><input id="f-name" name="name" autocomplete="name" placeholder="Seu nome"><div class="err">Campo obrigatório</div></div>
+        <div class="f" id="r-phone"><label for="f-phone">WhatsApp</label><div class="ph"><span class="cc">🇧🇷 +55</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(99) 99999-9999" maxlength="15"></div><div class="err">O telefone está incorreto</div></div>
+        <div class="f" id="r-email"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com"><div class="err">O e-mail está incorreto</div></div>
+        <div class="f" id="r-meli"><label for="f-meli">Onde você vende hoje?</label>
+          <select id="f-meli" name="meli-shopee">
+            <option value="">Escolha uma opção</option>
+            <option>Só no Mercado Livre</option>
+            <option>Só na Shopee</option>
+            <option>Nos dois (Mercado Livre e Shopee)</option>
+            <option>Estou começando / Outro</option>
+          </select><div class="err">Campo obrigatório</div></div>
+        <div class="f" id="r-fat"><label for="f-fat">Qual é o faturamento mensal do seu negócio?</label>
+          <select id="f-fat" name="faturamento">
+            <option value="">Escolha uma opção</option>
+            <option>Menos de R$ 25.000</option>
+            <option>R$ 25.000 – 100.000</option>
+            <option>R$ 100.000 – 500.000</option>
+            <option>R$ 500.000 – 2.500.000</option>
+            <option>Mais de R$ 2.500.000</option>
+          </select><div class="err">Campo obrigatório</div></div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div id="r-cb"><label class="cb"><input id="f-cb" type="checkbox" name="checkbox" value="yes" checked> <span>Nós processamos seus dados de acordo com a nossa <a href="https://joompulse.com/policy" target="_blank" rel="noopener">política de privacidade</a></span></label><div class="err">Campo obrigatório</div></div>
+        <button class="btn" type="submit">Garantir minha vaga grátis</button>
+        <div class="status" role="status" aria-live="polite"></div>
+        <p class="after"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#12a150"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Depois da inscrição, confirme no WhatsApp: o lembrete e o link da live chegam por lá.</span></p>
+      </form>
+      <div id="done" hidden>
+        <h3>Vaga garantida!</h3>
+        <p><time data-when="short">Hoje</time>, às 19h. Confirme no WhatsApp: o lembrete e o link da live chegam por lá.</p>
+        <a class="btn" target="_blank" rel="noopener" data-cal href="https://calendar.google.com/calendar/render?action=TEMPLATE">Adicionar à agenda</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Como é a live</p>
+    <h2 class="wide">Pedido de estoque na prática. <span class="blue">Com os números do Mercado Livre e a caneta do Gabriel.</span></h2>
+    <p class="intro">Sem apresentação longa: o pedido é montado e corrigido ao vivo, linha por linha.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="n">01</span>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+        <h3>A IA monta o pedido</h3>
+        <p>Produtos e quantidades para janeiro, com os números do Mercado Livre.</p>
+      </div>
+      <div class="step">
+        <span class="n">02</span>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg></span>
+        <h3>Gabriel Bollico corrige</h3>
+        <p>Linha por linha: o que ele aprova, o que corta e o que mudaria.</p>
+      </div>
+      <div class="step">
+        <span class="n">03</span>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span>
+        <h3>Você leva o prompt</h3>
+        <p>Para montar o mesmo pedido na sua loja depois da live.</p>
+      </div>
+    </div>
+    <div class="cta"><a class="btn" href="#ficha">Garantir minha vaga grátis</a></div>
+  </div>
+</section>
+
+<section class="take">
+  <div class="wrap take-grid">
+    <div>
+      <h2 class="wide">O que você leva desta live</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2l-4-4 1.4-1.4 2.6 2.6 7.6-7.6 1.4 1.4z"/></svg><span>Um pedido de estoque para janeiro montado pela IA com os números do Mercado Livre.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2l-4-4 1.4-1.4 2.6 2.6 7.6-7.6 1.4 1.4z"/></svg><span>As correções de quem liderou operações com R$ 200 milhões em faturamento anual: o que aprovar, o que cortar, o que mudar.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2l-4-4 1.4-1.4 2.6 2.6 7.6-7.6 1.4 1.4z"/></svg><span>O prompt para fazer o mesmo na sua loja.</span></li>
+      </ul>
+      <div class="cta" style="margin-left:0"><a class="btn" href="#ficha">Quero ver o pedido ao vivo</a></div>
+    </div>
+    <div class="receipt" id="receipt">
+      <div class="r-head">
+        <div class="r-logos"><img src="/bollico16/assets/ml-emblem.png" alt="Mercado Livre" width="1032" height="718"><img src="/bollico16/assets/shopee-bag-solid.png" alt="Shopee" width="400" height="400"></div>
+        <b>PEDIDO DE ESTOQUE · JANEIRO</b>
+        <small>montado pela IA com os números do Mercado Livre</small>
+      </div>
+      <div class="r-cols"><span>PRODUTO</span><span>QTD</span><span></span></div>
+      <div class="r-row d1"><span class="p">Ventilador 40 cm</span><span class="q">240</span><span class="mk"><svg viewBox="0 0 20 18" aria-hidden="true"><path d="M2 10 l5 6 l11 -14"/></svg>aprovo</span></div>
+      <div class="r-row d2"><span class="p">Boia inflável<i class="strike"></i></span><span class="q">180</span><span class="mk">corta</span></div>
+      <div class="r-row d3"><span class="p">Mochila escolar</span><span class="q">300<svg viewBox="0 0 58 34" aria-hidden="true"><ellipse cx="29" cy="17" rx="27" ry="15"/></svg></span><span class="mk">eu mudaria</span></div>
+      <div class="r-row d4"><span class="p">Garrafa térmica 1 L</span><span class="q">150</span><span class="mk"><svg viewBox="0 0 20 18" aria-hidden="true"><path d="M2 10 l5 6 l11 -14"/></svg>aprovo</span></div>
+      <div class="r-row d5"><span class="p">Organizador de gaveta<i class="strike"></i></span><span class="q">420</span><span class="mk">corta</span></div>
+      <div class="r-foot">* exemplo do formato · o pedido de verdade é montado ao vivo</div>
+    </div>
+  </div>
+</section>
+
+<section class="next">
+  <div class="wrap">
+    <p class="eyebrow">Depois da inscrição</p>
+    <h2 class="wide">Três passos até a live</h2>
+    <ol class="flow">
+      <li><span class="k">1</span><div><b>Preencha a ficha</b><span>Leva 30 segundos.</span></div></li>
+      <li class="wa"><span class="k">2</span><div><b>Confirme no WhatsApp</b><span>Na página seguinte, um botão abre o WhatsApp com a mensagem pronta pro nosso robô. É ele que manda o lembrete e o link.</span></div></li>
+      <li><span class="k">3</span><div><b><time data-when="Word">Hoje</time>, às 19h</b><span>Abra o link e veja a IA montar o pedido e o Gabriel Bollico corrigir.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Quem corrige o pedido</p>
+    <div class="who-grid">
+      <div class="who-photo"><img src="/bollico16/assets/gabriel-cut.webp" alt="Gabriel Bollico" loading="lazy" width="800" height="1000"></div>
+      <div>
+        <p class="who-name">Gabriel Bollico</p>
+        <p class="who-role">Fundador e CEO do Ecommerce Puro</p>
+        <ul class="facts">
+          <li>15 anos de experiência no e-commerce</li>
+          <li>Parcerias com PlayStation, Xbox e Nintendo</li>
+          <li>Liderou operações com mais de 310 colaboradores e R$ 200 milhões em faturamento anual</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta"><a class="btn" href="#ficha">Garantir minha vaga grátis</a></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="logos">
+      <img class="jp" src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147" loading="lazy">
+      <span class="div" aria-hidden="true"></span>
+      <img class="ml" src="/bollico16/assets/ml-emblem.png" alt="Mercado Livre" width="1032" height="718" loading="lazy">
+      <img class="sp" src="/bollico16/assets/shopee-bag-solid.png" alt="Shopee" width="400" height="400" loading="lazy">
+    </div>
+    <p>JoomPulse · Live com Gabriel Bollico · <a href="https://joompulse.com/policy" target="_blank" rel="noopener">Política de privacidade</a></p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#ficha">Garantir minha vaga grátis</a></div>
+
+<script>
+  window.LIVE_FORM = { variant: "b", button: "Garantir minha vaga grátis" };
+  /* a caneta do Gabriel risca o pedido quando ele entra na tela */
+  (function () {
+    var r = document.getElementById("receipt");
+    if (!r) return;
+    if (!("IntersectionObserver" in window)) { r.classList.add("on"); return; }
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { r.classList.add("on"); io.disconnect(); } }, { threshold: .4 });
+    io.observe(r);
+  })();
+</script>
+<script src="/bollico16/assets/form.js"></script>
+</body>
+</html>
