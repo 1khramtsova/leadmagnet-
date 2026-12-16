@@ -10,8 +10,9 @@
          landing_url, attribution: window.jpAttribution() }
      on { ok: true }:
        window.jpLead(submission_id, { content_name: "leadmagnet-<slug>" })
-       unlock the material (callback), and 900 ms later send the visitor to
-       WhatsApp with «Quero receber meu material gratuito: <name>».
+       unlock the material (callback) and send the visitor to WhatsApp at once
+       with «Quero receber meu material gratuito: <name>». The pixel Lead is
+       fired at submit, not here, so there is no pause before the redirect.
      ?acesso=liberado opens the page unlocked, with no form (the link
        WhatsApp sends back).
 
@@ -37,7 +38,6 @@
 
   var WA_PHONE = "5511947626384";
   var WA_PHRASE = "Quero receber meu material gratuito: ";
-  var REDIRECT_MS = 900;
   var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 
   function esc(s) {
@@ -166,6 +166,9 @@
         attribution: window.jpAttribution ? window.jpAttribution() : null
       };
       lastSid = body.submission_id;
+      /* The pixel Lead leaves now, while the server is answering, so nothing has to
+         wait for it afterwards. eventID = submission_id: Meta dedupes it with the CAPI one (Make). */
+      if (window.jpLead) window.jpLead(lastSid, { content_name: "leadmagnet-" + cfg.slug });
       fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
         .then(function (x) {
@@ -195,10 +198,8 @@
       document.documentElement.classList.add("calc-open");
       renderDone();
       if (cfg.onUnlock) cfg.onUnlock(true);
-      /* eventID = submission_id: Meta dedupes this Lead with the CAPI one (Make) */
-      if (window.jpLead) window.jpLead(lastSid, { content_name: "leadmagnet-" + cfg.slug });
-      /* short pause so the pixel leaves before the page changes */
-      setTimeout(function () { location.href = api.whatsapp; }, REDIRECT_MS);
+      /* straight to WhatsApp: the pixel was sent at submit, there is no pause to wait out */
+      location.href = api.whatsapp;
     }
 
     if (viaLink) document.documentElement.classList.add("calc-open");

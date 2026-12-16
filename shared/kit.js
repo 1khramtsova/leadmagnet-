@@ -152,6 +152,9 @@
       attribution: window.jpAttribution ? window.jpAttribution() : null,
     };
     lastSid = body.submission_id;
+    /* o Lead do pixel sai agora, enquanto o servidor responde: depois não precisa esperar por ele.
+       eventID = submission_id: o Meta deduplica este Lead com o do CAPI (Make) */
+    if (window.jpLead) window.jpLead(lastSid, { content_name: "leadmagnet-" + KIT.slug });
     fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (x) {
@@ -178,12 +181,8 @@
     unlocked = true;
     document.documentElement.classList.add("kit-open");
     renderDone(); renderList();
-    if (fresh) {
-      /* eventID = submission_id: o Meta deduplica este Lead com o do CAPI (Make) */
-      if (window.jpLead) window.jpLead(lastSid, { content_name: "leadmagnet-" + KIT.slug });
-      /* pausa curta pro pixel sair antes de trocar de página */
-      setTimeout(function () { location.href = WA; }, 900);
-    }
+    /* direto pro WhatsApp: o pixel já saiu no envio, não há pausa pra esperar */
+    if (fresh) location.href = WA;
   }
 
   /* ---------- lista de prompts ---------- */

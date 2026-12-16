@@ -9,6 +9,7 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Calcula o que a reforma de 2027 muda na tua margem">
 <meta property="og:description" content="Grátis. Com os números que você já tem.">
+<link rel="preconnect" href="https://api.whatsapp.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@400;700;800&display=swap" rel="stylesheet">
@@ -179,10 +180,10 @@ h1 em span{background:linear-gradient(90deg,#009de2 0%,#7b4fd6 55%,#e0218a 100%)
         <div class="proof-h">
           <div>Mesma loja, três contas<small>Loja de exemplo no Mercado Livre, R$ 300 mil por mês</small></div>
         </div>
-        <div class="proof-r"><p>Simples Nacional</p><div><b data-proof="simples">R$ 0</b><span data-proof-word="simples">de diferença no DAS</span></div></div>
+        <div class="proof-r"><p>Simples Nacional, até R$ 3,6 milhões em 12 meses</p><div><b data-proof="simples">R$ 0</b><span data-proof-word="simples">de diferença no DAS</span></div></div>
         <div class="proof-r down"><p>Lucro Presumido, <span data-proof-share>70%</span> das compras com crédito</p><div><b data-proof="presumido">R$ 1.428</b><span data-proof-word="presumido">a menos por mês</span></div></div>
         <div class="proof-r up"><p>Lucro Presumido, só fornecedor do Simples</p><div><b data-proof="presumidoSoSimples">R$ 4.518</b><span data-proof-word="presumidoSoSimples">a mais por mês</span></div></div>
-        <p class="proof-n">Loja fictícia, conta de verdade. No Presumido, ela supõe crédito nas faturas do Mercado Livre, o que ainda não é certo.</p>
+        <p class="proof-n">Loja fictícia, conta de verdade. No Presumido, a lei dá crédito sobre as faturas do Mercado Livre; falta saber se ele vai destacar IBS e CBS nas notas. Sem esse crédito, a segunda linha vira <span data-proof-nocredit>R$ 6.426</span> a mais por mês.</p>
       </div>
       <div class="chips"><span>Leva de 2 a 15 minutos</span><span>Chega no teu WhatsApp</span><span>Regras conferidas em <i data-checked style="font-style:normal">14/12/2026</i></span></div>
     </div>
@@ -197,12 +198,12 @@ h1 em span{background:linear-gradient(90deg,#009de2 0%,#7b4fd6 55%,#e0218a 100%)
 
     <div class="grid">
       <article class="it">
-        <div class="it-top"><div><b>R$ 0</b><small>no DAS do Simples em 2027</small></div></div>
+        <div class="it-top"><div><b>R$ 0</b><small>no DAS do Simples em 2027, até R$ 3,6 milhões em 12 meses</small></div></div>
         <p class="no"><img src="/reforma-2027/assets/cross.png" alt="" width="64" height="64">Tá no Simples e não sabe se muda?</p>
         <p class="yes"><img src="/reforma-2027/assets/check.png" alt="" width="64" height="64">No DAS de 2027, nada. A conta mostra quando muda.</p>
       </article>
       <article class="it">
-        <div class="it-top"><div><b data-rate>10,5%</b><small>CBS + IBS a partir de 1º/1/2027</small></div></div>
+        <div class="it-top"><div><b data-rate>10,5%</b><small>CBS <span data-cbs>10,4%</span> + IBS <span data-ibs>0,1%</span>, a partir de 1º/1/2027</small></div></div>
         <p class="no"><img src="/reforma-2027/assets/cross.png" alt="" width="64" height="64">Ouviu que o imposto vai pra 10,5%?</p>
         <p class="yes"><img src="/reforma-2027/assets/check.png" alt="" width="64" height="64">Não é só somar: compra dá crédito, e a conta desconta.</p>
       </article>
@@ -212,12 +213,12 @@ h1 em span{background:linear-gradient(90deg,#009de2 0%,#7b4fd6 55%,#e0218a 100%)
         <p class="yes"><img src="/reforma-2027/assets/check.png" alt="" width="64" height="64">A conta mostra o crédito que você deixa na mesa.</p>
       </article>
       <article class="it">
-        <div class="it-top"><div><b data-n="price">+ 2,6%</b><small>no preço, na mesma loja</small></div></div>
+        <div class="it-top"><div><b data-n="price">+ 2,6%</b><small>no preço, no Presumido comprando só do Simples</small></div></div>
         <p class="no"><img src="/reforma-2027/assets/cross.png" alt="" width="64" height="64">Não sabe se sobe o preço?</p>
-        <p class="yes"><img src="/reforma-2027/assets/check.png" alt="" width="64" height="64">Sai o reajuste que segura tua margem.</p>
+        <p class="yes"><img src="/reforma-2027/assets/check.png" alt="" width="64" height="64">Sai o reajuste que segura tua margem. Com crédito nas compras, pode até cair.</p>
       </article>
       <article class="it">
-        <div class="it-top"><div><b>2027 → 2033</b><small>ano a ano, pelo teu regime</small></div></div>
+        <div class="it-top"><div><b>2027 → 2033</b><small>calendário até 2033, pelo teu regime</small></div></div>
         <p class="no"><img src="/reforma-2027/assets/cross.png" alt="" width="64" height="64">Perdido nas datas?</p>
         <p class="yes"><img src="/reforma-2027/assets/check.png" alt="" width="64" height="64">Calendário do teu regime, sem juridiquês.</p>
       </article>
@@ -292,7 +293,10 @@ h1 em span{background:linear-gradient(90deg,#009de2 0%,#7b4fd6 55%,#e0218a 100%)
       cell.textContent = brl(d);
       row.classList.toggle("up", d > 0); row.classList.toggle("down", d < 0);
       if (w) w.textContent = d > 0 ? "a mais por mês" : d < 0 ? "a menos por mês" : "de diferença no DAS";
-      if (key === "presumido" && r.purchases) { var sh = $("[data-proof-share]"); if (sh) sh.textContent = pct(r.purchases.currentShare, 0); }
+      if (key === "presumido" && r.purchases) {
+        var sh = $("[data-proof-share]"); if (sh) sh.textContent = pct(r.purchases.currentShare, 0);
+        var nc = $("[data-proof-nocredit]"); if (nc && r.switches && r.switches.mlNoCredit) nc.textContent = brl(r.base.perMonth + r.switches.mlNoCredit.effect);
+      }
       if (key === "presumidoSoSimples") {
         var n = $('[data-n="diff"]'), p = $('[data-n="price"]');
         if (n) n.textContent = (d > 0 ? "+ " : d < 0 ? "− " : "") + brl(d);
@@ -302,7 +306,11 @@ h1 em span{background:linear-gradient(90deg,#009de2 0%,#7b4fd6 55%,#e0218a 100%)
   }
   if (R) {
     var rate = $("[data-rate]");
-    if (rate && R.cbs && R.cbs.reference) rate.textContent = pct(R.cbs.reference.value, 1);
+    if (rate && R.cbs && R.cbs.reference) {
+      var cbs = R.cbs.reference.value - R.cbs.reduction2027_2028.value, ibs = R.ibs.rate2027_2028.value;
+      rate.textContent = pct(cbs + ibs, 1);
+      var c1 = $("[data-cbs]"), i1 = $("[data-ibs]"); if (c1) c1.textContent = pct(cbs, 1); if (i1) i1.textContent = pct(ibs, 1);
+    }
     if (R.meta && R.meta.checkedOn) {
       var c = R.meta.checkedOn.split("-");
       all("[data-checked]").forEach(function (el) { el.textContent = c[2] + "/" + c[1] + "/" + c[0]; });

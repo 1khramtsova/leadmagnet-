@@ -67,14 +67,15 @@
      Returns null above the last band (over the Simples limit). */
   function simplesEffective(rbt12, bands) {
     if (!(rbt12 > 0)) {
-      return { band: 1, nominal: bands[0].rate, deduct: bands[0].deduct, effective: bands[0].rate, cbsIbsShare: bands[0].cbsIbsShare };
+      return { band: 1, nominal: bands[0].rate, deduct: bands[0].deduct, effective: bands[0].rate, cbsIbsShare: bands[0].cbsIbsShare, icmsShare: bands[0].icmsShare || 0 };
     }
     for (var j = 0; j < bands.length; j++) {
       if (rbt12 <= bands[j].upTo) {
         return {
           band: j + 1, nominal: bands[j].rate, deduct: bands[j].deduct,
           effective: (rbt12 * bands[j].rate - bands[j].deduct) / rbt12,
-          cbsIbsShare: bands[j].cbsIbsShare
+          cbsIbsShare: bands[j].cbsIbsShare,
+          icmsShare: bands[j].icmsShare || 0
         };
       }
     }
@@ -241,17 +242,30 @@
 
       /* Simples híbrido [CONTADOR #8]: the DAS loses its CBS+IBS share; CBS/IBS
          are paid outside, as in the regular regime, with credits.
-         ASSUMPTION on the base: ICMS is not itemised on a Simples invoice, so
-         the price is treated as net × (1 + s): debit = s ÷ (1 + s) × R. The
-         DAS stays calculated on R. The accountant decides both. */
+         BASE (changed 16/12/2026 after the reviewers' note): LC 214 art. 12
+         §2º V keeps the ICMS charged on the operation out of the CBS/IBS base
+         until 2032, for every taxpayer. A Simples company pays its ICMS inside
+         the DAS, so the ICMS of the sale is DAS × ICMS share (Anexo XVIII/XIX),
+         and the same split as the regular regime applies:
+           R = net × (1 + s) ÷ (1 − icmsInDas)  →  debit = s × net.
+         Before this change the debit was s ÷ (1 + s) × R, with no ICMS taken
+         out: CBS on top of ICMS, unlike Presumido and Real.
+         In the 6th band the ICMS is paid outside the DAS at the state rate, which
+         this calculator does not ask for: nothing is excluded there, so the
+         result is on the high side (the page already warns above the sublimit).
+         The DAS stays calculated on R. The accountant confirms both. */
       var dasPart = out.simples.das2027 * (1 - e27.cbsIbsShare);
-      var debitH = R * s / (1 + s);
+      var icmsInDas = e27.effective * e27.icmsShare;
+      var saleH = splitInvoice(R, icmsInDas, s, "dentro");
+      var debitH = saleH.cbsIbs;
       var crH = credits2027(inp, rates, opt, s);
-      out.general = { debit: debitH, net: R / (1 + s), credits: crH, cbsIbsNet: debitH - crH.total, dasPart: dasPart };
+      out.simples.icmsInDas = icmsInDas;
+      out.general = { debit: debitH, net: saleH.net, credits: crH, cbsIbsNet: debitH - crH.total, dasPart: dasPart };
       if (out.general.cbsIbsNet < 0) out.warnings.push("credit_exceeds_debit");
       out.y2027 = dasPart + out.general.cbsIbsNet;
       out.icmsEffect = 0; /* a Simples company takes no ICMS credit either way */
-      out.priceFactor = 1 / (1 + s) - e27.effective * (1 - e27.cbsIbsShare) - c;
+      /* each extra real of price: CBS/IBS take s × net-per-real, the DAS (without its CBS share) and the fee take the rest */
+      out.priceFactor = 1 - s * saleH.net / R - e27.effective * (1 - e27.cbsIbsShare) - c;
       return finish(out, R);
     }
 

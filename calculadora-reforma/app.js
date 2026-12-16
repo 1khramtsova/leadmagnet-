@@ -90,8 +90,8 @@
     anexo: { t: "seg", l: "Atividade", o: [["I", "Comércio (Anexo I)"], ["II", "Indústria ou revenda de importação própria (Anexo II)"]] },
     icmsSale: { t: "pct", l: "ICMS efetivo na venda", h: "Está na tua Planilha de Regras Tributárias, no Emissor de NF-e, ou com o contador.", ph: "0" },
     /* [CONTADOR #11] the CRT field as the way to tell the supplier's regime */
-    purchasesRegular: { t: "money", l: "Compras do mês de fornecedor do regime normal", h: "Lucro Presumido ou Real. Na nota de compra, campo CRT = 3.", ph: "0" },
-    purchasesSimples: { t: "money", l: "Compras do mês de fornecedor do Simples", h: "Na nota de compra, campo CRT = 1.", ph: "0" },
+    purchasesRegular: { t: "money", l: "Compras do mês de fornecedor do regime normal", h: "Lucro Presumido ou Real: na nota de compra, CRT = 3. Entra aqui também o fornecedor do Simples que destaca IBS e CBS na nota (ele paga por fora do DAS): o que vale é o valor destacado, não o CRT.", ph: "0" },
+    purchasesSimples: { t: "money", l: "Compras do mês de fornecedor do Simples", h: "Na nota de compra, CRT = 1 ou 2. O 2 é Simples acima do sublimite: a CBS dele continua dentro do DAS, então entra aqui.", ph: "0" },
     icmsPurchase: { t: "pct", l: "ICMS médio nas notas de compra", h: "Só das compras de fornecedor do regime normal.", ph: "0" },
     mlInvoices: { t: "money", l: "Faturas do Mercado Livre no mês", h: "Soma de tarifa de venda, frete, Ads e Full.", ph: "0" },
     mlFreight: { t: "money", l: "Dessas faturas, quanto é frete das vendas", h: "Nesta conta, das faturas do Mercado Livre só o frete entra como crédito de PIS/Cofins hoje.", ph: "0" },
@@ -155,7 +155,10 @@
       cell.textContent = brl(d);
       var row = cell.closest(".proof-r"); row.classList.toggle("up", d > 0); row.classList.toggle("down", d < 0);
       var w = $('[data-proof-word="' + key + '"]'); if (w) w.textContent = d > 0 ? "a mais por mês" : d < 0 ? "a menos por mês" : "de diferença";
-      if (key === "presumido") { var sh = $("[data-proof-share]"); if (sh) sh.textContent = pct(r.purchases.currentShare, 0); }
+      if (key === "presumido") {
+        var sh = $("[data-proof-share]"); if (sh) sh.textContent = pct(r.purchases.currentShare, 0);
+        var nc = $("[data-proof-nocredit]"); if (nc) nc.textContent = brl(r.base.perMonth + r.switches.mlNoCredit.effect);
+      }
     });
   })();
 
@@ -508,6 +511,11 @@
     if (tags.length) {
       html += '<p class="tag">Hipótese ligada: ' + tags.join("; ") + ". Sem ela" + (tags.length > 1 ? "s" : "") + ": " + signed(res.base.total + (res.scenarios ? res.scenarios.total : 0)) + " por mês.</p>";
     }
+    /* reviewers, 16/12/2026: this open rule can be worth more than the result itself, so it is said here and not only at the bottom */
+    var ib = res.switches.icmsBaseOutside;
+    if (ib && !ib.on && Math.round(ib.effect) !== 0) {
+      html += '<p class="tag">Regra em aberto: ninguém definiu ainda se IBS e CBS entram na base do ICMS. A conta usa a leitura dos estados (entram). Se ficarem fora, teu resultado passa de ' + signed(tot) + " pra " + signed(tot + ib.effect) + ' por mês. A chave pra simular está em «O que ainda não dá pra calcular».</p>';
+    }
     if (res.warnings.indexOf("credit_exceeds_debit") >= 0) {
       html += '<p class="muted" style="margin-top:10px">Teus créditos passam do débito neste mês: sobra saldo credor. Como e quando ele vira dinheiro depende das regras de ressarcimento. Confirma com o contador.</p>';
     }
@@ -662,17 +670,20 @@
   }
 
   /* calendar by regime: dates from rates.js */
+  /* Mercado Livre's own notice to sellers (Central de Ajuda, artigo 59493, read on 16/12/2026) */
+  var NFE_RULE = "O Mercado Livre passa a exigir nota fiscal em toda venda, com o total exato pago pelo comprador: produto, menos descontos, mais acréscimos e o frete que ele pagou. Quem usa o Emissor de NF-e do Mercado Livre não precisa mudar nada.";
   function calendarBlock(r) {
     var phase = PHASE[0].year + " a " + PHASE[PHASE.length - 1].year, end = String(D.icmsEnd.value);
     var win = cap(dMonth(D.hybridNextWindow.value + "-01"));
     var cuts = nf(PHASE[0].cut * 100, 0) + "% em " + PHASE[0].year + " até " + nf(PHASE[PHASE.length - 1].cut * 100, 0) + "% em " + PHASE[PHASE.length - 1].year;
     var items;
     if (r === "mei") items = [
-      [cap(START), "DAS com " + brl(meiDelta) + " a mais. Nota fiscal obrigatória em toda venda."],
+      [cap(START), "DAS com " + brl(meiDelta) + " a mais. Nota fiscal obrigatória em toda venda, com o total exato pago pelo comprador."],
       [Y0 + " e " + Y1, "Valores fixos iguais nos dois anos."],
       [PHASE[0].year + " a " + end, "Os valores fixos mudam aos poucos. A tabela está na Lei Complementar 214, Anexo XXIII."]
     ];
     else if (r === "simples") items = [
+      [cap(START), NFE_RULE],
       [Y0 + " e " + Y1, "Mesma tabela, mesma alíquota. PIS e Cofins viram CBS e IBS dentro do DAS."],
       [win, "Abre a janela pra escolher se o IBS e a CBS do 2º semestre ficam dentro ou fora do DAS. Vendendo pra consumidor final, a conta do híbrido costuma sair mais cara: simula antes.", true],
       [phase, "A alíquota total continua a mesma. Dentro do DAS, a fatia do ICMS vai passando pro IBS."],
@@ -680,6 +691,7 @@
     ];
     else items = [
       [cap(START), "Acabam PIS e Cofins. Entram CBS de " + rate(CBS) + " e IBS de " + rate(IBS) + ", por fora e com crédito. Pela lei, o IPI zera, menos pros produtos da lista da Zona Franca de Manaus, que ainda é preliminar."],
+      [cap(START), NFE_RULE],
       r === "hibrido" ? [win, "Abre a janela pra voltar com o IBS e a CBS pra dentro do DAS no 2º semestre, ou continuar fora.", true] : null,
       [Y0 + " e " + Y1, "ICMS e ISS seguem iguais."],
       [phase, "ICMS e ISS caem aos poucos (" + cuts + " da alíquota de " + Y1 + ") e o IBS sobe no lugar. As alíquotas do IBS ainda não foram fixadas."],
@@ -699,7 +711,7 @@
     var items = [];
     if (GENERAL[r]) items.push("<b>IBS e CBS entram na base do ICMS?</b><p>O Paraná diz que sim em boletim oficial, e outros estados vão na mesma linha. A lei não diz, e a discussão já chegou à Justiça. A conta acima usa a leitura dos estados.</p>"
       + sw("icmsBaseOutside", "Simular IBS e CBS fora da base do ICMS", "Muda a tua venda e o crédito de ICMS das tuas compras. "));
-    if (TAKES_CREDIT[r]) items.push("<b>As faturas do Mercado Livre vão gerar crédito?</b><p>A conta assume que sim, pra tarifa, frete, Ads e Full, e que os valores ficam iguais. O Mercado Livre ainda não mostrou como vai faturar em " + Y0 + " nem publicou tarifa nova.</p>"
+    if (TAKES_CREDIT[r]) items.push("<b>O Mercado Livre vai destacar IBS e CBS nas faturas?</b><p>Pela lei, tarifa, frete, Ads e Full dão crédito (LC 214, art. 47), desde que o imposto venha destacado na nota e seja pago. A dúvida é prática: o Mercado Livre ainda não mostrou como vai faturar em " + Y0 + " nem publicou tarifa nova. Ele só avisou que o Mercado Ads passa a ter nota fiscal própria. A conta assume crédito cheio e valores iguais aos de hoje.</p>"
       + sw("mlNoCredit", "Simular faturas do Mercado Livre sem nenhum crédito", ""));
     else items.push("<b>As tarifas do Mercado Livre em " + Y0 + "</b><p>Ele não publicou nenhuma mudança. Se publicar, usa a linha «Tarifa do marketplace sobe» ali em cima.</p>");
     /* CIDE-Digital: only here, off by default, labelled as a bill (decision of 14/12/2026) */

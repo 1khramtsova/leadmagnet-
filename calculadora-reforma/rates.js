@@ -50,9 +50,11 @@
   /* Simples Nacional bands. upTo = top of the band (RBT12, R$), rate = nominal
      rate, deduct = «valor a deduzir», cbsIbsShare = share of the DAS that is
      CBS + IBS in 2027–2028 (only on the 2027–2028 tables). */
-  function band(upTo, rate, deduct, cbsIbsShare) {
+  function band(upTo, rate, deduct, cbsIbsShare, icmsShare) {
     var b = { upTo: upTo, rate: rate, deduct: deduct };
     if (typeof cbsIbsShare === "number") b.cbsIbsShare = cbsIbsShare;
+    /* share of the DAS that is ICMS (0 in the 6th band: ICMS is paid outside the DAS) */
+    if (typeof icmsShare === "number") b.icmsShare = icmsShare;
     return b;
   }
 
@@ -143,14 +145,14 @@
           band(4800000, 0.19, 378000)
         ], "contador", "LC 123/2006, Anexo I (redação LC 155/2016), vigente em 2026"),
         y2027: r([
-          band(180000, 0.04, 0, 0.155),
-          band(360000, 0.073, 5940, 0.155),
-          band(720000, 0.095, 13860, 0.155),
-          band(1800000, 0.107, 22500, 0.155),
-          band(3600000, 0.143, 87300, 0.155),
-          band(4800000, 0.189, 378000, 0.3402)
+          band(180000, 0.04, 0, 0.155, 0.34),
+          band(360000, 0.073, 5940, 0.155, 0.34),
+          band(720000, 0.095, 13860, 0.155, 0.335),
+          band(1800000, 0.107, 22500, 0.155, 0.335),
+          band(3600000, 0.143, 87300, 0.155, 0.335),
+          band(4800000, 0.189, 378000, 0.3402, 0)
         ], "lei", "LC 123/2006, Anexo I, redação LC 214/2025, Anexo XVIII (vigência 1º/1/2027 a 31/12/2028) — " + SOURCES.lc214,
-          "Partilha: CBS 15,33% + IBS 0,17% = 15,50% do DAS nas faixas 1 a 5; 6ª faixa CBS 34,02%, sem ICMS/IBS. 6ª faixa: 18,90% (era 19,00%).")
+          "Partilha: CBS 15,33% + IBS 0,17% = 15,50% do DAS nas faixas 1 a 5; ICMS 34,00% nas faixas 1 e 2 e 33,50% nas faixas 3 a 5 (conferido no texto da lei em 16/12/2026); 6ª faixa CBS 34,02%, sem ICMS/IBS. 6ª faixa: 18,90% (era 19,00%).")
       },
       anexoII: {
         y2026: r([
@@ -162,14 +164,14 @@
           band(4800000, 0.30, 720000)
         ], "contador", "LC 123/2006, Anexo II (redação LC 155/2016), vigente em 2026"),
         y2027: r([
-          band(180000, 0.045, 0, 0.14),
-          band(360000, 0.078, 5940, 0.14),
-          band(720000, 0.10, 13860, 0.14),
-          band(1800000, 0.112, 22500, 0.14),
-          band(3600000, 0.147, 85500, 0.14),
-          band(4800000, 0.299, 720000, 0.2522)
+          band(180000, 0.045, 0, 0.14, 0.32),
+          band(360000, 0.078, 5940, 0.14, 0.32),
+          band(720000, 0.10, 13860, 0.14, 0.32),
+          band(1800000, 0.112, 22500, 0.14, 0.32),
+          band(3600000, 0.147, 85500, 0.14, 0.32),
+          band(4800000, 0.299, 720000, 0.2522, 0)
         ], "lei", "LC 123/2006, Anexo II, redação LC 214/2025, Anexo XIX (vigência 1º/1/2027 a 31/12/2028) — " + SOURCES.lc214,
-          "Partilha: CBS 13,85% + IBS 0,15% = 14,00% do DAS nas faixas 1 a 5; 6ª faixa CBS 25,22%. 6ª faixa: 29,90% (era 30,00%). Ainda carrega IPI de 7,5% na partilha.")
+          "Partilha: CBS 13,85% + IBS 0,15% = 14,00% do DAS nas faixas 1 a 5; ICMS 32,00% nas faixas 1 a 5 (conferido no texto da lei em 16/12/2026); 6ª faixa CBS 25,22%. 6ª faixa: 29,90% (era 30,00%). Ainda carrega IPI de 7,5% na partilha.")
       }
     },
 
