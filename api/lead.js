@@ -32,6 +32,8 @@ const LIVES = {
   "auto-bollico16-ia": { page: "auto-bollico16-ia", formid: "form6262311103", projectid: "10871411" },
   // Live Thiago Franco, 17.12.2026 (/franco1712, /franco1712-vaga, /franco1712-equipe): same form, page live171226.
   live171226: { page: "live171226", formid: "form6262311103", projectid: "10871411" },
+  // Resenha dos Vendedores de Ano Novo, 18.12.2026 (/resenha-virada): same form, page live181226 (Karolina, 16.12).
+  live181226: { page: "live181226", formid: "form6262311103", projectid: "10871411" },
 };
 
 /* Airtable choice names, byte-for-byte with Raspadinha (public/index.html). */
