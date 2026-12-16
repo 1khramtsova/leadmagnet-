@@ -90,6 +90,9 @@
       + field("email", "Seu e-mail", "email", "maria@loja.com.br", "email")
       + pills(Q1) + pills(Q2)
       + '<input type="text" name="website" tabindex="-1" autocomplete="off" class="kf-hp" aria-hidden="true">'
+      /* os dois campos ocultos, como no formulário da Tilda: page = leadmagnet e leadmagnet = o Name da tabela Leadmagnets */
+      + '<input type="hidden" name="page" value="leadmagnet">'
+      + '<input type="hidden" name="leadmagnet" value="leadmagnet-' + esc(KIT.slug) + '">'
       + '<button class="kf-submit" type="submit">' + (formHost.getAttribute("data-cta") || "Liberar meu kit agora") + "</button>"
       + '<p class="kf-status" role="status"></p>'
       + '<p class="kf-fine">Kit gratuito e exclusivo para sellers do Mercado Livre. Nós processamos seus dados de acordo com a nossa <a href="https://joompulse.com/policy" target="_blank" rel="noopener">política de privacidade</a>.</p>'
@@ -148,6 +151,7 @@
       Name: contact.name.trim(), Phone: contact.phone.trim(), Email: contact.email.trim(),
       Meli_Shopee: answers[Q1.key], "Faturamento por mes": answers[Q2.key],
       website: f.querySelector(".kf-hp").value,
+      page: f.querySelector('[name="page"]').value, leadmagnet: f.querySelector('[name="leadmagnet"]').value,
       utm: UTM, referrer: document.referrer || null, landing_url: location.href,
       attribution: window.jpAttribution ? window.jpAttribution() : null,
     };

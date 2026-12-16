@@ -146,9 +146,15 @@ module.exports = async function handler(req, res) {
     return forward(res, hook, new URLSearchParams(t).toString(), "application/x-www-form-urlencoded; charset=UTF-8");
   }
 
-  /* The two hidden fields this route exists for. */
+  /* The two hidden fields this route exists for: `page` and `leadmagnet`, the same
+     pair the Tilda form on /50-prompts carries. `leadmagnet` is the Name of the row
+     in the Airtable Leadmagnets table. The forms now carry them as real hidden inputs;
+     the values are still set here from the kit, so a page cannot send a wrong code. */
   payload.page = "leadmagnet";
   payload.leadmagnet = "leadmagnet-" + slug;
+  if ((b.page && b.page !== payload.page) || (b.leadmagnet && b.leadmagnet !== payload.leadmagnet)) {
+    console.error("hidden fields differ from the kit:", slug, text(b.page, 60), text(b.leadmagnet, 80));
+  }
 
   /* The "Lead from Tilda" contract: the hook feeds that scenario (2229138), whose
      modules read these exact lowercase names — HubSpot, Airtable and the CAPI

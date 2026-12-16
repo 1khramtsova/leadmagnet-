@@ -108,6 +108,9 @@
         + field("email", "Seu e-mail", "email", "maria@loja.com.br", "email")
         + select(Q1, "1") + select(Q2, "2")
         + '<input type="text" name="website" tabindex="-1" autocomplete="off" class="rf-hp" aria-hidden="true">'
+        /* the two hidden fields, as on the Tilda form: page = leadmagnet and leadmagnet = the Name in the Leadmagnets table */
+        + '<input type="hidden" name="page" value="leadmagnet">'
+        + '<input type="hidden" name="leadmagnet" value="leadmagnet-' + esc(cfg.slug) + '">'
         + '<button class="rf-submit" type="submit">' + (text.cta || "Ver meu resultado") + "</button>"
         + '<p class="rf-status" role="status"></p>'
         + '<p class="rf-fine">' + (text.fine || "") + ' Nós processamos seus dados de acordo com a nossa <a href="https://joompulse.com/policy" target="_blank" rel="noopener">política de privacidade</a>.</p>'
@@ -162,6 +165,7 @@
         Name: contact.name.trim(), Phone: contact.phone.trim(), Email: contact.email.trim(),
         Meli_Shopee: answers[Q1.key], "Faturamento por mes": answers[Q2.key],
         website: f.querySelector(".rf-hp").value,
+        page: f.querySelector('[name="page"]').value, leadmagnet: f.querySelector('[name="leadmagnet"]').value,
         utm: UTM, referrer: document.referrer || null, landing_url: location.href,
         attribution: window.jpAttribution ? window.jpAttribution() : null
       };
