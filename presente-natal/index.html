@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script src="/shared/jp-track.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presente de Natal da JoomPulse: 7 kits de IA para sellers</title>
+<meta name="description" content="Seller do Mercado Livre: teu presente de Natal da JoomPulse. 7 kits de IA num pacote só, 136 prompts prontos. Grátis.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://api.whatsapp.com">
+<meta property="og:title" content="Presente de Natal da JoomPulse: 7 kits de IA num pacote só">
+<meta property="og:description" content="136 prompts prontos. Grátis. Copia e cola.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@400;700;800&display=swap" rel="stylesheet">
+<!--
+  «Presente de Natal da JoomPulse»: um lead magnet que entrega todos os outros de uma vez.
+  Um formulário (o mesmo módulo da calculadora, kit = "presente-natal") e sete caixas de presente:
+  cada caixa abre um material já liberado (?acesso=liberado).
+  Antes do formulário as caixas só balançam; depois dele, ou com ?acesso=liberado, elas abrem.
+  Caixas e ícones 3D: os mesmos da página /natal (gerados em 07/12/2026).
+  Sem logo do Mercado Livre nem da Shopee.
+-->
+<style>
+:root{
+  --navy:#0e1a35; --ink:#000; --text:#212121; --muted:#454545;
+  --red:#c1121f; --red2:#8f0d17; --yellow:#fcdd05; --green:#0b7a3b; --cream:#fff6ea;
+  --fd:'Unbounded',system-ui,sans-serif; --ft:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--ft);color:var(--text);background:var(--cream);-webkit-font-smoothing:antialiased;font-synthesis:none;overflow-x:hidden}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+.bar{background:var(--navy);color:#fff}
+.bar .wrap{display:flex;align-items:center;justify-content:center;min-height:46px;position:relative}
+.bar p{font:500 15px/1.2 var(--ft);text-align:center;padding:10px 64px 10px 0}
+.bar b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar img{position:absolute;right:20px;top:50%;transform:translateY(-50%);height:30px;width:auto}
+
+/* primeira tela: papel de presente vermelho, cartão branco com o formulário */
+.hero{position:relative;padding:44px 0 46px;overflow:hidden;
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 14px,transparent 14px 46px),
+    linear-gradient(180deg,var(--red) 0%,var(--red2) 100%)}
+.hero .wrap{position:relative;display:grid;gap:30px}
+.card{position:relative;background:#fff;border:2px solid var(--ink);border-radius:28px;box-shadow:7px 7px 0 var(--ink);padding:40px 18px 20px}
+.pile{position:absolute;left:0;right:0;top:-34px;display:flex;justify-content:center;gap:2px;pointer-events:none}
+.pile img{width:62px;height:62px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.pile img:nth-child(1){transform:rotate(-9deg) translateY(6px)}
+.pile img:nth-child(2){transform:rotate(4deg)}
+.pile img:nth-child(3){transform:rotate(-3deg) translateY(2px)}
+.pile img:nth-child(4){transform:rotate(8deg) translateY(7px)}
+h1{font:400 20px/1.18 var(--fd);color:var(--ink);letter-spacing:-.01em;text-wrap:balance}
+h1 strong{font-weight:800}
+h1 em{font-style:normal;font-weight:800;background:var(--red);color:#fff;padding:0 .2em;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sub{font:400 15.5px/1.35 var(--ft);color:var(--ink);margin:10px 0 14px}
+.sub b{font-weight:700}
+
+/* formulário (classes rf-* do /calculadora-reforma/form.js) */
+.rf{display:grid;gap:10px}
+form.rf .rf-head,.rf-sub{display:none}
+.rf-field{display:block}
+.rf-label{display:block;font:400 14.5px/1.25 var(--ft);color:var(--ink);margin:2px 0 6px}
+#rf-f-name .rf-label,#rf-f-phone .rf-label,#rf-f-email .rf-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rf-input{width:100%;height:46px;border:1.5px solid #373737;border-radius:12px;background:#fff;padding:0 16px;font:400 16px/1 var(--ft);color:var(--ink);outline:none;box-shadow:inset 0 2px 4px rgba(0,0,0,.1);-webkit-appearance:none;appearance:none}
+.rf-input::placeholder{color:#8a8a8a}
+.rf-input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(193,18,31,.25)}
+.rf-sel{position:relative;display:block}
+.rf-sel::after{content:"";position:absolute;right:18px;top:50%;margin-top:-3px;border:6px solid transparent;border-top:7px solid var(--ink);pointer-events:none}
+.rf-select{padding-right:44px;text-overflow:ellipsis}
+.rf-err{display:block;font:600 13px/1.3 var(--ft);color:#b00020}
+.rf-bad .rf-input{border-color:#b00020;background:#fff5f5}
+.rf-bad .rf-err{margin-top:5px}
+.rf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rf-submit,.btn{display:block;width:100%;min-height:52px;margin-top:6px;border:2px solid var(--ink);border-radius:12px;background:var(--yellow);color:var(--ink);font:700 16px/1.15 var(--ft);letter-spacing:.01em;text-transform:uppercase;text-align:center;text-decoration:none;padding:14px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.rf-submit:hover,.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.rf-submit:active,.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.rf-submit[disabled]{opacity:.65;cursor:progress}
+.rf-status{font:600 14px/1.35 var(--ft);color:#b00020}
+.rf-status:empty{display:none}
+.rf-fine{font:400 11.5px/1.35 var(--ft);color:var(--ink)}
+.rf-fine a{color:#0167df}
+.rf-done{text-align:center;padding:4px 0}
+.rf-done .rf-head{display:block;font:800 19px/1.2 var(--fd);margin-bottom:8px}
+.rf-done p{font:400 15.5px/1.4 var(--ft);margin-bottom:8px}
+.rf-direct{display:inline-block;margin-top:14px;font:700 15.5px/1.3 var(--ft);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* as sete caixas */
+.gifts{padding:44px 0 60px;background:var(--cream)}
+.hero .gifts-in{color:#fff}
+.gifts h2{font:800 24px/1.15 var(--fd);color:var(--ink);text-align:center;text-wrap:balance}
+.gifts h2 em{font-style:normal;color:var(--red)}
+.gifts .lead{font:400 16.5px/1.35 var(--ft);color:#373737;text-align:center;margin:10px auto 6px;max-width:520px}
+.count{font:700 14px/1.2 var(--ft);color:var(--green);text-align:center;min-height:17px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:420px;margin:0 auto}
+.gift{position:relative;background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:14px 10px 12px;text-align:center}
+.gift:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}
+.gift .tap{display:block;width:100%;background:none;border:0;cursor:pointer;padding:0}
+.gift .n{position:absolute;left:10px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 12px/1 var(--fd)}
+.gift .box{width:104px;height:104px;margin:2px auto 8px;transition:transform .15s}
+.gift .tap:hover .box{transform:translateY(-4px) rotate(-3deg)}
+.gift b{display:block;font:700 15px/1.2 var(--ft);color:var(--ink)}
+.gift small{display:block;font:500 13px/1.25 var(--ft);color:var(--muted);margin-top:3px}
+.gift .lock{display:inline-block;margin-top:8px;font:700 12px/1 var(--ft);color:var(--red);text-transform:uppercase;letter-spacing:.04em}
+.calc-open .gift .lock{color:var(--green)}
+.gift.shake .box{animation:shake .42s linear}
+@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg) scale(1.05)}35%{transform:rotate(8deg) scale(1.08)}55%{transform:rotate(-7deg) scale(1.1)}75%{transform:rotate(5deg) scale(1.06)}}
+
+/* caixa aberta: ocupa a linha inteira */
+.gift.open{grid-column:1/-1;width:auto;justify-self:stretch;display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;text-align:left;padding:14px;background:#fffdf5}
+.gift.open .tap{display:none}
+.opened{display:none}
+.gift.open .opened{display:contents}
+.ob{position:relative;width:118px;aspect-ratio:520/668}
+.ob img{position:absolute;inset:0;width:100%;height:100%}
+.ob .ico{inset:auto;left:50%;top:26%;width:46%;height:auto;transform:translateX(-50%);animation:itemrise .55s cubic-bezier(.2,1.4,.4,1) .12s both}
+.ob .base{animation:basepop .3s ease-out both}
+.ob .lid{animation:lidfly .45s cubic-bezier(.2,1.3,.4,1) both}
+.ob .conf{animation:confpop .5s ease-out .08s both}
+@keyframes basepop{from{transform:scale(.7) translateY(30px)}}
+@keyframes lidfly{from{transform:translate(-30%,50%) rotate(-24deg) scale(.9)}}
+@keyframes confpop{from{transform:scale(.4) translateY(20%);opacity:0}}
+@keyframes itemrise{from{transform:translateX(-50%) translateY(105%) scale(.5) rotate(-12deg)}}
+.info b{font:800 16px/1.2 var(--fd);color:var(--ink)}
+.info p{font:400 14.5px/1.35 var(--ft);color:var(--text);margin:6px 0 10px}
+.info a{display:inline-block;border:2px solid var(--ink);border-radius:10px;background:var(--yellow);color:var(--ink);font:700 14px/1 var(--ft);text-transform:uppercase;text-decoration:none;padding:12px 14px;box-shadow:3px 3px 0 var(--ink)}
+.gifts .btn{max-width:420px;margin:30px auto 0}
+.calc-open .gifts .btn{display:none}
+
+.foot{background:var(--navy);color:#c8cfdd;padding:26px 0 30px}
+.foot .wrap{display:grid;gap:14px;justify-items:center;text-align:center}
+.foot img{height:34px;width:auto}
+.foot p{font:400 13px/1.5 var(--ft);max-width:640px}
+
+@media (min-width:900px){
+  .bar p{font-size:19px;padding-right:0}
+  .bar img{height:36px}
+  .hero{padding:70px 0 80px}
+  .hero .wrap{grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:60px;align-items:center}
+  .card{padding:52px 40px 32px;border-radius:34px;box-shadow:9px 9px 0 var(--ink)}
+  .pile{top:-48px}
+  .pile img{width:88px;height:88px}
+  h1{font-size:30px;line-height:1.14}
+  .sub{font-size:17px;margin:16px 0 20px}
+  .show{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-content:center}
+  .gifts{padding:70px 0 88px}
+  .gifts h2{font-size:34px}
+  .gifts .lead{font-size:19px}
+  .grid{grid-template-columns:repeat(4,1fr);max-width:980px;gap:22px}
+  .gift:last-child:nth-child(odd){grid-column:auto;width:auto;justify-self:stretch}
+  .gift .box{width:132px;height:132px}
+  .gift.open{grid-column:span 2;grid-template-columns:150px 1fr}
+  .ob{width:150px}
+}
+/* na primeira tela do computador: o que tem no pacote, ao lado do formulário */
+.show{display:none}
+.show div{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.55);border-radius:16px;padding:14px 16px;color:#fff}
+.show b{display:block;font:800 15px/1.2 var(--fd)}
+.show span{display:block;font:500 14px/1.3 var(--ft);opacity:.9;margin-top:4px}
+@media (min-width:900px){.show{display:grid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gift.shake .box,.ob img{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <p>🎄 <span data-cd-label>Natal em</span> <b data-cd>25/12</b></p>
+  <img src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147">
+</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="card" id="form">
+      <div class="pile" aria-hidden="true">
+        <img src="/presente-natal/assets/box-green.webp" alt="" width="360" height="360">
+        <img src="/presente-natal/assets/box-red.webp" alt="" width="360" height="360">
+        <img src="/presente-natal/assets/box-blue.webp" alt="" width="360" height="360">
+        <img src="/presente-natal/assets/box-orange.webp" alt="" width="360" height="360">
+      </div>
+      <h1>Seller do <strong>Mercado Livre</strong>: teu <em>presente de Natal</em> da <strong>JoomPulse.</strong></h1>
+      <p class="sub"><b>7 kits de IA num pacote só.</b> 136 prompts prontos. Grátis. Copia e cola.</p>
+      <div data-form>
+        <noscript><p class="sub"><b>Ative o JavaScript do navegador pra abrir o formulário.</b></p></noscript>
+      </div>
+    </div>
+
+    <div class="show" aria-hidden="true">
+      <div><b>Anúncio Pronto</b><span>7 prompts</span></div>
+      <div><b>Raio-X do Concorrente</b><span>6 prompts</span></div>
+      <div><b>Caçador de Produto</b><span>7 prompts</span></div>
+      <div><b>Lucro Escondido</b><span>6 prompts</span></div>
+      <div><b>Estoque Parado</b><span>10 prompts</span></div>
+      <div><b>50 prompts de IA</b><span>Mercado Livre e Shopee</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="gifts" id="presentes">
+  <div class="wrap">
+    <h2 data-h2>7 presentes <em>debaixo da árvore</em></h2>
+    <p class="lead" data-lead>Preenche o formulário e abre um por um.</p>
+    <p class="count" data-count></p>
+    <div class="grid" data-grid></div>
+    <a class="btn" href="#form" data-cta>Abrir meu presente</a>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">
+  <img src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147">
+  <p>Presente gratuito da JoomPulse pra quem vende em marketplace. Material independente, sem vínculo com o Mercado Livre nem com a Shopee.</p>
+</div></footer>
+
+<script src="/calculadora-reforma/form.js"></script>
+<script>
+(function () {
+  "use strict";
+  var A = "/presente-natal/assets/";
+  /* cada caixa: nome, tamanho, o que faz, o link já liberado, a cor da caixa e o ícone que sai dela */
+  var GIFTS = [
+    { n: "Anúncio Pronto", s: "7 prompts", d: "Monta o anúncio inteiro: título, descrição, ficha técnica e teste A/B.", u: "/anuncio-pronto?acesso=liberado", c: "red", i: "tag", b: "Abrir o kit" },
+    { n: "Raio-X do Concorrente", s: "6 prompts", d: "Mostra por que ele vende mais que você e onde ele é fraco.", u: "/raio-x-concorrente?acesso=liberado", c: "green", i: "binoculars", b: "Abrir o kit" },
+    { n: "Caçador de Produto", s: "7 prompts", d: "Escolhe o próximo produto antes de você comprar estoque.", u: "/cacador-de-produto?acesso=liberado", c: "orange", i: "magnifier", b: "Abrir o kit" },
+    { n: "Lucro Escondido", s: "6 prompts", d: "Lê tua planilha de vendas e mostra onde o lucro some.", u: "/lucro-escondido?acesso=liberado", c: "blue", i: "coins", b: "Abrir o kit" },
+    { n: "Estoque Parado", s: "10 prompts", d: "Quanto dinheiro tá parado e o que fazer com cada produto.", u: "/estoque-parado?acesso=liberado", c: "green", i: "truck", b: "Abrir o kit" },
+    { n: "50 prompts de IA", s: "Mercado Livre", d: "50 prompts pro dia a dia: produto, anúncio, preço, atendimento.", u: "/prompts-ia", c: "red", i: "rocket", b: "Abrir os 50 prompts" },
+    { n: "50 prompts de IA", s: "Shopee", d: "Os mesmos atalhos pra quem também vende na Shopee.", u: "/prompts-shopee", c: "orange", i: "store", b: "Abrir os 50 prompts" }
+  ];
+  function $(s) { return document.querySelector(s); }
+  var grid = $("[data-grid]"), opened = 0, unlocked = false;
+
+  grid.innerHTML = GIFTS.map(function (g, k) {
+    return '<article class="gift" data-k="' + k + '">'
+      + '<button class="tap" type="button" aria-label="Abrir o presente ' + (k + 1) + ": " + g.n + '">'
+      + '<span class="n">' + (k + 1) + '</span>'
+      + '<img class="box" src="' + A + "box-" + g.c + '.webp" alt="" width="360" height="360">'
+      + "<b>" + g.n + "</b><small>" + g.s + '</small><span class="lock" data-lock>Fechado</span></button>'
+      + '<div class="opened"><div class="ob" aria-hidden="true">'
+      + '<img class="base" src="' + A + 'open-base.webp" alt="">'
+      + '<img class="ico" src="' + A + "ico/" + g.i + '.webp" alt="">'
+      + '<img class="conf" src="' + A + 'open-conf.webp" alt="">'
+      + '<img class="lid" src="' + A + 'open-lid.webp" alt=""></div>'
+      + '<div class="info"><b>' + g.n + (g.s.indexOf("prompts") < 0 ? " · " + g.s : "") + "</b><p>" + g.d + '</p><a href="' + g.u + '" target="_blank" rel="noopener">' + g.b + " →</a></div></div>"
+      + "</article>";
+  }).join("");
+
+  function setState() {
+    document.querySelectorAll("[data-lock]").forEach(function (el) { el.textContent = unlocked ? "Toca pra abrir" : "Fechado"; });
+    if (!unlocked) return;
+    $("[data-h2]").innerHTML = "Teu presente <em>tá liberado</em>";
+    $("[data-lead]").textContent = "Toca numa caixa pra abrir.";
+    $("[data-count]").textContent = opened + " de " + GIFTS.length + " abertos";
+  }
+
+  grid.addEventListener("click", function (e) {
+    var tap = e.target.closest(".tap"); if (!tap) return;
+    var card = tap.closest(".gift");
+    card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    setTimeout(function () {
+      card.classList.remove("shake");
+      if (!unlocked) {
+        /* antes do formulário a caixa só balança e leva pro formulário */
+        $("#form").scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(function () { var i = document.getElementById("rf-name"); if (i) i.focus({ preventScroll: true }); }, 500);
+        return;
+      }
+      card.classList.add("open"); opened++; setState();
+    }, 430);
+  });
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-cta]"); if (!a) return;
+    e.preventDefault();
+    $("#form").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { var i = document.getElementById("rf-name"); if (i) i.focus({ preventScroll: true }); }, 500);
+  });
+
+  /* formulário: mesmo módulo e mesmo contrato dos outros lead magnets */
+  var form = window.ReformaForm.create({ slug: "presente-natal", name: "Presente de Natal", onUnlock: function () {
+    unlocked = true; setState();
+    var done = document.querySelector("[data-form] .rf-done"); if (!done) return;
+    var a = document.createElement("a");
+    a.className = "rf-direct"; a.href = "#presentes"; a.textContent = "Ou abre as caixas agora ↓";
+    done.appendChild(a);
+  } });
+  form.mount($("[data-form]"), {
+    cta: "Abrir meu presente",
+    fine: "Presente gratuito da JoomPulse para sellers do Mercado Livre.",
+    doneTitle: "Presente liberado!",
+    doneText: "O link também chega no teu WhatsApp. Abrindo a conversa…",
+    doneCta: "Abrir o WhatsApp"
+  });
+  [["rf-name", "Nome"], ["rf-phone", "WhatsApp com DDD"], ["rf-email", "E-mail"]].forEach(function (p) {
+    var i = document.getElementById(p[0]); if (i) i.placeholder = p[1];
+  });
+  /* o link que o WhatsApp devolve (?acesso=liberado) já chega com as caixas liberadas */
+  if (form.viaLink) {
+    unlocked = true;
+    $("#form").innerHTML = '<div class="pile" aria-hidden="true">' + $(".pile").innerHTML + "</div>"
+      + "<h1>Teu <em>presente de Natal</em> da <strong>JoomPulse</strong> tá aqui.</h1>"
+      + '<p class="sub"><b>7 kits de IA, 136 prompts.</b> Toca em cada caixa aqui embaixo pra abrir.</p>'
+      + '<a class="btn" href="#presentes">Ver as caixas ↓</a>';
+  }
+  setState();
+
+  /* data de verdade: o Natal, no horário de São Paulo */
+  var T = Date.parse("2026-12-25T00:00:00-03:00"), cd = $("[data-cd]"), lab = $("[data-cd-label]");
+  function two(n) { return String(n).padStart(2, "0"); }
+  function tick() {
+    var left = Math.floor((T - Date.now()) / 1000);
+    if (left <= 0) { lab.textContent = "Presente de Natal da"; cd.textContent = "JoomPulse"; return false; }
+    var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+    cd.textContent = (d > 0 ? d + (d === 1 ? " dia " : " dias ") : "") + two(h) + ":" + two(m) + ":" + two(s);
+    return true;
+  }
+  if (tick()) setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>

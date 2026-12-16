@@ -16,6 +16,7 @@ const KITS = new Set([
   "lucro-escondido",
   "estoque-parado", // 10 prompts pra girar estoque parado (/estoque-parado), dezembro de 2026
   "calculadora-reforma", // Calculadora da Reforma 2027 (/calculadora-reforma e a landing /reforma-2027)
+  "presente-natal", // Presente de Natal da JoomPulse: todos os lead magnets num pacote (/presente-natal), dezembro de 2026
 ]);
 
 /* Live landings hosted here instead of Tilda. Every value is copied from that
