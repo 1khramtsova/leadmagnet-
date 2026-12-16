@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script src="/shared/jp-track.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10 prompts pra girar estoque parado em 2027 | JoomPulse</title>
+<meta name="description" content="Seller do Mercado Livre: 10 prompts pra girar estoque parado em 2027. Grátis. Copia e cola.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://api.whatsapp.com">
+<meta property="og:title" content="10 prompts pra girar estoque parado em 2027">
+<meta property="og:description" content="Grátis. Copia e cola.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@400;700;800&display=swap" rel="stylesheet">
+<!--
+  Versão B da landing do kit «Estoque Parado» (a A é /estoque-parado, em formato de documento).
+  Feita a partir da comparação de 16/12/2026 entre as landings da Tilda e as nossas
+  (Leadmagnet kits/2027/research/landing-conversion.md): formulário inteiro na primeira tela,
+  cinco campos, pouco texto, prova logo abaixo. Mesmo molde da /50-prompts.
+  Mesmo kit e mesmo motor da versão A: /estoque-parado/content.js + /shared/kit.js
+  (formulário, lista de prompts, WhatsApp, ?acesso=liberado).
+  Os números da prova são os da rodada de teste, copiados da versão A (blocos data-proof r2-sol/01b e r2-sol/06).
+  Sem logo do Mercado Livre.
+-->
+<style>
+:root{
+  --navy:#0e1a35; --ink:#000; --text:#212121; --muted:#454545;
+  --yellow:#f9c301; --yellow2:#fcdd05; --orange:#f14a35;
+  --bg:#ffd9c2; --bg2:#fff3ea; --red-bg:#ffe4e4; --green-bg:#e9ffe4;
+  --fd:'Unbounded',system-ui,sans-serif; --ft:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--ft);color:var(--text);background:var(--bg2);-webkit-font-smoothing:antialiased;font-synthesis:none;overflow-x:hidden}
+img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+.bar{background:var(--navy);color:#fff}
+.bar .wrap{display:flex;align-items:center;justify-content:center;min-height:46px;position:relative}
+.bar p{font:500 15px/1.2 var(--ft);text-align:center;padding:10px 64px 10px 0}
+.bar b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar img{position:absolute;right:20px;top:50%;transform:translateY(-50%);height:30px;width:auto}
+.kit-open .bar p span{display:none}
+.kit-open .bar p::after{content:"Kit liberado. Os 10 prompts estão logo abaixo."}
+
+.hero{position:relative;background:linear-gradient(180deg,var(--bg) 0%,#ffe3d1 70%,var(--bg2) 100%);padding:22px 0 52px;overflow:hidden}
+.star{position:absolute;pointer-events:none;user-select:none;z-index:0;filter:hue-rotate(150deg) saturate(1.1)}
+.star.a{width:300px;left:-150px;top:560px}
+.star.b{width:260px;right:-130px;top:1040px}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:32px}
+
+.card{background:var(--yellow);border:2px solid var(--ink);border-radius:28px;box-shadow:7px 7px 0 var(--ink);padding:22px 18px 20px}
+h1{font:400 21px/1.17 var(--fd);color:var(--ink);letter-spacing:-.01em;text-wrap:balance}
+h1 strong{font-weight:800}
+h1 em{font-style:normal;font-weight:800;background:#fff;padding:0 .18em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h1 em span{background:linear-gradient(90deg,#e0218a 0%,#f14a35 55%,#f08a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font:400 15.5px/1.35 var(--ft);color:var(--ink);margin:10px 0 14px}
+.sub b{font-weight:700}
+
+/* formulário do motor dos kits (classes kf-*) */
+.kf{display:grid;gap:10px}
+form.kf .kf-head{display:none}
+.kf-field,.kf-q{display:block}
+.kf-label{display:block;font:400 14.5px/1.25 var(--ft) !important;color:var(--ink);margin:2px 0 6px}
+#kf-f-name .kf-label,#kf-f-phone .kf-label,#kf-f-email .kf-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.kf-input{width:100%;height:46px;border:1.5px solid #373737;border-radius:12px;background:#fff;padding:0 16px;font:400 16px/1 var(--ft);color:var(--ink);outline:none;box-shadow:inset 0 2px 4px rgba(0,0,0,.12);-webkit-appearance:none;appearance:none}
+.kf-input::placeholder{color:#8a8a8a}
+.kf-input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(14,26,53,.25)}
+.kf-sel{position:relative;display:block}
+.kf-sel::after{content:"";position:absolute;right:18px;top:50%;margin-top:-3px;border:6px solid transparent;border-top:7px solid var(--ink);pointer-events:none}
+.kf-select{padding-right:44px;text-overflow:ellipsis}
+.kf-err{display:block;font:600 13px/1.3 var(--ft);color:#b00020}
+.kf-bad .kf-input{border-color:#b00020;background:#fff5f5}
+.kf-bad .kf-err{margin-top:5px}
+.kf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.kf-submit{display:block;width:100%;min-height:52px;margin-top:6px;border:2px solid var(--ink);border-radius:12px;background:var(--orange);color:var(--ink);font:700 16px/1.15 var(--ft);letter-spacing:.01em;text-transform:uppercase;text-align:center;text-decoration:none;padding:14px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.kf-submit:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.kf-submit:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.kf-submit[disabled]{opacity:.65;cursor:progress}
+.kf-status{font:600 14px/1.35 var(--ft);color:#b00020}
+.kf-status:empty{display:none}
+.kf-fine{font:400 11.5px/1.35 var(--ft);color:var(--ink)}
+.kf-fine a{color:#0167df}
+.kf-done{text-align:center;padding:6px 0}
+.kf-done .kf-check{width:44px;height:44px;margin:0 auto 8px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font:800 22px/1 var(--ft)}
+.kf-done .kf-head{font:800 19px/1.2 var(--fd);margin-bottom:8px}
+.kf-done p{font:400 15.5px/1.4 var(--ft);margin-bottom:8px}
+.kf-done p a{color:var(--ink);font-weight:700}
+
+/* a prova: resposta real da IA na loja de exemplo */
+.show{display:grid;gap:14px;align-content:start}
+.proof{background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);overflow:hidden}
+.proof-h{background:var(--yellow2);border-bottom:2px solid var(--ink);padding:13px 16px}
+.proof-h small{display:block;font:500 13.5px/1.3 var(--ft);color:var(--muted)}
+.proof-h b{display:block;font:800 25px/1.1 var(--fd);color:var(--ink);margin:5px 0 3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.proof-h span{font:600 15px/1.3 var(--ft);color:var(--ink)}
+.proof table{width:100%;border-collapse:collapse}
+.proof td{padding:10px 8px;border-bottom:1px solid #d5d5d5;font:500 14px/1.25 var(--ft);color:var(--ink);vertical-align:middle}
+.proof td:first-child{padding-left:16px}
+.proof td:last-child{padding-right:16px;text-align:right;font:800 11.5px/1.2 var(--fd);white-space:nowrap}
+.proof td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.proof td small{display:block;font:400 12px/1.2 var(--ft);color:var(--muted)}
+.proof th{padding:8px;font:600 11.5px/1.2 var(--ft);color:var(--muted);text-align:right;border-bottom:1px solid #d5d5d5}
+.proof th:first-child{text-align:left;padding-left:16px}
+.proof th:last-child{padding-right:16px}
+.proof-n{font:400 13px/1.4 var(--ft);color:var(--muted);padding:11px 16px 13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font:600 13.5px/1.2 var(--ft);color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:8px 13px}
+
+/* o que tem dentro */
+.inside{padding:50px 0 60px;background:var(--bg2)}
+.inside h2{font:800 25px/1.15 var(--fd);color:var(--ink);text-align:center;text-wrap:balance}
+.inside h2 em{font-style:normal;color:var(--orange)}
+.inside .lead{font:400 16.5px/1.35 var(--ft);color:#373737;text-align:center;margin:10px auto 30px;max-width:520px}
+.grid{display:grid;gap:24px;max-width:380px;margin:0 auto}
+.it{background:#fff;border:2px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);padding:14px;display:grid;gap:10px;align-content:start}
+.it-top{background:var(--yellow2);border-radius:16px;min-height:96px;display:grid;place-items:center;text-align:center;padding:12px 10px}
+.it-top b{font:800 40px/1 var(--fd);color:var(--orange);letter-spacing:-.02em;text-shadow:3px 3px 0 var(--ink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.no,.yes{display:flex;align-items:center;gap:12px;border-radius:999px;padding:9px 14px 9px 10px;font:400 14.5px/1.25 var(--ft);color:var(--ink)}
+.no{background:var(--red-bg)}
+.yes{background:var(--green-bg);font-weight:700;border-radius:18px}
+.no img,.yes img{width:26px;height:26px;flex:none}
+.cta{max-width:380px;margin:34px auto 0}
+.kit-open .inside{display:none}
+
+/* o kit aberto (depois do formulário ou com ?acesso=liberado) */
+.kit{display:none;padding:44px 0 60px;background:var(--bg2)}
+.kit-open .kit{display:block}
+.kit h2{font:800 24px/1.15 var(--fd);color:var(--ink);text-align:center;margin-bottom:8px}
+.kit .lead{font:400 16px/1.4 var(--ft);color:#373737;text-align:center;margin:0 auto 26px;max-width:560px}
+.list{display:grid;gap:22px;max-width:760px;margin:0 auto}
+.kl-card{background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:18px}
+.kl-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.kl-num{flex:none;font:800 20px/1 var(--fd);color:var(--ink);background:var(--yellow2);border:2px solid var(--ink);border-radius:10px;padding:8px 9px}
+.kl-title{font:700 17px/1.25 var(--ft);color:var(--ink)}
+.kl-why{font:400 15px/1.4 var(--ft);color:var(--muted);margin-top:4px}
+.kl-prompt{white-space:pre-wrap;word-break:break-word;font:400 14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f6f6f2;border:1.5px solid #d5d5d5;border-radius:12px;padding:14px;max-height:340px;overflow:auto;color:#1b1b1b}
+.kl-var{background:var(--yellow2);padding:0 2px;border-radius:3px}
+.kl-copy{margin-top:12px;border:2px solid var(--ink);border-radius:10px;background:var(--ink);color:#fff;font:700 15px/1 var(--ft);padding:13px 18px;cursor:pointer}
+.kl-copy.kl-copied{background:#0b7a3b;border-color:#0b7a3b}
+.kl-teaser,.kl-lock{display:none}
+
+.foot{background:var(--navy);color:#c8cfdd;padding:26px 0 30px}
+.foot .wrap{display:grid;gap:14px;justify-items:center;text-align:center}
+.foot img{height:34px;width:auto}
+.foot p{font:400 13px/1.5 var(--ft);max-width:640px}
+
+@media (min-width:900px){
+  .bar p{font-size:19px;padding-right:0}
+  .bar img{height:36px}
+  .hero{padding:36px 0 76px}
+  .hero .wrap{grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:54px;align-items:start}
+  .star.a{width:420px;left:-190px;top:-10px}
+  .star.b{width:420px;right:-150px;top:360px}
+  .card{padding:38px 40px 32px;border-radius:34px;box-shadow:9px 9px 0 var(--ink)}
+  h1{font-size:30px;line-height:1.14}
+  .sub{font-size:17px;margin:16px 0 20px}
+  .show{padding-top:26px;gap:18px}
+  .proof-h{padding:18px 22px}
+  .proof-h b{font-size:34px}
+  .proof td{padding:12px 10px;font-size:15.5px}
+  .proof td:first-child,.proof th:first-child{padding-left:22px}
+  .proof td:last-child,.proof th:last-child{padding-right:22px}
+  .proof-n{padding:13px 22px 15px;font-size:14px}
+  .inside{padding:76px 0 88px}
+  .inside h2{font-size:34px}
+  .inside .lead{font-size:19px;margin-bottom:44px;max-width:none}
+  .grid{grid-template-columns:repeat(5,1fr);max-width:none;gap:26px}
+  .it{padding:12px}
+  .no,.yes{font-size:13.5px;padding:8px 10px 8px 8px;gap:8px}
+  .kit h2{font-size:32px}
+}
+@media (max-width:420px){ .proof .hide-s{display:none} }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kf-submit{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <p><span>⚠️ Acesso fecha em <b><i data-cd="m" style="font-style:normal">15</i>:<i data-cd="s" style="font-style:normal">00</i></b></span></p>
+  <img src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147">
+</div></div>
+
+<header class="hero">
+  <img class="star a" src="/estoque-parado-b/assets/star-a.webp" alt="" width="549" height="535">
+  <img class="star b" src="/estoque-parado-b/assets/star-b.webp" alt="" width="451" height="458">
+  <div class="wrap">
+
+    <div class="card" id="form">
+      <h1>Seller do <strong>Mercado Livre</strong>: 10 prompts pra girar <em><span>estoque parado</span></em> em <strong>2027.</strong></h1>
+      <p class="sub"><b>Grátis. Copia e cola.</b> Em 15 minutos você sabe quanto dinheiro tá parado e em quais produtos.</p>
+      <div data-kit-form data-title="Recebe os 10 prompts agora" data-cta="Pegar os 10 prompts de graça">
+        <noscript><p class="sub"><b>Ative o JavaScript do navegador pra abrir o formulário.</b></p></noscript>
+      </div>
+    </div>
+
+    <div class="show">
+      <div class="proof" aria-label="Exemplo: resposta da IA numa loja de exemplo">
+        <div class="proof-h">
+          <small>A IA leu as 212 variações de uma loja de exemplo e respondeu:</small>
+          <b>R$ 143.248,25</b>
+          <span>parados em 73 variações.</span>
+        </div>
+        <table>
+          <thead><tr><th>Variação</th><th class="hide-s">Cobertura</th><th>Parado</th><th>Veredito</th></tr></thead>
+          <tbody>
+            <tr><td>Manta de inverno Queen</td><td class="n hide-s">916 dias</td><td class="n">R$ 8.417,25</td><td>LIQUIDAR</td></tr>
+            <tr><td>Jogo de cama King Mostarda</td><td class="n hide-s">5700 dias</td><td class="n">R$ 8.420,61</td><td>VIRAR KIT</td></tr>
+            <tr><td>Jogo de toalhas Branco</td><td class="n hide-s">99 dias</td><td class="n">R$ 6.853,28</td><td>EMPURRAR</td></tr>
+            <tr><td>Protetor de colchão Queen</td><td class="n hide-s">116 dias</td><td class="n">R$ 5.962,30</td><td>SEGURAR COMPRA</td></tr>
+            <tr><td>Kit organizador de gaveta</td><td class="n hide-s">4800 dias</td><td class="n">R$ 4.281,39</td><td>LIQUIDAR</td></tr>
+          </tbody>
+        </table>
+        <p class="proof-n">Loja inventada, resposta de verdade: teste de 15/12/2026, com cada conta conferida.</p>
+      </div>
+      <div class="chips"><span>Pra quem já vende</span><span>ChatGPT, Claude ou Gemini</span><span>Chega no teu WhatsApp</span></div>
+    </div>
+
+  </div>
+</header>
+
+<section class="inside">
+  <div class="wrap">
+    <h2>O que tem dentro dos <em>10 prompts</em></h2>
+    <p class="lead">Toda dúvida que o estoque parado te dá tem um prompt aqui pra ela.</p>
+
+    <div class="grid">
+      <article class="it"><div class="it-top"><b>01</b></div>
+        <p class="no"><img src="/estoque-parado-b/assets/cross.png" alt="" width="64" height="64">Não sabe quanto dinheiro tá parado?</p>
+        <p class="yes"><img src="/estoque-parado-b/assets/check.png" alt="" width="64" height="64">Tem prompt que soma, variação por variação.</p></article>
+      <article class="it"><div class="it-top"><b>02</b></div>
+        <p class="no"><img src="/estoque-parado-b/assets/cross.png" alt="" width="64" height="64">O anúncio vende, mas uma cor encalhou?</p>
+        <p class="yes"><img src="/estoque-parado-b/assets/check.png" alt="" width="64" height="64">Tem prompt que acha a variação que segura teu caixa.</p></article>
+      <article class="it"><div class="it-top"><b>03</b></div>
+        <p class="no"><img src="/estoque-parado-b/assets/cross.png" alt="" width="64" height="64">Full cobrando estoque antigo?</p>
+        <p class="yes"><img src="/estoque-parado-b/assets/check.png" alt="" width="64" height="64">Tem prompt que mostra quanto custa e o dia em que piora.</p></article>
+      <article class="it"><div class="it-top"><b>04</b></div>
+        <p class="no"><img src="/estoque-parado-b/assets/cross.png" alt="" width="64" height="64">Vai baixar o preço no escuro?</p>
+        <p class="yes"><img src="/estoque-parado-b/assets/check.png" alt="" width="64" height="64">Tem prompt que diz antes se é tráfego, conversão ou trava.</p></article>
+      <article class="it"><div class="it-top"><b>05</b></div>
+        <p class="no"><img src="/estoque-parado-b/assets/cross.png" alt="" width="64" height="64">Ads no produto parado?</p>
+        <p class="yes"><img src="/estoque-parado-b/assets/check.png" alt="" width="64" height="64">Tem prompt que decide: liga, força ou desliga.</p></article>
+      <article class="it"><div class="it-top"><b>06</b></div>
+        <p class="no"><img src="/estoque-parado-b/assets/cross.png" alt="" width="64" height="64">Não sabe o que fazer com cada SKU?</p>
+        <p class="yes"><img src="/estoque-parado-b/assets/check.png" alt="" width="64" height="64">Tem prompt que dá o veredito: arruma, vira kit ou liquida.</p></article>
+      <article class="it"><div class="it-top"><b>07</b></div>
+        <p class="no"><img src="/estoque-parado-b/assets/cross.png" alt="" width="64" height="64">Vender no prejuízo, retirar ou descartar?</p>
+        <p class="yes"><img src="/estoque-parado-b/assets/check.png" alt="" width="64" height="64">Tem prompt que faz a conta das três saídas.</p></article>
+      <article class="it"><div class="it-top"><b>08</b></div>
+        <p class="no"><img src="/estoque-parado-b/assets/cross.png" alt="" width="64" height="64">Encalhado que não sai sozinho?</p>
+        <p class="yes"><img src="/estoque-parado-b/assets/check.png" alt="" width="64" height="64">Tem prompt que monta kit sem secar teu campeão.</p></article>
+      <article class="it"><div class="it-top"><b>09</b></div>
+        <p class="no"><img src="/estoque-parado-b/assets/cross.png" alt="" width="64" height="64">Repondo o que não gira?</p>
+        <p class="yes"><img src="/estoque-parado-b/assets/check.png" alt="" width="64" height="64">Tem prompt que lista o que não comprar de novo.</p></article>
+      <article class="it"><div class="it-top"><b>10</b></div>
+        <p class="no"><img src="/estoque-parado-b/assets/cross.png" alt="" width="64" height="64">Próximo pedido no chute?</p>
+        <p class="yes"><img src="/estoque-parado-b/assets/check.png" alt="" width="64" height="64">Tem prompt que monta o pedido com o caixa que você tem.</p></article>
+    </div>
+
+    <a class="kf-submit cta" href="#form" data-kit-cta>Pegar os 10 prompts de graça</a>
+  </div>
+</section>
+
+<section class="kit" id="kit">
+  <div class="wrap">
+    <h2>Teus 10 prompts</h2>
+    <p class="lead">Usa na ordem, na mesma conversa. Os 3 primeiros te dão o número em uns 15 minutos; os outros 7 levam até o pedido do fornecedor.</p>
+    <div class="list" data-kit-list></div>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">
+  <img src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147">
+  <p>Kit gratuito pra quem já vende. Material independente da JoomPulse, sem vínculo com o Mercado Livre.</p>
+</div></footer>
+
+<script src="/estoque-parado/content.js"></script>
+<script src="/shared/kit.js"></script>
+<script>
+/* como na /50-prompts: os três primeiros campos só com o texto dentro */
+[["kf-name", "Nome"], ["kf-phone", "WhatsApp com DDD"], ["kf-email", "E-mail"]].forEach(function (p) {
+  var i = document.getElementById(p[0]); if (i) i.placeholder = p[1];
+});
+</script>
+</body>
+</html>
