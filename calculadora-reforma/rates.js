@@ -17,7 +17,8 @@
 
    [CONTADOR #n] marks point at the sign-off list in
    research/calculadora-reforma/outline.md («Подпись бухгалтера до запуска»).
-   The page must not be published while meta.accountant is empty.
+   Launch gate lifted by Karolina on 16/12/2026 (the formulas were reviewed):
+   the page no longer prints a pending mark while meta.accountant is empty.
    --------------------------------------------------------------- */
 (function (root, factory) {
   var api = factory();
@@ -28,7 +29,7 @@
 
   /* Date every value below was last checked against its source. Before the
      launch: re-check all of them and change this one date. */
-  var CHECKED = "2026-12-14";
+  var CHECKED = "2026-12-16";
 
   function r(value, status, source, note) {
     return { value: value, status: status, source: source, checked: CHECKED, note: note || "" };
@@ -44,7 +45,7 @@
     mlSimples: "https://vendedores.mercadolivre.com.br/aprender/nota/reforma-tributaria-simples-nacional-principais-duvidas",
     mlLucroReal: "https://vendedores.mercadolivre.com.br/aprender/nota/lucro-real-and-reforma-tributaria",
     mlNfe: "https://vendedores.mercadolivre.com.br/aprender/nota/guia-da-reforma-tributaria-novos-campos-no-emissor-de-nf-e",
-    cide: "https://centraldovarejo.com.br/camara-aprova-cide-digital-com-marketplaces-e-idv-alerta-para-alta-de-precos/"
+    cide: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm"
   };
 
   /* Simples Nacional bands. upTo = top of the band (RBT12, R$), rate = nominal
@@ -61,10 +62,10 @@
   return {
     meta: {
       checkedOn: CHECKED,
-      /* [CONTADOR #13] Launch gate. Fill all three after the accountant signs:
-         { name: "Fulano de Tal", crc: "CRC-SP 000000/O-0", date: "2027-01-05" }.
-         While any is null the page prints a visible PENDENTE mark instead of
-         «Fórmulas revisadas por…» and tests print a launch warning. */
+      /* [CONTADOR #13] Optional signature. Fill all three if an accountant signs:
+         { name: "Fulano de Tal", crc: "CRC-SP 000000/O-0", date: "2027-01-05" }
+         and the disclaimer adds «Fórmulas revisadas por…». While any is null
+         the sentence is simply absent (the PENDENTE mark was removed 16/12/2026). */
       accountant: { name: null, crc: null, date: null }
     },
 
@@ -86,10 +87,10 @@
       /* [CONTADOR #14] */
       ipiConsultationEnd: r("2026-12-09", "oficial", "Receita Federal, consulta pública 1 a 9/12/2026 — " + SOURCES.receitaIpi,
         "Lista de produtos que mantêm IPI: preliminar em 14/12/2026."),
-      cideChamberVote: r("2026-12-09", "projeto", "PL 6.155/2026, aprovado na Câmara em 9/12/2026 por 361 a 122 (imprensa) — " + SOURCES.cide,
-        "Falta Senado e sanção. Status final não confirmado em 14/12/2026."),
-      cideExpectedStart: r("2027-04", "projeto", "Imprensa (Central do Varejo, Mobile Time), dez/2026 — " + SOURCES.cide,
-        "Data prevista no projeto, se virar lei.")
+      cideLaw: r("2026-12-15", "lei", "Lei 15.588, de 15/12/2026, publicada no DOU de 16/12/2026 — " + SOURCES.cide,
+        "Lida no texto do Planalto em 16/12/2026."),
+      cideStart: r("2027-04", "lei", "Lei 15.588/2026, art. 40, I: primeiro dia do quarto mês seguinte ao da publicação — " + SOURCES.cide,
+        "Publicada em dezembro de 2026, produz efeitos a partir de 1º/4/2027.")
     },
 
     /* [CONTADOR #3] standard rate for ordinary goods: CBS 10,4% + IBS 0,1% */
@@ -190,12 +191,13 @@
         "IPI zera em 1º/1/2027, menos para produtos com produção incentivada na Zona Franca de Manaus. Lista preliminar em 14/12/2026.")
     },
 
-    /* CIDE-Digital: a bill, NOT law. Only in the «o que ainda não dá pra
-       calcular» block, as a switch that is off by default (decision of
-       Karolina, 14/12/2026). [CONTADOR #14] */
+    /* CIDE-Digital: law since 15/12/2026 (Lei 15.588/2026). The platform owes
+       it; whether and how much reaches the seller's fee is unknown, so it stays
+       in the «o que ainda não dá pra calcular» block, as a switch that is off
+       by default (decision of Karolina, 14/12/2026). [CONTADOR #14] */
     cideDigital: {
-      rate: r(0.05, "projeto", "PL 6.155/2026, aprovado na Câmara em 9/12/2026 (361 a 122); falta Senado e sanção — " + SOURCES.cide,
-        "5% sobre a remuneração da plataforma (não sobre o valor da venda)."),
+      rate: r(0.05, "lei", "Lei 15.588/2026, art. 9º (alíquota de 5%) e art. 7º, § 1º, IV (na intermediação, só a remuneração da plataforma entra na base) — " + SOURCES.cide,
+        "5% sobre a remuneração da plataforma (não sobre o valor da venda). O Executivo pode reduzir a alíquota (art. 9º, § 1º)."),
       passThrough: r(1, "premissa", "Premissa de pior caso: o Mercado Livre repassa 100% ao seller",
         "O Mercado Livre disse que subiria tarifas; não publicou número.")
     },

@@ -471,7 +471,7 @@
     if (Math.round(res.icmsEffect) !== 0) rows.push(["ICMS, com IBS e CBS fora da base (hipótese ligada)", res.icmsEffect]);
     if (res.import) rows.push(["Importação", res.import.diff]);
     if (res.scenarios && Math.round(res.scenarios.total) !== 0) rows.push(["Linhas que você preencheu abaixo", res.scenarios.total]);
-    if (res.switches.cide.on && res.switches.cide.effect !== null) rows.push(["CIDE-Digital repassada inteira (hipótese ligada; projeto de lei)", res.switches.cide.effect]);
+    if (res.switches.cide.on && res.switches.cide.effect !== null) rows.push(["CIDE-Digital repassada inteira (hipótese ligada; vale a partir de " + dMonth(D.cideStart.value + "-01") + ")", res.switches.cide.effect]);
 
     if (r === "simples" && rows.length === 1) {
       head = Math.round(d) === 0 ? "No DAS: R$ 0 de diferença em " + Y0 + "." : "No DAS: " + brl(d) + " " + moreLess(d) + " por mês em " + Y0 + ".";
@@ -714,8 +714,9 @@
     if (TAKES_CREDIT[r]) items.push("<b>O Mercado Livre vai destacar IBS e CBS nas faturas?</b><p>Pela lei, tarifa, frete, Ads e Full dão crédito (LC 214, art. 47), desde que o imposto venha destacado na nota e seja pago. A dúvida é prática: o Mercado Livre ainda não mostrou como vai faturar em " + Y0 + " nem publicou tarifa nova. Ele só avisou que o Mercado Ads passa a ter nota fiscal própria. A conta assume crédito cheio e valores iguais aos de hoje.</p>"
       + sw("mlNoCredit", "Simular faturas do Mercado Livre sem nenhum crédito", ""));
     else items.push("<b>As tarifas do Mercado Livre em " + Y0 + "</b><p>Ele não publicou nenhuma mudança. Se publicar, usa a linha «Tarifa do marketplace sobe» ali em cima.</p>");
-    /* CIDE-Digital: only here, off by default, labelled as a bill (decision of 14/12/2026) */
-    items.push('<b><span class="law">Projeto de lei, não é lei</span>CIDE-Digital</b><p>PL 6.155/2026. Segundo a imprensa, passou na Câmara em ' + dShort(D.cideChamberVote.value) + " e ainda depende de Senado e sanção. Seriam " + rate(RATES.cideDigital.rate.value) + " sobre a tarifa que a plataforma cobra, com início previsto pra " + dMonth(D.cideExpectedStart.value + "-01") + ". Quanto disso chegaria ao seller, ninguém sabe.</p>"
+    /* CIDE-Digital: law since 15/12/2026 (Lei 15.588/2026, read on planalto.gov.br on 16/12/2026).
+       Still only here and off by default: the platform owes it, what reaches the seller is unknown. */
+    items.push('<b><span class="law">Lei desde ' + dShort(D.cideLaw.value) + '</span>CIDE-Digital</b><p>Lei 15.588/2026. Vale a partir de ' + dMonth(D.cideStart.value + "-01") + ": " + rate(RATES.cideDigital.rate.value) + " sobre o que as grandes plataformas recebem pela intermediação, cobrados da plataforma, não do seller. Quanto disso chega na tua tarifa, ninguém sabe: o Mercado Livre não publicou tarifa nova.</p>"
       + sw("cide", "Simular a CIDE-Digital repassada inteira pra você", "Pior caso: " + rate(RATES.cideDigital.rate.value) + " em cima da tua tarifa de venda. "));
     items.push("<b>Split payment</b><p>Não há data oficial pra venda a consumidor final em marketplace. Quando vier, o imposto passa a sair na liquidação da venda. O valor é o mesmo; o que encurta é o teu capital de giro.</p>");
     items.push("<b>Lista de produtos que mantêm IPI</b><p>Preliminar. A Receita Federal fez consulta pública até " + dShort(D.ipiConsultationEnd.value) + ". Se você importa e não sabe se o teu NCM está na lista, a conta deixa o IPI como está.</p>");
@@ -747,12 +748,13 @@
 
   /* [CONTADOR #13] disclaimer: the outline's text. [data] = the date in rates.js.
      The last sentence prints only when the accountant's name, CRC and date are
-     in rates.js; until then a visible PENDENTE mark stands in its place. */
+     in rates.js. The PENDENTE mark that stood in its place was removed on
+     16/12/2026 on Karolina's word: the formulas had been reviewed. */
   function disclaimer() {
     var a = RATES.meta.accountant;
     var review = a && a.name && a.crc && a.date
       ? "Fórmulas revisadas por " + esc(a.name) + ", " + esc(a.crc) + ", em " + dShort(a.date) + "."
-      : '<span class="pend">PENDENTE antes do lançamento: Fórmulas revisadas por [nome, CRC nº] em [data].</span>';
+      : "";
     return "Esta calculadora é uma estimativa educativa. Ela usa a Lei Complementar 214/2025 e a alíquota de referência da CBS de " + rate(RATES.cbs.reference.value)
       + " aprovada pelo Senado em " + dShort(D.senateVote.value) + ". Não é parecer contábil nem jurídico. Em " + CHECKED
       + " ainda estavam em aberto: a base do ICMS com IBS e CBS, a lista de produtos que mantêm IPI, o início do split payment e as tarifas dos marketplaces em " + Y0

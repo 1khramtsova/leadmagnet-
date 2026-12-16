@@ -356,7 +356,7 @@
         on: sw.mlNoCredit,
         effect: core(inp, rates, { icmsBaseOutside: false, mlNoCredit: true }).diff - base.diff
       } : null,
-      /* CIDE-Digital: a bill, not law. 5% × the platform's fee on the sales,
+      /* CIDE-Digital: law since 15/12/2026 (Lei 15.588/2026), owed by the platform. 5% × the platform's fee on the sales,
          passed on in full (worst case). Needs the sale fee %. */
       cide: {
         on: sw.cide,

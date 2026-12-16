@@ -16,9 +16,9 @@
   Files: rates.js (every rate, threshold and date) · calc.js (pure calculation)
          sample.js (sample store) · form.js (lead form) · app.js (this page's UI)
 
-  [CONTADOR] LAUNCH GATE. No formula on this page is signed by an accountant yet.
+  [CONTADOR] The launch gate was lifted by Karolina on 16/12/2026: the formulas were reviewed.
   Sign-off list: research/calculadora-reforma/outline.md, «Подпись бухгалтера до запуска».
-  Until rates.js meta.accountant is filled, the disclaimer prints a PENDENTE mark.
+  If rates.js meta.accountant is filled, the disclaimer adds «Fórmulas revisadas por…».
   The proof strip below is calc.js output on sample.js; it must be re-run after sign-off.
 -->
 <style>
@@ -296,7 +296,7 @@
       <!-- Proof strip: real output of calc.js on sample.js (the outline's sample store).
            app.js recomputes these three cells on load; the numbers typed here are the
            no-JS fallback and tests/calculadora-reforma/calc.test.js keeps them equal.
-           [CONTADOR] publish only after the accountant signs the formulas. -->
+           -->
       <div class="proof" id="proof">
         <div class="proof-h"><span class="cap">Mesma loja, três contas</span><span>R$ 300 mil/mês</span></div>
         <div class="proof-r">
@@ -367,7 +367,7 @@
       <div class="in">
         <p><b>Faz:</b> compara o imposto sobre consumo da tua venda em 2026 e em 2027, com teu preço parado. No Lucro Presumido e no Real, desconta os créditos das tuas compras e das faturas do Mercado Livre.</p>
         <p><b>Não faz:</b> não calcula IRPJ, CSLL nem folha. Não mostra número depois de <span data-date="until">2028</span>, porque as alíquotas do IBS de estados e municípios ainda não existem. Não substitui teu contador.</p>
-        <p id="fontes"><b>De onde vêm as alíquotas:</b> Lei Complementar 214/2025 e alíquota de referência da CBS aprovada pelo Senado em <span data-date="senate">9/12/2026</span>. Tudo conferido em <span data-date="checked">14/12/2026</span>.</p>
+        <p id="fontes"><b>De onde vêm as alíquotas:</b> Lei Complementar 214/2025 e alíquota de referência da CBS aprovada pelo Senado em <span data-date="senate">9/12/2026</span>. Tudo conferido em <span data-date="checked">16/12/2026</span>.</p>
         <p><a class="btn" href="#calc" data-act="top">Calcular minha conta</a></p>
       </div>
     </div>
