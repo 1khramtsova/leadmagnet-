@@ -7,123 +7,112 @@
 <meta name="robots" content="noindex">
 <title>Resenha dos Vendedores de Ano Novo · a conta de 2027, ao vivo</title>
 <meta name="description" content="Resenha dos Vendedores de Ano Novo: imposto por regime, margem real e IA, pra quem vende no Mercado Livre. Ao vivo, online e grátis.">
-<meta name="theme-color" content="#05161b">
+<meta name="theme-color" content="#08070a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@80,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
 <!--
-  Resenha dos Vendedores, edição de Ano Novo («A conta da virada»), 16.12.2026.
+  Resenha dos Vendedores de Ano Novo («A conta de 2027»), live de sexta, 18/12/2026, 18h de Brasília.
+  v2 (16.12.2026): página de evento no molde de br.joompulse.com/jp-revolucao-nos-bastidores
+  (pedido da Karolina), em versão de festa: preto e dourado, grade de convidados, fogos.
+  A v1 (ficha na primeira tela) está no commit 042f861.
   Texto PT + EN e a checagem de cada afirmação: Projects /Resenha Ano Novo/copy.md e claims.md.
-
-  Live de sexta, 18/12/2026, 18h de Brasília; `page` live181226; convidados e fotos da pasta
-  Projects /Resenha LP/Speakers (dados da Karolina, 16.12.2026). Tudo o que muda de uma edição
-  pra outra fica no objeto LIVE, no fim da página. Um trecho sem confirmação leva a classe
-  .todo (contorno rosa) e tests/resenha-virada/page-check.js --release falha se sobrar algum.
+  Tudo o que muda de uma edição pra outra fica no objeto LIVE, no fim da página.
 
   Regras: sem logo nem cores do Mercado Livre (denúncia de marca em 15.12.2026), sem bebida
   no texto e na imagem (política de anúncios da Meta), um único cronômetro e ele vai até o
-  começo da live. Os três números da «conta de 2027» são a saída do calc.js na loja de
-  exemplo; o teste confere os digitados aqui com o cálculo.
+  começo da live. Os números da «conta de 2027» são a saída do calc.js na loja de exemplo;
+  o teste confere os digitados aqui com o cálculo. Fotos: Projects /Resenha LP/Speakers,
+  recortadas sem retoque.
 -->
 <style>
 :root{
-  --night:#05161b; --night2:#0b2c34; --gold:#f3c659; --gold2:#ffe9a8;
-  --paper:#fbf4e3; --paper2:#f1e6cb; --white:#fffdf7; --ink:#1c1a16; --muted:#6d6656; --line:#d9cdb0;
-  --cta:#ff6a2b; --cta2:#e9541a; --down:#0b7a43; --up:#c2331f;
-  --fd:'Archivo',system-ui,sans-serif; --ft:'Inter',system-ui,sans-serif;
+  --bg:#08070a; --bg2:#100c08; --gold:#f7c95c; --gold2:#ffe9ad; --amber:#e39a26; --deep:#8a520b;
+  --cream:#fdf6e4; --paper:#fffdf7; --ink:#1c1a16; --muted:#6d6656; --line:#e0d3b4;
+  --down:#0b7a43; --up:#c2331f;
+  --fd:'Unbounded',system-ui,sans-serif; --ft:'Inter',system-ui,sans-serif;
   --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Roboto Mono',monospace;
+  --tile:linear-gradient(160deg,#ffe9ab 0%,#f5bd4b 44%,#b36f15 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{font:400 16px/1.5 var(--ft);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;font-synthesis:none;overflow-x:hidden}
+body{font:400 16px/1.5 var(--ft);color:#fff;background:var(--bg);-webkit-font-smoothing:antialiased;font-synthesis:none;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-.todo{outline:2px dashed #ff3d7f;outline-offset:2px;background:rgba(255,61,127,.14);border-radius:3px}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 
-/* faixa de cima: data e cronômetro até o começo da live */
-.bar{background:#020c0f;color:#fff}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px}
-.bar p{font:500 13px/1.25 var(--ft);padding:6px 0}
-.bar b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bar .cd{color:var(--gold)}
-.wide{display:none}
-.bar img{height:22px;width:auto;flex:none}
-
-/* primeira tela: a noite da virada e a comanda */
-.hero{position:relative;color:#fff;overflow:hidden;padding:14px 0 34px;
-  background:radial-gradient(120% 60% at 50% 0%,#12424d 0%,transparent 62%),linear-gradient(180deg,var(--night2) 0%,var(--night) 70%)}
-#fogos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-/* fogos desenhados: raios que abrem e somem, sempre atrás do texto */
-.fogo{position:absolute;width:var(--s,200px);height:var(--s,200px);border-radius:50%;pointer-events:none;opacity:0;
-  background:repeating-conic-gradient(from var(--r,0deg),var(--c,#f3c659) 0 2.2deg,transparent 2.2deg 15deg);
-  -webkit-mask:radial-gradient(circle,transparent 0 14%,#000 15% 27%,transparent 28% 36%,#000 37% 58%,transparent 68%);
-          mask:radial-gradient(circle,transparent 0 14%,#000 15% 27%,transparent 28% 36%,#000 37% 58%,transparent 68%);
-  animation:fogo var(--t,3.4s) ease-out var(--d,0s) infinite}
-@keyframes fogo{0%{transform:scale(.15);opacity:0}12%{opacity:.8}60%{opacity:.5}100%{transform:scale(1.08);opacity:0}}
-.hero .f1{right:-56px;top:-34px;--c:rgba(243,198,89,.6)}
-.hero .f2{left:-84px;top:150px;--s:170px;--c:rgba(255,233,168,.38);--r:7deg;--d:1.2s;--t:3.9s}
-.hero .f3{right:-70px;top:250px;--s:150px;--c:#ff8a4c;--r:4deg;--d:2.3s;--t:3.1s}
-.fim{position:relative;overflow:hidden}
-.fim .f1{left:-60px;top:-50px;--d:.4s}
-.fim .f2{right:-70px;bottom:-60px;--c:#ffffff;--r:7deg;--d:1.7s;--t:3.9s}
-.fim .wrap{position:relative}
-.hero-g{position:relative;display:grid;gap:12px}
-.label{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 11px/1.3 var(--ft);letter-spacing:.09em;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}
-.flip{position:relative;flex:none;width:92px;height:20px;font:700 11px/20px var(--mono);letter-spacing:0;color:var(--night);text-align:center}
-.flip i{position:absolute;inset:0;font-style:normal;border-radius:4px;background:var(--gold);animation:flip 6s infinite}
-.flip i+i{background:#fff;animation-delay:-3s}
-@keyframes flip{0%,45%{opacity:1;transform:none}50%,95%{opacity:0;transform:translateY(-6px)}100%{opacity:1;transform:none}}
-h1{font:800 30px/1.08 var(--fd);font-stretch:80%;letter-spacing:-.005em;text-wrap:balance;text-shadow:0 2px 18px rgba(5,22,27,.8)}
-h1 em{font-style:normal;color:var(--gold)}
-.sub{margin-top:10px;font:400 15.5px/1.4 var(--ft);color:#e4eef0;text-shadow:0 1px 10px rgba(5,22,27,.9)}
-.sub b{font-weight:600;color:#fff}
-
-.comanda{position:relative;background:var(--white);color:var(--ink);border-radius:10px 10px 0 0;padding:12px 14px 14px;
-  box-shadow:0 18px 40px rgba(0,0,0,.45);filter:drop-shadow(0 0 0 transparent)}
-.comanda::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;
-  background:linear-gradient(135deg,var(--white) 25%,transparent 25%) -9px 0/18px 9px,linear-gradient(225deg,var(--white) 25%,transparent 25%) -9px 0/18px 9px}
-.c-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;margin-bottom:8px;border-bottom:2px dashed var(--line);font:700 11.5px/1.2 var(--mono);letter-spacing:.02em;text-transform:uppercase}
-.mesa{display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:500;text-transform:none}
-.mesa img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid var(--white);box-shadow:0 0 0 1px var(--line)}
-.mesa img+img{margin-left:-11px}
-.fld{position:relative;margin-bottom:6px}
-.fld input,.fld select{width:100%;height:44px;border:1.5px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:500 16px/1 var(--ft);padding:0 12px;outline:none;appearance:none;-webkit-appearance:none}
-.fld select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236d6656' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") right 12px center no-repeat;padding-right:32px;text-overflow:ellipsis}
-.fld select.empty{color:var(--muted)}
-.fld input::placeholder{color:var(--muted);opacity:1}
-.fld input:focus,.fld select:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(243,198,89,.55)}
-.fld.ph input{padding-left:50px}
-.fld .cc{position:absolute;left:12px;top:0;height:44px;display:flex;align-items:center;font:600 15px/1 var(--ft);color:var(--muted);pointer-events:none}
-.fld small{display:none;font:500 12px/1.3 var(--ft);color:var(--up);padding:3px 2px 0}
-.fld.bad input,.fld.bad select{border-color:var(--up)}
-.fld.bad small{display:block}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.c-row{display:flex;align-items:baseline;gap:6px;margin:8px 0;font:700 13px/1.2 var(--mono);text-transform:uppercase}
-.c-row i{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-3px)}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:10px 14px;border:0;border-radius:9px;background:var(--cta);color:#fff;font:800 17px/1.1 var(--fd);font-stretch:80%;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--cta2);transition:transform .08s,box-shadow .08s}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--cta2)}
+/* botão */
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:12px 18px;border:0;border-radius:14px;cursor:pointer;text-decoration:none;text-align:center;
+  background:linear-gradient(180deg,#ffe08a 0%,#f7c14a 48%,#e9a52c 100%);color:#1c1305;font:700 16px/1.2 var(--fd);
+  box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 10px 30px rgba(247,201,92,.28);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(2px)}
 .btn[disabled]{opacity:.7;cursor:default}
-.status{min-height:0;font:500 13px/1.35 var(--ft);color:var(--up);text-align:center}
-.status:not(:empty){margin-top:8px}
-.cb{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font:400 12px/1.35 var(--ft);color:var(--muted)}
-.cb input{margin-top:1px;width:15px;height:15px;accent-color:var(--ink);flex:none}
-.cb.bad{color:var(--up)}
-.c-fine{margin-top:6px;font:400 12.5px/1.4 var(--ft);color:var(--muted)}
-.done{text-align:center;padding:10px 2px 6px}
-.done h2{font:800 26px/1.1 var(--fd);font-stretch:80%;margin-bottom:8px}
-.done p{font-size:15px;color:#4a4539;margin-bottom:14px}
+.btn.dark{background:#15110a;color:var(--gold2);box-shadow:0 10px 26px rgba(60,35,0,.35)}
+.note{margin-top:10px;font:400 12.5px/1.45 var(--ft);color:#b9b2a3;text-align:center}
 
-/* conteúdo: papel */
-.sec{padding:40px 0}
-.sec+.sec{padding-top:6px}
-h2{font:800 26px/1.1 var(--fd);font-stretch:80%;text-wrap:balance}
-.lead{margin-top:8px;color:#4a4539}
+/* primeira tela */
+.hero{position:relative;overflow:hidden;padding:14px 0 34px;
+  background:
+    radial-gradient(70% 46% at 82% 14%,rgba(247,201,92,.26),transparent 66%),
+    radial-gradient(60% 40% at 0% 100%,rgba(227,154,38,.2),transparent 70%),
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/100% 92px,
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/92px 100%,
+    var(--bg)}
+#fogos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}
+.top img{height:30px;width:auto}
+.cd{font:500 12.5px/1 var(--ft);color:#e9e2d2;padding:8px 12px;border:1px solid rgba(247,201,92,.45);border-radius:99px;background:rgba(8,7,10,.55);white-space:nowrap}
+.cd b{font:700 12.5px/1 var(--mono);color:var(--gold)}
+.hero-g{display:grid;grid-template-areas:"pill" "faces" "pitch";gap:14px;margin-top:12px}
+.pill{grid-area:pill;justify-self:start;font:500 13px/1 var(--ft);padding:9px 14px;border:1px solid rgba(255,255,255,.4);border-radius:99px;background:rgba(255,255,255,.08)}
 
-.recibo{position:relative;margin-top:18px;background:var(--white);padding:16px 16px 14px;box-shadow:0 10px 26px rgba(70,52,10,.14);font-family:var(--mono)}
+.faces{grid-area:faces;display:grid;grid-template-columns:repeat(3,1fr);gap:26px 12px;padding-top:18px}
+.tile{position:relative;aspect-ratio:1/1;border-radius:20px;background:var(--tile);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 14px 34px rgba(0,0,0,.55)}
+.tile .ph{position:absolute;left:0;right:0;bottom:0;height:118%;border-radius:0 0 20px 20px;overflow:hidden}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+
+.pitch{grid-area:pitch}
+h1{font-weight:400}
+.h-a{display:block;font:700 26px/1.1 var(--fd)}
+.h-y{display:block;width:max-content;margin:4px 0 14px;font:800 88px/.92 var(--fd);letter-spacing:-.02em;transform:rotate(-3deg);transform-origin:0 60%;
+  background:linear-gradient(180deg,#fff7d2 0%,#ffd96d 36%,#f1aa30 62%,#b9711a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #a8660f) drop-shadow(0 4px 0 #8a520b) drop-shadow(0 6px 0 #6b3f07) drop-shadow(0 16px 24px rgba(0,0,0,.6))}
+.h-q{display:block;font:700 19px/1.25 var(--fd);text-wrap:balance}
+.lead{margin-top:12px;font:400 16px/1.45 var(--ft);color:#e6e0d4}
+.lead b{font-weight:700;color:#fff}
+.when{margin:14px 0 16px;font:400 14.5px/1.5 var(--ft);color:#d7d0c2}
+
+/* faixa que corre */
+.mq{overflow:hidden;background:linear-gradient(180deg,#ffdf86,#f3b53f);color:#1c1305;font:700 15px/1 var(--ft);white-space:nowrap}
+.mq-t{display:inline-flex;animation:mq 32s linear infinite}
+.mq-t>span{padding:14px 0}
+.mq i{font-style:normal;margin:0 16px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* secções */
+.sec{padding:46px 0}
+h2{font:700 24px/1.15 var(--fd);text-wrap:balance}
+.center{text-align:center}
+
+.quem{display:grid;grid-template-columns:1fr 1fr;gap:34px 14px;margin-top:38px}
+.sp .tile{border-radius:24px}
+.sp .tile .ph{border-radius:0 0 24px 24px}
+.sp b{position:relative;display:inline-block;margin:-16px 0 0 -4px;padding:8px 12px;border-radius:10px;background:#1b1610;border:1px solid rgba(247,201,92,.5);font:700 12.5px/1.15 var(--fd);color:#fff}
+.sp p{margin-top:8px;font:400 13.5px/1.4 var(--ft);color:#cfc8ba}
+
+.light{background:var(--cream);color:var(--ink)}
+.light h2{color:#8a4f06}
+.light .txt p{margin-top:12px;font-size:16px;color:#3d382e}
+.light .txt p:first-child{margin-top:6px}
+.light .txt p b{font-weight:700}
+.duo{display:grid;gap:18px;grid-template-areas:"h" "r" "t"}
+.duo-h{grid-area:h} .duo .recibo{grid-area:r} .duo .txt{grid-area:t}
+.recibo{position:relative;margin:10px 0;background:var(--paper);padding:16px 16px 14px;box-shadow:0 14px 34px rgba(90,60,0,.18);font-family:var(--mono)}
 .recibo::before,.recibo::after{content:"";position:absolute;left:0;right:0;height:9px}
-.recibo::after{top:100%;background:linear-gradient(135deg,var(--white) 25%,transparent 25%) -9px 0/18px 9px,linear-gradient(225deg,var(--white) 25%,transparent 25%) -9px 0/18px 9px}
-.recibo::before{bottom:100%;background:linear-gradient(45deg,var(--white) 25%,transparent 25%) -9px 0/18px 9px,linear-gradient(315deg,var(--white) 25%,transparent 25%) -9px 0/18px 9px}
+.recibo::after{top:100%;background:linear-gradient(135deg,var(--paper) 25%,transparent 25%) -9px 0/18px 9px,linear-gradient(225deg,var(--paper) 25%,transparent 25%) -9px 0/18px 9px}
+.recibo::before{bottom:100%;background:linear-gradient(45deg,var(--paper) 25%,transparent 25%) -9px 0/18px 9px,linear-gradient(315deg,var(--paper) 25%,transparent 25%) -9px 0/18px 9px}
 .r-h{display:flex;justify-content:space-between;gap:10px;font:700 12.5px/1.3 var(--mono);text-transform:uppercase;padding-bottom:10px;border-bottom:2px dashed var(--line)}
 .r-l{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:end;padding:12px 0;border-bottom:1px dashed var(--line)}
 .r-l p{font:500 13.5px/1.35 var(--mono);color:#4a4539}
@@ -131,119 +120,172 @@ h2{font:800 26px/1.1 var(--fd);font-stretch:80%;text-wrap:balance}
 .r-l span{grid-column:2;font:500 12px/1.2 var(--mono);color:var(--muted);text-align:right}
 .r-l.down b{color:var(--down)} .r-l.up b{color:var(--up)}
 .r-n{padding-top:12px;font:400 13px/1.45 var(--ft);color:var(--muted)}
-.after{margin-top:22px;font:600 16px/1.4 var(--ft)}
 
+.ouro{background:linear-gradient(180deg,#ffdf86 0%,#f4b94a 100%);color:var(--ink)}
+.ouro h2{color:#2a1a02}
+.temas{margin-top:26px;display:grid;border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(90,55,0,.3)}
+.temas ul{list-style:none}
+.temas li{padding:17px 18px;background:var(--paper);font:600 15.5px/1.38 var(--ft);color:#2a1a02}
+.temas li:nth-child(odd){background:#fff3d2}
+.temas small{display:block;margin-top:5px;font:500 11.5px/1.3 var(--mono);color:#7a6a45}
+.relogio{position:relative;display:grid;place-items:center;align-content:center;gap:10px;min-height:190px;padding:22px;overflow:hidden;text-align:center;
+  background:radial-gradient(80% 70% at 50% 40%,#3a2606 0%,#120d06 70%)}
+.flip{position:relative;width:230px;height:76px;font:800 54px/76px var(--fd);letter-spacing:.02em}
+.flip i{position:absolute;inset:0;font-style:normal;color:#fff;animation:flip 6s infinite}
+.flip i+i{color:var(--gold);animation-delay:-3s}
+@keyframes flip{0%,45%{opacity:1;transform:none}50%,95%{opacity:0;transform:translateY(-14px) scale(.96)}100%{opacity:1;transform:none}}
+.relogio p{font:500 12.5px/1.3 var(--mono);color:#e9d9ad;letter-spacing:.04em;text-transform:uppercase}
 
-.mesa-l{list-style:none;margin-top:18px;display:grid;gap:0;border-top:2px solid var(--ink)}
-.mesa-l li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
-.mesa-l i{font:700 13px/1.5 var(--mono);font-style:normal;color:var(--muted)}
-.mesa-l b{display:block;font:700 17px/1.25 var(--ft)}
-.mesa-l p{margin-top:3px;font-size:15.5px;color:#4a4539}
-.mesa-l small{display:block;margin-top:5px;font:500 11.5px/1.3 var(--mono);color:var(--muted)}
+/* fogos desenhados */
+.fogo{position:absolute;width:var(--s,220px);height:var(--s,220px);border-radius:50%;pointer-events:none;opacity:0;
+  background:repeating-conic-gradient(from var(--r,0deg),var(--c,#f7c95c) 0 2.2deg,transparent 2.2deg 15deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 14%,#000 15% 27%,transparent 28% 36%,#000 37% 58%,transparent 68%);
+          mask:radial-gradient(circle,transparent 0 14%,#000 15% 27%,transparent 28% 36%,#000 37% 58%,transparent 68%);
+  animation:fogo var(--t,3.4s) ease-out var(--d,0s) infinite}
+@keyframes fogo{0%{transform:scale(.15);opacity:0}12%{opacity:.85}60%{opacity:.5}100%{transform:scale(1.08);opacity:0}}
 
-.quem{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.quem div{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px}
-.quem img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:8px}
-.quem b{display:block;font:700 16px/1.2 var(--ft)}
-.quem p{margin-top:3px;font-size:13.5px;line-height:1.35;color:#4a4539}
+.fim{position:relative;overflow:hidden;text-align:center;padding:56px 0 60px;background:radial-gradient(70% 60% at 50% 0%,rgba(247,201,92,.2),transparent 70%),var(--bg)}
+.fim .wrap{position:relative}
+.fim h2{font-size:23px;max-width:640px;margin:0 auto}
+.fim h2 em{display:block;margin-top:10px;font-style:normal;color:var(--gold)}
+.fim .btn{max-width:420px;margin:26px auto 0}
+.fim small{display:block;margin-top:14px;font:500 13px/1.3 var(--mono);color:#d7d0c2}
+.fim .f1{left:-120px;top:-110px;--d:.4s} .fim .f2{right:-120px;bottom:-120px;--c:#fff;--r:7deg;--d:1.7s;--t:3.9s}
+.hero .f1{right:-80px;top:120px;--s:210px} .hero .f2{left:-90px;top:215px;--s:190px;--c:#fff;--r:7deg;--d:1.2s;--t:3.9s} .hero .f3{display:none}
+.relogio .f1{left:-60px;top:-70px;--s:180px;--c:rgba(247,201,92,.55)} .relogio .f2{right:-70px;bottom:-80px;--s:200px;--c:rgba(255,138,76,.5);--d:1.4s}
 
-
-.fim{background:linear-gradient(180deg,var(--night2),var(--night));color:#fff;text-align:center;padding:44px 0 46px;margin-top:40px}
-.fim p{font:800 25px/1.14 var(--fd);font-stretch:80%;text-wrap:balance;max-width:560px;margin:0 auto}
-.fim p+p{margin-top:8px;color:var(--gold)}
-.fim .btn{max-width:360px;margin:22px auto 0}
-.fim small{display:block;margin-top:14px;font:500 13px/1.3 var(--mono);color:#c9d6d8}
-
-footer{background:#020c0f;color:#9db0b4;padding:22px 0 96px;font:400 12.5px/1.5 var(--ft)}
+footer{background:#040305;color:#9a9385;padding:24px 0 100px;font:400 12.5px/1.5 var(--ft)}
 footer p+p{margin-top:8px}
 
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(5,22,27,.94);backdrop-filter:blur(8px);transition:transform .25s}
+/* comanda: a ficha abre por cima da página */
+.veil{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(4,3,5,.78);backdrop-filter:blur(4px)}
+.veil.open{display:flex}
+.comanda{position:relative;width:100%;max-width:460px;max-height:100%;overflow:auto;background:var(--paper);color:var(--ink);border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.x{position:absolute;right:8px;top:8px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;font:400 24px/1 var(--ft);color:var(--muted);cursor:pointer}
+.c-head{padding:2px 40px 10px 0;margin-bottom:10px;border-bottom:2px dashed var(--line)}
+.c-head b{display:block;font:700 12.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.02em}
+.c-head span{display:block;margin-top:4px;font:500 13px/1.3 var(--ft);color:var(--muted)}
+.fld{position:relative;margin-bottom:7px}
+.fld input,.fld select{width:100%;height:46px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:500 16px/1 var(--ft);padding:0 12px;outline:none;appearance:none;-webkit-appearance:none}
+.fld select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236d6656' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") right 12px center no-repeat;padding-right:32px;text-overflow:ellipsis}
+.fld select.empty{color:var(--muted)}
+.fld input::placeholder{color:var(--muted);opacity:1}
+.fld input:focus,.fld select:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(247,201,92,.6)}
+.fld.ph input{padding-left:50px}
+.fld .cc{position:absolute;left:12px;top:0;height:46px;display:flex;align-items:center;font:600 15px/1 var(--ft);color:var(--muted);pointer-events:none}
+.fld small{display:none;font:500 12px/1.3 var(--ft);color:var(--up);padding:3px 2px 0}
+.fld.bad input,.fld.bad select{border-color:var(--up)}
+.fld.bad small{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.c-row{display:flex;align-items:baseline;gap:6px;margin:10px 0;font:700 13px/1.2 var(--mono);text-transform:uppercase}
+.c-row i{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-3px)}
+.status{font:500 13px/1.35 var(--ft);color:var(--up);text-align:center}
+.status:not(:empty){margin-top:8px}
+.cb{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font:400 12px/1.35 var(--ft);color:var(--muted)}
+.cb input{margin-top:1px;width:15px;height:15px;accent-color:var(--ink);flex:none}
+.cb.bad{color:var(--up)}
+.done{text-align:center;padding:14px 4px 6px}
+.done h3{font:700 22px/1.15 var(--fd);margin-bottom:8px}
+.done p{font-size:15px;color:#4a4539;margin-bottom:16px}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(8,7,10,.92);backdrop-filter:blur(8px);transition:transform .25s}
 .sticky.hide{transform:translateY(110%)}
-.sticky .btn{max-width:520px;margin:0 auto;min-height:46px;font-size:16px}
+.sticky .btn{max-width:520px;margin:0 auto;min-height:50px;font-size:15px}
 
 @media (min-width:900px){
-  .bar p{font-size:14px}
-  .wide{display:inline} .narrow{display:none}
-  .hero{padding:44px 0 70px}
-  .hero .f1{right:auto;left:41%;top:-30px;--s:300px;--c:#f3c659}
-  .hero .f2{left:-130px;top:auto;bottom:-90px;--s:300px;--c:#ffffff}
-  .hero .f3{right:-60px;top:auto;bottom:-50px;--s:260px}
-  .fim .f1,.fim .f2{--s:320px}
-  .hero-g{grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
-  h1{font-size:56px;line-height:1.02}
-  .sub{font-size:19px;margin-top:18px;max-width:520px}
-  .label{font-size:12.5px;margin-bottom:16px;justify-content:flex-start;gap:14px}
-  .comanda{padding:20px 22px 22px}
-  .sec{padding:64px 0} .sec+.sec{padding-top:0}
-  .sec .wrap{max-width:820px}
-  h2{font-size:38px}
-  .quem{grid-template-columns:repeat(3,1fr);gap:14px}
-  .mesa-l{grid-template-columns:1fr 1fr;column-gap:40px}
-  .fim p{font-size:38px;max-width:760px}
+  .hero{padding:26px 0 0}
+  .hero .f1{right:9%;top:auto;bottom:70px;--s:320px} .hero .f2{left:auto;right:30%;top:auto;bottom:150px;--s:200px} .hero .f3{display:block;right:-70px;top:auto;bottom:230px;--s:240px;--c:#ff8a4c;--r:4deg;--d:2.2s;--t:3.1s}
+  .top img{height:38px}
+  .cd{font-size:14px;padding:10px 16px} .cd b{font-size:14px}
+  .hero-g{grid-template-columns:1.02fr .98fr;grid-template-areas:"pill faces" "pitch faces";grid-template-rows:auto 1fr;gap:18px 64px;margin-top:34px;padding-bottom:64px}
+  .faces{gap:44px 22px;padding-top:34px;align-self:start}
+  .tile{border-radius:30px} .tile .ph{border-radius:0 0 30px 30px}
+  .pill{font-size:14px}
+  .h-a{font-size:44px} .h-y{font-size:150px;margin:6px 0 22px}
+  .h-q{font-size:27px;line-height:1.2;max-width:560px}
+  .lead{font-size:19px;max-width:520px;margin-top:18px}
+  .when{font-size:16px;margin:20px 0 22px}
+  .pitch .btn{max-width:500px;min-height:76px;font-size:19px}
+  .pitch .note{max-width:500px}
+  .mq{font-size:18px} .mq-t>span{padding:20px 0}
+  .sec{padding:84px 0}
+  h2{font-size:34px}
+  .quem{grid-template-columns:repeat(3,1fr);gap:64px 40px;max-width:940px;margin:64px auto 0}
+  .sp b{font-size:14px;padding:9px 14px} .sp p{font-size:15px}
+  .duo{grid-template-columns:1fr 1fr;gap:10px 64px;grid-template-areas:"r h" "r t";grid-template-rows:1fr 1fr}
+  .duo-h{align-self:end} .duo .txt{align-self:start} .duo .recibo{align-self:center}
+  .light .txt p{font-size:18px}
+  .light .txt .btn{max-width:380px;margin-top:26px}
+  .temas{grid-template-columns:1.1fr .9fr;max-width:980px;margin:40px auto 0}
+  .temas li{padding:22px 28px;font-size:17px}
+  .relogio{min-height:0} .flip{width:330px;height:110px;font-size:80px;line-height:110px}
+  .ouro .btn{max-width:420px;margin:34px auto 0}
+  .fim{padding:96px 0 100px} .fim h2{font-size:36px;max-width:860px}
+  .veil{align-items:center} .comanda{border-radius:18px;padding:22px 24px 24px}
   .sticky{display:none}
   footer{padding-bottom:30px}
 }
-@media (prefers-reduced-motion:reduce){.fogo{animation:none;opacity:.35}.flip i{animation:none}.flip i+i{display:none}html{scroll-behavior:auto}}
+@media (max-width:899px){
+  .light .txt .btn,.ouro .btn{margin-top:22px}
+  .relogio{order:-1}
+}
+@media (prefers-reduced-motion:reduce){.fogo{animation:none;opacity:.35}.flip i,.mq-t{animation:none}.flip i+i{display:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="bar"><div class="wrap">
-  <p><b class="wide">Ao vivo e grátis</b><b class="narrow">Grátis</b> · <span data-when>sex, 18/12, 18h</span><span data-cd-wrap hidden> · <span data-cd-word>faltam</span> <b class="cd" data-cd></b></span></p>
-  <img src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147">
-</div></div>
-
 <header class="hero">
   <i class="fogo f1" aria-hidden="true"></i><i class="fogo f2" aria-hidden="true"></i><i class="fogo f3" aria-hidden="true"></i>
   <canvas id="fogos" aria-hidden="true"></canvas>
-  <div class="wrap hero-g">
-    <div class="pitch">
-      <p class="label"><span>Resenha dos Vendedores · Ano Novo</span><span class="flip" aria-hidden="true"><i>31/12 23:59</i><i>1º/1 00:00</i></span></p>
-      <h1>À meia-noite do dia 31, a regra do imposto <span data-post="mudou">muda</span>. <em>A tua conta <span data-post="mudou">muda</span> junto?</em></h1>
-      <p class="sub">Pra quem vende no Mercado Livre: <b>seis convidados na mesma mesa</b> fazem a conta de 2027 ao vivo. Imposto, margem real e IA.</p>
+  <div class="wrap">
+    <div class="top">
+      <img src="/shared/logo-white.png" alt="JoomPulse" width="295" height="147">
+      <p class="cd" data-cd-wrap hidden><span data-cd-word>faltam</span> <b data-cd></b></p>
     </div>
-
-    <div class="comanda" id="comanda">
-      <form id="f" novalidate>
-        <div class="c-head"><span>Comanda nº 2027</span><span class="mesa"><img src="/resenha-virada/assets/anele.jpg" alt="" width="26" height="26"><img src="/resenha-virada/assets/bruno.jpg" alt="" width="26" height="26"><img src="/resenha-virada/assets/adriana.jpg" alt="" width="26" height="26"><img src="/resenha-virada/assets/lucas.jpg" alt="" width="26" height="26"><img src="/resenha-virada/assets/breno.jpg" alt="" width="26" height="26"><img src="/resenha-virada/assets/filho-do-rei.jpg" alt="" width="26" height="26"> na mesa</span></div>
-        <div class="fld" id="r-name"><input id="f-name" name="name" autocomplete="name" placeholder="Nome" aria-label="Nome"><small>Campo obrigatório</small></div>
-        <div class="fld ph" id="r-phone"><span class="cc">+55</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="WhatsApp com DDD" aria-label="Telefone" maxlength="15"><small>O telefone está incorreto</small></div>
-        <div class="fld" id="r-email"><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail"><small>O e-mail está incorreto</small></div>
-        <div class="fld" id="r-meli"><select id="f-meli" name="meli-shopee" class="empty" aria-label="Você já vende em marketplace?">
-          <option value="">Você já vende em marketplace?</option>
-          <option>Só no Mercado Livre</option>
-          <option>Só na Shopee</option>
-          <option>Nos dois (Mercado Livre e Shopee)</option>
-          <option>Estou começando / Outro</option>
-        </select><small>Campo obrigatório</small></div>
-        <div class="fld" id="r-fat"><select id="f-fat" name="faturamento" class="empty" aria-label="Qual é o faturamento mensal do seu negócio?">
-          <option value="">Faturamento mensal do negócio</option>
-          <option>Menos de R$ 25.000</option>
-          <option>R$ 25.000 – 100.000</option>
-          <option>R$ 100.000 – 500.000</option>
-          <option>R$ 500.000 – 2.500.000</option>
-          <option>Mais de R$ 2.500.000</option>
-        </select><small>Campo obrigatório</small></div>
-        <input type="hidden" name="page" value="live181226" data-page>
-        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="c-row"><span>Entrada</span><i></i><b>R$ 0,00</b></div>
-        <button class="btn" type="submit">Quero meu lugar na mesa</button>
-        <div class="status" role="status" aria-live="polite"></div>
-        <label class="cb" id="r-cb"><input id="f-cb" type="checkbox" name="checkbox" value="yes" checked> <span>Nós processamos seus dados de acordo com nossa <a href="https://joompulse.com/policy" target="_blank" rel="noopener">política de privacidade</a></span></label>
-        <p class="c-fine">Leva 30 segundos. O link chega pelo grupo no WhatsApp.</p>
-      </form>
-      <div class="done" id="done" hidden>
-        <h2>Lugar garantido.</h2>
-        <p>Tua comanda tá aberta. O link da live chega pelo grupo no WhatsApp.</p>
-        <a class="btn" data-group href="https://chat.whatsapp.com/CNgMqqjBDEvA2y6ap9ESXx">Entrar no grupo da live</a>
+    <div class="hero-g">
+      <p class="pill">Resenha dos Vendedores · Ano Novo</p>
+      <div class="faces">
+        <div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-anele.webp" alt="Anele Bragante" width="480" height="566"></span></div>
+        <div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-bruno.webp" alt="Bruno Gontijo" width="480" height="566"></span></div>
+        <div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-adriana.webp" alt="Adriana Lima" width="480" height="566"></span></div>
+        <div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-lucas.webp" alt="Lucas Sertori" width="480" height="566"></span></div>
+        <div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-breno.webp" alt="Breno Cunha" width="480" height="566"></span></div>
+        <div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-filho-do-rei.webp" alt="Filho do Rei" width="480" height="566"></span></div>
+      </div>
+      <div class="pitch">
+        <h1><span class="h-a">A conta de</span> <span class="h-y">2027</span> <span class="h-q">À meia-noite do dia 31, a regra do imposto <span data-post="mudou">muda</span>. A tua conta <span data-post="mudou">muda</span> junto?</span></h1>
+        <p class="lead">Seis convidados na mesma mesa fazem a conta ao vivo: <b>imposto, margem real e IA</b>. Pra quem vende no Mercado Livre.</p>
+        <p class="when">📆 <span data-when-long>Sexta, 18 de dezembro | 18h (horário de Brasília)</span><br>📍 Ao vivo, online e grátis</p>
+        <button class="btn" type="button" data-open data-main>Quero meu lugar na mesa</button>
+        <p class="note">Leva 30 segundos. O link chega pelo WhatsApp.</p>
       </div>
     </div>
   </div>
 </header>
 
+<div class="mq" aria-hidden="true"><div class="mq-t">
+  <span><span data-mq>Ao vivo e grátis — sexta, 18/12, às 18h (Brasília)</span> — Resenha dos Vendedores de Ano Novo<i>✦</i></span>
+  <span aria-hidden="true"><span data-mq>Ao vivo e grátis — sexta, 18/12, às 18h (Brasília)</span> — Resenha dos Vendedores de Ano Novo<i>✦</i></span>
+  <span aria-hidden="true"><span data-mq>Ao vivo e grátis — sexta, 18/12, às 18h (Brasília)</span> — Resenha dos Vendedores de Ano Novo<i>✦</i></span>
+  <span aria-hidden="true"><span data-mq>Ao vivo e grátis — sexta, 18/12, às 18h (Brasília)</span> — Resenha dos Vendedores de Ano Novo<i>✦</i></span>
+</div></div>
+
 <main>
 <section class="sec"><div class="wrap">
-  <h2>Mesma loja, três contas</h2>
+  <h2 class="center">Quem tá na mesa</h2>
+  <div class="quem">
+    <div class="sp"><div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-anele.webp" alt="" width="480" height="566" loading="lazy"></span></div><b>Anele Bragante</b><p>R$ 660 mil por mês no Mercado Livre, Shopee e Amazon.</p></div>
+    <div class="sp"><div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-bruno.webp" alt="" width="480" height="566" loading="lazy"></span></div><b>Bruno Gontijo</b><p>Onicanal. Mais de 100 mil inscritos no YouTube.</p></div>
+    <div class="sp"><div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-adriana.webp" alt="" width="480" height="566" loading="lazy"></span></div><b>Adriana Lima</b><p>Marketfacil</p></div>
+    <div class="sp"><div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-lucas.webp" alt="" width="480" height="566" loading="lazy"></span></div><b>Lucas Sertori</b><p>Marketfacil</p></div>
+    <div class="sp"><div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-breno.webp" alt="" width="480" height="566" loading="lazy"></span></div><b>Breno Cunha</b></div>
+    <div class="sp"><div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-filho-do-rei.webp" alt="" width="480" height="566" loading="lazy"></span></div><b>Filho do Rei</b></div>
+  </div>
+</div></section>
+
+<section class="sec light"><div class="wrap duo">
+  <h2 class="duo-h">Mesma loja, três contas</h2>
   <div class="recibo" aria-label="Exemplo: a mesma loja em três regimes">
     <div class="r-h"><span>A conta de 2027</span><span>loja de exemplo · R$ 300 mil/mês</span></div>
     <div class="r-l"><p>Simples Nacional, até R$ 3,6 milhões em 12 meses</p><b data-proof="simples">R$ 0</b><span>de diferença no DAS</span></div>
@@ -251,40 +293,42 @@ footer p+p{margin-top:8px}
     <div class="r-l up"><p>Lucro Presumido, só fornecedor do Simples</p><b data-proof="presumidoSoSimples">R$ 4.518</b><span>a mais por mês</span></div>
     <p class="r-n">Loja fictícia, conta de verdade. Se o Mercado Livre não destacar IBS e CBS nas notas, a segunda linha vira <span data-proof="nocredit">R$ 6.426</span> a mais por mês.</p>
   </div>
-  <p class="after">Na live, a gente abre cada linha.</p>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <h2>O que vai estar na mesa</h2>
-  <ul class="mesa-l">
-    <li><i>01</i><div><b>Imposto, regime por regime</b><p>CBS de referência em 10,5% no lugar de PIS e Cofins, com crédito. No Simples, dentro do DAS. O que <span data-post="mudou">muda</span> em 1º de janeiro e o que não <span data-post="mudou">muda</span>.</p><small>Senado, 9/12/2026; LC 214/2025</small></div></li>
-    <li><i>02</i><div><b>A tarifa em 2027</b><p>A CIDE-Digital virou lei em 15/12: 5% sobre a comissão das grandes plataformas, cobrados delas, a partir de abril. Chega na tua tarifa?</p><small>Lei 15.588/2026</small></div></li>
-    <li><i>03</i><div><b>Nota em cada venda</b><p>O Mercado Livre <span data-post="passou">passa</span> a exigir NF-e em cada venda, no total exato pago pelo comprador.</p><small>Ajuda do Mercado Livre, artigo 59493</small></div></li>
-    <li><i>04</i><div><b>Margem real, linha por linha</b><p>O que sobra depois de tarifa, frete, Ads, imposto e custo.</p></div></li>
-    <li><i>05</i><div><b>E a IA com isso?</b><p>Onde ela entra na conta e onde não: regra de imposto é com o contador.</p></div></li>
-    <li><i>06</i><div><b>O que fica em 2026</b><p>Preço no achismo, margem de cabeça, compra sem conta.</p></div></li>
-  </ul>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <h2>Quem tá na mesa</h2>
-  <div class="quem">
-    <div><img src="/resenha-virada/assets/anele.jpg" alt="Anele Bragante" width="64" height="64" loading="lazy"><b>Anele Bragante</b><p>R$ 660 mil por mês no Mercado Livre, Shopee e Amazon</p></div>
-    <div><img src="/resenha-virada/assets/bruno.jpg" alt="Bruno Gontijo" width="64" height="64" loading="lazy"><b>Bruno Gontijo</b><p>Onicanal · mais de 100 mil inscritos no YouTube</p></div>
-    <div><img src="/resenha-virada/assets/adriana.jpg" alt="Adriana" width="64" height="64" loading="lazy"><b>Adriana</b><p>Marketfacil</p></div>
-    <div><img src="/resenha-virada/assets/lucas.jpg" alt="Lucas" width="64" height="64" loading="lazy"><b>Lucas</b><p>Marketfacil</p></div>
-    <div><img src="/resenha-virada/assets/breno.jpg" alt="Breno Cunha" width="64" height="64" loading="lazy"><b>Breno Cunha</b></div>
-    <div><img src="/resenha-virada/assets/filho-do-rei.jpg" alt="Filho do Rei" width="64" height="64" loading="lazy"><b>Filho do Rei</b></div>
+  <div class="txt">
+    <p>No Simples, o DAS da loja de exemplo não muda. No Lucro Presumido, a mesma loja paga <b>menos ou mais</b>, conforme quem vende pra ela.</p>
+    <p>Na live, a gente abre cada linha.</p>
+    <button class="btn dark" type="button" data-open>Quero meu lugar na mesa</button>
   </div>
+</div></section>
+
+<section class="sec ouro"><div class="wrap">
+  <h2 class="center">Os temas que vão provocar a mesa</h2>
+  <div class="temas">
+    <ul>
+      <li>A CBS de referência ficou em 10,5%, no lugar de PIS e Cofins. O que <span data-post="mudou">muda</span> no teu regime em 1º de janeiro, e o que não <span data-post="mudou">muda</span>?<small>Senado, 9/12/2026; LC 214/2025</small></li>
+      <li>A CIDE-Digital virou lei: 5% sobre a comissão das grandes plataformas, cobrados delas, a partir de abril. Chega na tua tarifa?<small>Lei 15.588/2026</small></li>
+      <li>O Mercado Livre <span data-post="passou">passa</span> a exigir NF-e em cada venda, no total exato pago pelo comprador. E agora?<small>Ajuda do Mercado Livre, artigo 59493</small></li>
+      <li>Depois de tarifa, frete, Ads, imposto e custo: quanto sobra de cada venda?</li>
+      <li>E a IA com isso? Onde ela entra na conta e onde não entra.</li>
+      <li>O que fica em 2026: preço no achismo, margem de cabeça, compra sem conta.</li>
+    </ul>
+    <div class="relogio" aria-hidden="true">
+      <i class="fogo f1"></i><i class="fogo f2"></i>
+      <div class="flip"><i>23:59</i><i>00:00</i></div>
+      <p>31 de dezembro → 1º de janeiro</p>
+    </div>
+  </div>
+  <button class="btn dark" type="button" data-open>Quero meu lugar na mesa</button>
 </div></section>
 </main>
 
-<section class="fim"><i class="fogo f1" aria-hidden="true"></i><i class="fogo f2" aria-hidden="true"></i><div class="wrap">
-  <p>Lentilha, roupa branca e sete ondas ficam por tua conta.</p>
-  <p>A conta de 2027 a gente faz junto.</p>
-  <a class="btn" href="#comanda" data-go>Quero meu lugar na mesa</a>
-  <small data-when-full>sex, 18/12, 18h</small>
-</div></section>
+<section class="fim">
+  <i class="fogo f1" aria-hidden="true"></i><i class="fogo f2" aria-hidden="true"></i>
+  <div class="wrap">
+    <h2>Lentilha, roupa branca e sete ondas ficam por tua conta. <em>A conta de 2027 a gente faz junto.</em></h2>
+    <button class="btn" type="button" data-open>Quero meu lugar na mesa</button>
+    <small data-when-full>sex, 18/12, 18h (horário de Brasília)</small>
+  </div>
+</section>
 
 <footer><div class="wrap">
   <p>Conteúdo educativo. Não é parecer contábil nem jurídico. Regras conferidas em 16/12/2026. Antes de mudar preço, regime ou fornecedor, confirma com teu contador.</p>
@@ -292,12 +336,50 @@ footer p+p{margin-top:8px}
   <p><a href="https://joompulse.com/policy" target="_blank" rel="noopener">Política de privacidade</a></p>
 </div></footer>
 
-<div class="sticky hide" id="sticky"><a class="btn" href="#comanda" data-go>Quero meu lugar na mesa</a></div>
+<div class="sticky" id="sticky"><button class="btn" type="button" data-open>Quero meu lugar na mesa</button></div>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-label="Ficha de inscrição">
+  <div class="comanda" id="comanda">
+    <button class="x" type="button" data-close aria-label="Fechar">×</button>
+    <form id="f" novalidate>
+      <div class="c-head"><b>Comanda nº 2027</b><span data-when-full>sex, 18/12, 18h (horário de Brasília)</span></div>
+      <div class="fld" id="r-name"><input id="f-name" name="name" autocomplete="name" placeholder="Nome" aria-label="Nome"><small>Campo obrigatório</small></div>
+      <div class="fld ph" id="r-phone"><span class="cc">+55</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="WhatsApp com DDD" aria-label="Telefone" maxlength="15"><small>O telefone está incorreto</small></div>
+      <div class="fld" id="r-email"><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail"><small>O e-mail está incorreto</small></div>
+      <div class="fld" id="r-meli"><select id="f-meli" name="meli-shopee" class="empty" aria-label="Você já vende em marketplace?">
+        <option value="">Você já vende em marketplace?</option>
+        <option>Só no Mercado Livre</option>
+        <option>Só na Shopee</option>
+        <option>Nos dois (Mercado Livre e Shopee)</option>
+        <option>Estou começando / Outro</option>
+      </select><small>Campo obrigatório</small></div>
+      <div class="fld" id="r-fat"><select id="f-fat" name="faturamento" class="empty" aria-label="Qual é o faturamento mensal do seu negócio?">
+        <option value="">Faturamento mensal do negócio</option>
+        <option>Menos de R$ 25.000</option>
+        <option>R$ 25.000 – 100.000</option>
+        <option>R$ 100.000 – 500.000</option>
+        <option>R$ 500.000 – 2.500.000</option>
+        <option>Mais de R$ 2.500.000</option>
+      </select><small>Campo obrigatório</small></div>
+      <input type="hidden" name="page" value="live181226" data-page>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="c-row"><span>Entrada</span><i></i><b>R$ 0,00</b></div>
+      <button class="btn" type="submit">Garantir meu lugar</button>
+      <div class="status" role="status" aria-live="polite"></div>
+      <label class="cb" id="r-cb"><input id="f-cb" type="checkbox" name="checkbox" value="yes" checked> <span>Nós processamos seus dados de acordo com nossa <a href="https://joompulse.com/policy" target="_blank" rel="noopener">política de privacidade</a></span></label>
+    </form>
+    <div class="done" id="done" hidden>
+      <h3>Lugar garantido.</h3>
+      <p>Tua comanda tá aberta. O link da live chega pelo grupo no WhatsApp.</p>
+      <a class="btn" data-group href="https://chat.whatsapp.com/CNgMqqjBDEvA2y6ap9ESXx">Entrar no grupo da live</a>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
   "use strict";
-  /* O que muda de uma edição pra outra fica só aqui. null = ainda não confirmado. */
+  /* O que muda de uma edição pra outra fica só aqui. */
   var LIVE = {
     key: "live181226",         // chave em api/lead.js LIVES
     page: "live181226",        // código `page` da live no Airtable Lives
@@ -315,11 +397,14 @@ footer p+p{margin-top:8px}
   if (LIVE.page) document.querySelector("[data-page]").value = LIVE.page;
   if (start && !isNaN(start)) {
     var tz = { timeZone: "America/Sao_Paulo" };
-    var dShort = new Intl.DateTimeFormat("pt-BR", Object.assign({ weekday: "short", day: "2-digit", month: "2-digit" }, tz)).format(start).replace(".", "");
-    var hm = new Intl.DateTimeFormat("pt-BR", Object.assign({ hour: "2-digit", minute: "2-digit", hour12: false }, tz)).format(start).split(":");
+    var f = function (o) { return new Intl.DateTimeFormat("pt-BR", Object.assign(o, tz)).format(start); };
+    var wd = f({ weekday: "long" }).replace("-feira", ""), wdS = f({ weekday: "short" }).replace(".", "");
+    var dm = f({ day: "2-digit", month: "2-digit" }), dLong = f({ day: "numeric", month: "long" });
+    var hm = f({ hour: "2-digit", minute: "2-digit", hour12: false }).split(":");
     var hour = +hm[0] + "h" + (hm[1] === "00" ? "" : hm[1]);
-    all("[data-when]").forEach(function (el) { el.innerHTML = dShort + ", " + hour + '<span class="wide"> (Brasília)</span>'; });
-    all("[data-when-full]").forEach(function (el) { el.textContent = dShort + ", " + hour + " (horário de Brasília)"; });
+    all("[data-when-long]").forEach(function (el) { el.textContent = wd.charAt(0).toUpperCase() + wd.slice(1) + ", " + dLong + " | " + hour + " (horário de Brasília)"; });
+    all("[data-when-full]").forEach(function (el) { el.textContent = wdS + ", " + dm + ", " + hour + " (horário de Brasília)"; });
+    all("[data-mq]").forEach(function (el) { el.textContent = "Ao vivo e grátis — " + wd + ", " + dm + ", às " + hour + " (Brasília)"; });
     var cd = document.querySelector("[data-cd]"), word = document.querySelector("[data-cd-word]");
     document.querySelector("[data-cd-wrap]").hidden = false;
     var two = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -335,57 +420,70 @@ footer p+p{margin-top:8px}
   }
   if (LIVE.group) all("[data-group]").forEach(function (a) { a.href = LIVE.group; });
 
-  /* ---------- fogos: só nos cantos de cima, atrás do texto ---------- */
+  /* ---------- fogos na primeira tela: sobem na zona da grade, onde só há fotos ---------- */
   var burstAll = function () {};
   (function () {
     var c = $("fogos"); if (!c || !c.getContext) return;
     var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var x = c.getContext("2d"), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), P = [], S = [], next = 0, on = true;
+    var x = c.getContext("2d"), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), P = [], S = [], next = 0, on = true, zone = { x: 0, y: 0, w: 0, h: 0 };
     function size() {
       var r = c.getBoundingClientRect(); W = r.width; H = r.height;
       c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0);
-      S = []; for (var i = 0; i < Math.round(W * H / 11000); i++) S.push([Math.random() * W, Math.random() * H, Math.random() * 1.3 + .4, Math.random() * 6.28]);
+      S = []; for (var i = 0; i < Math.round(W * H / 9000); i++) S.push([Math.random() * W, Math.random() * H, Math.random() * 1.4 + .4, Math.random() * 6.28]);
+      var g = document.querySelector(".faces").getBoundingClientRect(); zone = { x: g.left - r.left, y: g.top - r.top, w: g.width, h: g.height };
     }
     function burst(cx, cy, n, pow, col) {
-      for (var i = 0; i < n; i++) { var a = 6.283 * i / n + Math.random() * .25, v = pow * (.5 + Math.random() * .5); P.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, d: .011 + Math.random() * .009, c: col }); }
+      for (var i = 0; i < n; i++) { var a = 6.283 * i / n + Math.random() * .25, v = pow * (.5 + Math.random() * .5); P.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, d: .01 + Math.random() * .008, c: col }); }
     }
-    var COLS = ["243,198,89", "255,233,168", "255,255,255", "255,138,76"];
-    function corner() {
-      var left = Math.random() < .5, wide = W > 900;
-      var col = COLS[Math.floor(Math.random() * COLS.length)];
-      if (wide) return burst(W * (left ? .03 + Math.random() * .1 : .42 + Math.random() * .14), H * (.03 + Math.random() * .34), 34, 3.4, col);
-      if (Math.random() < .5) burst(W * (.1 + Math.random() * .8), H - 14, 18, 1.5, col);
-      else burst(left ? 4 : W - 4, H * (.42 + Math.random() * .5), 18, 1.4, col);
+    var COLS = ["247,201,92", "255,233,173", "255,255,255", "255,138,76", "255,92,92"];
+    function auto() {
+      var wide = W > 900, col = COLS[Math.floor(Math.random() * COLS.length)];
+      burst(zone.x + zone.w * (-.04 + Math.random() * 1.08), zone.y + zone.h * (-.1 + Math.random() * (wide ? 1.3 : 1.02)), wide ? 40 : 32, wide ? 3.6 : 2.9, col);
     }
     function frame(t) {
       if (!on) return; requestAnimationFrame(frame);
       x.clearRect(0, 0, W, H);
-      for (var i = 0; i < S.length; i++) { x.globalAlpha = .25 + .25 * Math.sin(t / 900 + S[i][3]); x.fillStyle = "#fff"; x.fillRect(S[i][0], S[i][1], S[i][2], S[i][2]); }
-      if (!still && t > next) { corner(); next = t + 650 + Math.random() * 1100; }
+      for (var i = 0; i < S.length; i++) { x.globalAlpha = .22 + .25 * Math.sin(t / 900 + S[i][3]); x.fillStyle = "#fff"; x.fillRect(S[i][0], S[i][1], S[i][2], S[i][2]); }
+      if (!still && t > next) { auto(); next = t + 520 + Math.random() * 900; }
       x.lineCap = "round";
       for (i = P.length - 1; i >= 0; i--) {
         var p = P[i], ox = p.x, oy = p.y;
         p.x += p.vx; p.y += p.vy; p.vy += .03; p.vx *= .985; p.vy *= .985; p.l -= p.d;
         if (p.l <= 0) { P.splice(i, 1); continue; }
-        x.globalAlpha = p.l * .9; x.strokeStyle = "rgb(" + p.c + ")"; x.lineWidth = 1.3 + p.l * 1.3;
+        x.globalAlpha = p.l * .95; x.strokeStyle = "rgb(" + p.c + ")"; x.lineWidth = 1.4 + p.l * 1.5;
         x.beginPath(); x.moveTo(ox - p.vx, oy - p.vy); x.lineTo(p.x, p.y); x.stroke();
       }
       x.globalAlpha = 1;
     }
-    window.addEventListener("resize", size); size(); requestAnimationFrame(frame);
+    window.addEventListener("resize", size); window.addEventListener("load", size); size(); requestAnimationFrame(frame);
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e) {
       var vis = e[0].isIntersecting; if (vis && !on) { on = true; requestAnimationFrame(frame); } else if (!vis) on = false;
     }).observe(c);
     burstAll = function () {
       if (still) return;
-      for (var k = 0; k < 7; k++) (function (k) { setTimeout(function () { burst(W * (.12 + Math.random() * .76), H * (.06 + Math.random() * .4), 38, 3.2, COLS[k % COLS.length]); }, k * 130); })(k);
+      for (var k = 0; k < 7; k++) (function (k) { setTimeout(function () { burst(W * (.12 + Math.random() * .76), H * (.06 + Math.random() * .4), 40, 3.4, COLS[k % COLS.length]); }, k * 130); })(k);
     };
   })();
+
+  /* ---------- a comanda abre por cima da página ---------- */
+  var veil = $("veil"), form = $("f"), sticky = $("sticky"), mainVisible = false;
+  function syncSticky() { sticky.classList.toggle("hide", mainVisible || veil.classList.contains("open")); }
+  function open() {
+    veil.classList.add("open"); document.documentElement.style.overflow = "hidden"; syncSticky();
+    if (!form.hidden) setTimeout(function () { $("f-name").focus({ preventScroll: true }); }, 60);
+  }
+  function close() { veil.classList.remove("open"); document.documentElement.style.overflow = ""; syncSticky(); }
+  all("[data-open]").forEach(function (b) { b.addEventListener("click", open); });
+  all("[data-close]").forEach(function (b) { b.addEventListener("click", close); });
+  veil.addEventListener("click", function (e) { if (e.target === veil) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && veil.classList.contains("open")) close(); });
+  /* o botão fixo some enquanto o botão principal está na tela */
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { mainVisible = en[0].isIntersecting; syncSticky(); }).observe(document.querySelector("[data-main]"));
 
   /* ---------- ficha: mesmos campos e valores da forma Tilda das lives ---------- */
   var q = new URLSearchParams(location.search), UTM = {};
   ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) { var v = q.get(k); if (v) UTM[k] = v; });
-  var form = $("f"), btn = form.querySelector(".btn"), st = form.querySelector(".status"), sending = false, BTN = btn.textContent;
+  var btn = form.querySelector(".btn"), st = form.querySelector(".status"), sending = false, BTN = btn.textContent;
 
   function sid() { return "rv-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8); }
   function digits(v) { var d = String(v || "").replace(/\D/g, ""); if (d.length >= 12 && d.indexOf("55") === 0) d = d.slice(2); return d; }
@@ -418,7 +516,7 @@ footer p+p{margin-top:8px}
     e.preventDefault();
     if (sending) return;
     var v = { name: $("f-name").value.trim(), phone: digits($("f-phone").value), email: $("f-email").value.trim(), meli: $("f-meli").value, fat: $("f-fat").value, cb: $("f-cb").checked };
-    if (!validate(v)) { var b = form.querySelector(".bad"); if (b) b.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!validate(v)) return;
     sending = true; btn.disabled = true; btn.textContent = "Enviando…"; st.textContent = "";
     var body = {
       live: LIVE.key, submission_id: sid(),
@@ -434,26 +532,13 @@ footer p+p{margin-top:8px}
         if (!(x.j && x.j.ok)) return fail(x.status === 400 ? "Confira os campos e tente de novo." : "Não conseguimos enviar agora. Tente de novo em alguns segundos.");
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: "submit_" + LIVE.formId });
-        form.hidden = true; $("done").hidden = false; $("sticky").classList.add("hide"); document.body.classList.add("ok");
+        form.hidden = true; $("done").hidden = false; document.body.classList.add("ok");
         burstAll();
         /* sem pausa: o grupo abre assim que o servidor responde */
         if (LIVE.group) location.href = LIVE.group;
       })
       .catch(function () { fail("Sem conexão. Tente de novo."); });
   });
-
-  /* botões que levam até a comanda */
-  all("[data-go]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      e.preventDefault();
-      $("comanda").scrollIntoView({ behavior: "smooth", block: "center" });
-      if (!form.hidden) setTimeout(function () { $("f-name").focus({ preventScroll: true }); }, 450);
-    });
-  });
-  var sticky = $("sticky");
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
-    sticky.classList.toggle("hide", en[0].isIntersecting || document.body.classList.contains("ok"));
-  }, { rootMargin: "0px 0px -15% 0px" }).observe($("comanda"));
 })();
 </script>
 </body>
