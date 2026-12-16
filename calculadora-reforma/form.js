@@ -202,8 +202,11 @@
       document.documentElement.classList.add("calc-open");
       renderDone();
       if (cfg.onUnlock) cfg.onUnlock(true);
-      /* straight to WhatsApp: the pixel was sent at submit, there is no pause to wait out */
-      location.href = api.whatsapp;
+      /* straight to WhatsApp: the pixel was sent at submit, there is no pause to wait out.
+         A page may ask for a short delay (cfg.redirectDelay, ms) when it has something to show
+         first, as the Christmas gift page does with its opening animation. Default: none. */
+      var go = function () { location.href = api.whatsapp; };
+      if (cfg.redirectDelay > 0) setTimeout(go, cfg.redirectDelay); else go();
     }
 
     if (viaLink) document.documentElement.classList.add("calc-open");
