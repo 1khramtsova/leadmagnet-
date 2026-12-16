@@ -8,6 +8,8 @@
 <title>Resenha dos Vendedores de Ano Novo · a conta de 2027, ao vivo</title>
 <meta name="description" content="Resenha dos Vendedores de Ano Novo: imposto por regime, margem real e IA, pra quem vende no Mercado Livre. Ao vivo, online e grátis.">
 <meta name="theme-color" content="#08070a">
+<link rel="preconnect" href="https://chat.whatsapp.com">
+<link rel="dns-prefetch" href="https://chat.whatsapp.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
@@ -15,6 +17,9 @@
   Resenha dos Vendedores de Ano Novo («A conta de 2027»), live de sexta, 18/12/2026, 18h de Brasília.
   v2 (16.12.2026): página de evento no molde de br.joompulse.com/jp-revolucao-nos-bastidores
   (pedido da Karolina), em versão de festa: preto e dourado, grade de convidados, fogos.
+  v3 (16.12.2026, pedidos dela): a ficha fica na página (sem pop-up), logo depois da primeira
+  tela; depois do envio o grupo abre em até 0,3 s sem esperar o servidor (o envio segue em
+  segundo plano); a primeira tela diz com todas as letras que é pra quem vende no Mercado Livre.
   A v1 (ficha na primeira tela) está no commit 042f861.
   Texto PT + EN e a checagem de cada afirmação: Projects /Resenha Ano Novo/copy.md e claims.md.
   Tudo o que muda de uma edição pra outra fica no objeto LIVE, no fim da página.
@@ -65,10 +70,10 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .top img{height:30px;width:auto}
 .cd{font:500 12.5px/1 var(--ft);color:#e9e2d2;padding:8px 12px;border:1px solid rgba(247,201,92,.45);border-radius:99px;background:rgba(8,7,10,.55);white-space:nowrap}
 .cd b{font:700 12.5px/1 var(--mono);color:var(--gold)}
-.hero-g{display:grid;grid-template-areas:"pill" "faces" "pitch";gap:14px;margin-top:12px}
-.pill{grid-area:pill;justify-self:start;font:500 13px/1 var(--ft);padding:9px 14px;border:1px solid rgba(255,255,255,.4);border-radius:99px;background:rgba(255,255,255,.08)}
+.hero-g{display:grid;grid-template-areas:"pill" "faces" "pitch";gap:12px;margin-top:10px}
+.eye{grid-area:pill;font:700 17px/1.2 var(--fd);color:var(--gold)}
 
-.faces{grid-area:faces;display:grid;grid-template-columns:repeat(3,1fr);gap:26px 12px;padding-top:18px}
+.faces{grid-area:faces;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 12px;padding-top:14px}
 .tile{position:relative;aspect-ratio:1/1;border-radius:20px;background:var(--tile);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 14px 34px rgba(0,0,0,.55)}
 .tile .ph{position:absolute;left:0;right:0;bottom:0;height:118%;border-radius:0 0 20px 20px;overflow:hidden}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
@@ -76,13 +81,13 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .pitch{grid-area:pitch}
 h1{font-weight:400}
 .h-a{display:block;font:700 26px/1.1 var(--fd)}
-.h-y{display:block;width:max-content;margin:4px 0 14px;font:800 88px/.92 var(--fd);letter-spacing:-.02em;transform:rotate(-3deg);transform-origin:0 60%;
+.h-y{display:block;width:max-content;margin:4px 0 12px;font:800 82px/.92 var(--fd);letter-spacing:-.02em;transform:rotate(-3deg);transform-origin:0 60%;
   background:linear-gradient(180deg,#fff7d2 0%,#ffd96d 36%,#f1aa30 62%,#b9711a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 0 #a8660f) drop-shadow(0 4px 0 #8a520b) drop-shadow(0 6px 0 #6b3f07) drop-shadow(0 16px 24px rgba(0,0,0,.6))}
 .h-q{display:block;font:700 19px/1.25 var(--fd);text-wrap:balance}
-.lead{margin-top:12px;font:400 16px/1.45 var(--ft);color:#e6e0d4}
+.lead{margin-top:10px;font:400 16px/1.45 var(--ft);color:#e6e0d4}
 .lead b{font-weight:700;color:#fff}
-.when{margin:14px 0 16px;font:400 14.5px/1.5 var(--ft);color:#d7d0c2}
+.when{margin:12px 0 16px;font:400 14.5px/1.5 var(--ft);color:#d7d0c2}
 
 /* faixa que corre */
 .mq{overflow:hidden;background:linear-gradient(180deg,#ffdf86,#f3b53f);color:#1c1305;font:700 15px/1 var(--ft);white-space:nowrap}
@@ -157,15 +162,16 @@ h2{font:700 24px/1.15 var(--fd);text-wrap:balance}
 footer{background:#040305;color:#9a9385;padding:24px 0 100px;font:400 12.5px/1.5 var(--ft)}
 footer p+p{margin-top:8px}
 
-/* comanda: a ficha abre por cima da página */
-.veil{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(4,3,5,.78);backdrop-filter:blur(4px)}
-.veil.open{display:flex}
-.comanda{position:relative;width:100%;max-width:460px;max-height:100%;overflow:auto;background:var(--paper);color:var(--ink);border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));animation:up .28s ease-out}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
-.x{position:absolute;right:8px;top:8px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;font:400 24px/1 var(--ft);color:var(--muted);cursor:pointer}
-.c-head{padding:2px 40px 10px 0;margin-bottom:10px;border-bottom:2px dashed var(--line)}
+/* comanda: a ficha fica na página, logo depois da primeira tela */
+.stack{display:flex;flex-direction:column}
+.ficha{background:var(--bg);padding:0 0 44px}
+.ficha-t{display:none}
+.comanda{position:relative;background:var(--paper);color:var(--ink);border-radius:16px 16px 0 0;padding:16px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.comanda::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:linear-gradient(135deg,var(--paper) 25%,transparent 25%) -9px 0/18px 9px,linear-gradient(225deg,var(--paper) 25%,transparent 25%) -9px 0/18px 9px}
+.c-head{padding:2px 0 10px;margin-bottom:10px;border-bottom:2px dashed var(--line)}
 .c-head b{display:block;font:700 12.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.02em}
 .c-head span{display:block;margin-top:4px;font:500 13px/1.3 var(--ft);color:var(--muted)}
+.c-fine{margin-top:8px;font:400 12.5px/1.4 var(--ft);color:var(--muted)}
 .fld{position:relative;margin-bottom:7px}
 .fld input,.fld select{width:100%;height:46px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:500 16px/1 var(--ft);padding:0 12px;outline:none;appearance:none;-webkit-appearance:none}
 .fld select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236d6656' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") right 12px center no-repeat;padding-right:32px;text-overflow:ellipsis}
@@ -201,13 +207,12 @@ footer p+p{margin-top:8px}
   .hero-g{grid-template-columns:1.02fr .98fr;grid-template-areas:"pill faces" "pitch faces";grid-template-rows:auto 1fr;gap:18px 64px;margin-top:34px;padding-bottom:64px}
   .faces{gap:44px 22px;padding-top:34px;align-self:start}
   .tile{border-radius:30px} .tile .ph{border-radius:0 0 30px 30px}
-  .pill{font-size:14px}
+  .eye{font-size:22px}
   .h-a{font-size:44px} .h-y{font-size:150px;margin:6px 0 22px}
   .h-q{font-size:27px;line-height:1.2;max-width:560px}
   .lead{font-size:19px;max-width:520px;margin-top:18px}
   .when{font-size:16px;margin:20px 0 22px}
   .pitch .btn{max-width:500px;min-height:76px;font-size:19px}
-  .pitch .note{max-width:500px}
   .mq{font-size:18px} .mq-t>span{padding:20px 0}
   .sec{padding:84px 0}
   h2{font-size:34px}
@@ -216,18 +221,24 @@ footer p+p{margin-top:8px}
   .duo{grid-template-columns:1fr 1fr;gap:10px 64px;grid-template-areas:"r h" "r t";grid-template-rows:1fr 1fr}
   .duo-h{align-self:end} .duo .txt{align-self:start} .duo .recibo{align-self:center}
   .light .txt p{font-size:18px}
-  .light .txt .btn{max-width:380px;margin-top:26px}
   .temas{grid-template-columns:1.1fr .9fr;max-width:980px;margin:40px auto 0}
   .temas li{padding:22px 28px;font-size:17px}
   .relogio{min-height:0} .flip{width:330px;height:110px;font-size:80px;line-height:110px}
   .ouro .btn{max-width:420px;margin:34px auto 0}
   .fim{padding:96px 0 100px} .fim h2{font-size:36px;max-width:860px}
-  .veil{align-items:center} .comanda{border-radius:18px;padding:22px 24px 24px}
+  .mq{order:2}
+  .ficha{order:3;padding:84px 0 100px;background:radial-gradient(50% 70% at 78% 50%,rgba(247,201,92,.16),transparent 70%),var(--bg)}
+  .ficha-g{display:grid;grid-template-columns:1fr 460px;gap:72px;align-items:center;max-width:1010px}
+  .ficha-t{display:block} .ficha-t h2{font-size:40px} .ficha-t p{margin-top:16px;font-size:19px;line-height:1.45;color:#e6e0d4}
+  .comanda{padding:24px 26px}
   .sticky{display:none}
   footer{padding-bottom:30px}
 }
 @media (max-width:899px){
-  .light .txt .btn,.ouro .btn{margin-top:22px}
+  .hero{padding-bottom:18px}
+  .pitch .btn{display:none}
+  .when{margin-bottom:0}
+  .ouro .btn{margin-top:22px}
   .relogio{order:-1}
 }
 @media (prefers-reduced-motion:reduce){.fogo{animation:none;opacity:.35}.flip i,.mq-t{animation:none}.flip i+i{display:none}html{scroll-behavior:auto}}
@@ -235,6 +246,7 @@ footer p+p{margin-top:8px}
 </head>
 <body>
 
+<div class="stack">
 <header class="hero">
   <i class="fogo f1" aria-hidden="true"></i><i class="fogo f2" aria-hidden="true"></i><i class="fogo f3" aria-hidden="true"></i>
   <canvas id="fogos" aria-hidden="true"></canvas>
@@ -244,7 +256,7 @@ footer p+p{margin-top:8px}
       <p class="cd" data-cd-wrap hidden><span data-cd-word>faltam</span> <b data-cd></b></p>
     </div>
     <div class="hero-g">
-      <p class="pill">Resenha dos Vendedores · Ano Novo</p>
+      <p class="eye">Você vende no Mercado Livre?</p>
       <div class="faces">
         <div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-anele.webp" alt="Anele Bragante" width="480" height="566"></span></div>
         <div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-bruno.webp" alt="Bruno Gontijo" width="480" height="566"></span></div>
@@ -254,22 +266,64 @@ footer p+p{margin-top:8px}
         <div class="tile"><span class="ph"><img src="/resenha-virada/assets/t-filho-do-rei.webp" alt="Filho do Rei" width="480" height="566"></span></div>
       </div>
       <div class="pitch">
-        <h1><span class="h-a">A conta de</span> <span class="h-y">2027</span> <span class="h-q">À meia-noite do dia 31, a regra do imposto <span data-post="mudou">muda</span>. A tua conta <span data-post="mudou">muda</span> junto?</span></h1>
-        <p class="lead">Seis convidados na mesma mesa fazem a conta ao vivo: <b>imposto, margem real e IA</b>. Pra quem vende no Mercado Livre.</p>
-        <p class="when">📆 <span data-when-long>Sexta, 18 de dezembro | 18h (horário de Brasília)</span><br>📍 Ao vivo, online e grátis</p>
-        <button class="btn" type="button" data-open data-main>Quero meu lugar na mesa</button>
-        <p class="note">Leva 30 segundos. O link chega pelo WhatsApp.</p>
+        <h1><span class="h-a">A conta de</span> <span class="h-y">2027</span> <span class="h-q">À meia-noite do dia 31, a regra do imposto <span data-post="mudou">muda</span>. Quanto vai sobrar de cada venda tua?</span></h1>
+        <p class="lead">Seis convidados fazem essa conta ao vivo com os sellers: <b>imposto, margem real e IA</b>.</p>
+        <p class="when">📆 <span data-when-long>Sexta, 18 de dezembro | 18h (horário de Brasília)</span><br>📍 Resenha dos Vendedores · online e grátis</p>
+        <button class="btn" type="button" data-open>Quero meu lugar na mesa</button>
       </div>
     </div>
   </div>
 </header>
 
+<section class="ficha"><div class="wrap ficha-g">
+  <div class="ficha-t">
+    <h2>Teu lugar na mesa</h2>
+    <p>Preenche a comanda e entra no grupo da live no WhatsApp.</p>
+  </div>
+  <div class="comanda" id="comanda">
+    <form id="f" novalidate>
+      <div class="c-head"><b>Comanda nº 2027</b></div>
+      <div class="fld" id="r-name"><input id="f-name" name="name" autocomplete="name" placeholder="Nome" aria-label="Nome"><small>Campo obrigatório</small></div>
+      <div class="fld ph" id="r-phone"><span class="cc">+55</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="WhatsApp com DDD" aria-label="Telefone" maxlength="15"><small>O telefone está incorreto</small></div>
+      <div class="fld" id="r-email"><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail"><small>O e-mail está incorreto</small></div>
+      <div class="fld" id="r-meli"><select id="f-meli" name="meli-shopee" class="empty" aria-label="Você já vende em marketplace?">
+        <option value="">Você já vende em marketplace?</option>
+        <option>Só no Mercado Livre</option>
+        <option>Só na Shopee</option>
+        <option>Nos dois (Mercado Livre e Shopee)</option>
+        <option>Estou começando / Outro</option>
+      </select><small>Campo obrigatório</small></div>
+      <div class="fld" id="r-fat"><select id="f-fat" name="faturamento" class="empty" aria-label="Qual é o faturamento mensal do seu negócio?">
+        <option value="">Faturamento mensal do negócio</option>
+        <option>Menos de R$ 25.000</option>
+        <option>R$ 25.000 – 100.000</option>
+        <option>R$ 100.000 – 500.000</option>
+        <option>R$ 500.000 – 2.500.000</option>
+        <option>Mais de R$ 2.500.000</option>
+      </select><small>Campo obrigatório</small></div>
+      <input type="hidden" name="page" value="live181226" data-page>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="c-row"><span>Entrada</span><i></i><b>R$ 0,00</b></div>
+      <button class="btn" type="submit">Quero meu lugar na mesa</button>
+      <div class="status" role="status" aria-live="polite"></div>
+      <label class="cb" id="r-cb"><input id="f-cb" type="checkbox" name="checkbox" value="yes" checked> <span>Nós processamos seus dados de acordo com nossa <a href="https://joompulse.com/policy" target="_blank" rel="noopener">política de privacidade</a></span></label>
+      <p class="c-fine">Leva 30 segundos. O link chega pelo WhatsApp.</p>
+    </form>
+    <div class="done" id="done" hidden>
+      <h3>Lugar garantido.</h3>
+      <p>Abrindo o grupo da live no WhatsApp…</p>
+      <a class="btn" data-group href="https://chat.whatsapp.com/CNgMqqjBDEvA2y6ap9ESXx">Entrar no grupo da live</a>
+    </div>
+  </div>
+</div></section>
+
 <div class="mq" aria-hidden="true"><div class="mq-t">
-  <span><span data-mq>Ao vivo e grátis — sexta, 18/12, às 18h (Brasília)</span> — Resenha dos Vendedores de Ano Novo<i>✦</i></span>
-  <span aria-hidden="true"><span data-mq>Ao vivo e grátis — sexta, 18/12, às 18h (Brasília)</span> — Resenha dos Vendedores de Ano Novo<i>✦</i></span>
-  <span aria-hidden="true"><span data-mq>Ao vivo e grátis — sexta, 18/12, às 18h (Brasília)</span> — Resenha dos Vendedores de Ano Novo<i>✦</i></span>
-  <span aria-hidden="true"><span data-mq>Ao vivo e grátis — sexta, 18/12, às 18h (Brasília)</span> — Resenha dos Vendedores de Ano Novo<i>✦</i></span>
+  <span><span data-mq>Pra quem vende no Mercado Livre — ao vivo e grátis — sexta, 18/12, às 18h (Brasília)</span><i>✦</i></span>
+  <span aria-hidden="true"><span data-mq>Pra quem vende no Mercado Livre — ao vivo e grátis — sexta, 18/12, às 18h (Brasília)</span><i>✦</i></span>
+  <span aria-hidden="true"><span data-mq>Pra quem vende no Mercado Livre — ao vivo e grátis — sexta, 18/12, às 18h (Brasília)</span><i>✦</i></span>
+  <span aria-hidden="true"><span data-mq>Pra quem vende no Mercado Livre — ao vivo e grátis — sexta, 18/12, às 18h (Brasília)</span><i>✦</i></span>
 </div></div>
+</div>
 
 <main>
 <section class="sec"><div class="wrap">
@@ -294,9 +348,8 @@ footer p+p{margin-top:8px}
     <p class="r-n">Loja fictícia, conta de verdade. Se o Mercado Livre não destacar IBS e CBS nas notas, a segunda linha vira <span data-proof="nocredit">R$ 6.426</span> a mais por mês.</p>
   </div>
   <div class="txt">
-    <p>No Simples, o DAS da loja de exemplo não muda. No Lucro Presumido, a mesma loja paga <b>menos ou mais</b>, conforme quem vende pra ela.</p>
+    <p>No Simples, o DAS da loja de exemplo não muda. No Lucro Presumido, ela paga <b>menos ou mais</b>, conforme quem vende pra ela.</p>
     <p>Na live, a gente abre cada linha.</p>
-    <button class="btn dark" type="button" data-open>Quero meu lugar na mesa</button>
   </div>
 </div></section>
 
@@ -304,7 +357,7 @@ footer p+p{margin-top:8px}
   <h2 class="center">Os temas que vão provocar a mesa</h2>
   <div class="temas">
     <ul>
-      <li>A CBS de referência ficou em 10,5%, no lugar de PIS e Cofins. O que <span data-post="mudou">muda</span> no teu regime em 1º de janeiro, e o que não <span data-post="mudou">muda</span>?<small>Senado, 9/12/2026; LC 214/2025</small></li>
+      <li>CBS de referência em 10,5% no lugar de PIS e Cofins. O que <span data-post="mudou">muda</span> no teu regime em 1º de janeiro, e o que não <span data-post="mudou">muda</span>?<small>Senado, 9/12/2026; LC 214/2025</small></li>
       <li>A CIDE-Digital virou lei: 5% sobre a comissão das grandes plataformas, cobrados delas, a partir de abril. Chega na tua tarifa?<small>Lei 15.588/2026</small></li>
       <li>O Mercado Livre <span data-post="passou">passa</span> a exigir NF-e em cada venda, no total exato pago pelo comprador. E agora?<small>Ajuda do Mercado Livre, artigo 59493</small></li>
       <li>Depois de tarifa, frete, Ads, imposto e custo: quanto sobra de cada venda?</li>
@@ -338,44 +391,6 @@ footer p+p{margin-top:8px}
 
 <div class="sticky" id="sticky"><button class="btn" type="button" data-open>Quero meu lugar na mesa</button></div>
 
-<div class="veil" id="veil" role="dialog" aria-modal="true" aria-label="Ficha de inscrição">
-  <div class="comanda" id="comanda">
-    <button class="x" type="button" data-close aria-label="Fechar">×</button>
-    <form id="f" novalidate>
-      <div class="c-head"><b>Comanda nº 2027</b><span data-when-full>sex, 18/12, 18h (horário de Brasília)</span></div>
-      <div class="fld" id="r-name"><input id="f-name" name="name" autocomplete="name" placeholder="Nome" aria-label="Nome"><small>Campo obrigatório</small></div>
-      <div class="fld ph" id="r-phone"><span class="cc">+55</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="WhatsApp com DDD" aria-label="Telefone" maxlength="15"><small>O telefone está incorreto</small></div>
-      <div class="fld" id="r-email"><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail"><small>O e-mail está incorreto</small></div>
-      <div class="fld" id="r-meli"><select id="f-meli" name="meli-shopee" class="empty" aria-label="Você já vende em marketplace?">
-        <option value="">Você já vende em marketplace?</option>
-        <option>Só no Mercado Livre</option>
-        <option>Só na Shopee</option>
-        <option>Nos dois (Mercado Livre e Shopee)</option>
-        <option>Estou começando / Outro</option>
-      </select><small>Campo obrigatório</small></div>
-      <div class="fld" id="r-fat"><select id="f-fat" name="faturamento" class="empty" aria-label="Qual é o faturamento mensal do seu negócio?">
-        <option value="">Faturamento mensal do negócio</option>
-        <option>Menos de R$ 25.000</option>
-        <option>R$ 25.000 – 100.000</option>
-        <option>R$ 100.000 – 500.000</option>
-        <option>R$ 500.000 – 2.500.000</option>
-        <option>Mais de R$ 2.500.000</option>
-      </select><small>Campo obrigatório</small></div>
-      <input type="hidden" name="page" value="live181226" data-page>
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="c-row"><span>Entrada</span><i></i><b>R$ 0,00</b></div>
-      <button class="btn" type="submit">Garantir meu lugar</button>
-      <div class="status" role="status" aria-live="polite"></div>
-      <label class="cb" id="r-cb"><input id="f-cb" type="checkbox" name="checkbox" value="yes" checked> <span>Nós processamos seus dados de acordo com nossa <a href="https://joompulse.com/policy" target="_blank" rel="noopener">política de privacidade</a></span></label>
-    </form>
-    <div class="done" id="done" hidden>
-      <h3>Lugar garantido.</h3>
-      <p>Tua comanda tá aberta. O link da live chega pelo grupo no WhatsApp.</p>
-      <a class="btn" data-group href="https://chat.whatsapp.com/CNgMqqjBDEvA2y6ap9ESXx">Entrar no grupo da live</a>
-    </div>
-  </div>
-</div>
-
 <script>
 (function () {
   "use strict";
@@ -404,7 +419,7 @@ footer p+p{margin-top:8px}
     var hour = +hm[0] + "h" + (hm[1] === "00" ? "" : hm[1]);
     all("[data-when-long]").forEach(function (el) { el.textContent = wd.charAt(0).toUpperCase() + wd.slice(1) + ", " + dLong + " | " + hour + " (horário de Brasília)"; });
     all("[data-when-full]").forEach(function (el) { el.textContent = wdS + ", " + dm + ", " + hour + " (horário de Brasília)"; });
-    all("[data-mq]").forEach(function (el) { el.textContent = "Ao vivo e grátis — " + wd + ", " + dm + ", às " + hour + " (Brasília)"; });
+    all("[data-mq]").forEach(function (el) { el.textContent = "Pra quem vende no Mercado Livre — ao vivo e grátis — " + wd + ", " + dm + ", às " + hour + " (Brasília)"; });
     var cd = document.querySelector("[data-cd]"), word = document.querySelector("[data-cd-word]");
     document.querySelector("[data-cd-wrap]").hidden = false;
     var two = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -465,20 +480,19 @@ footer p+p{margin-top:8px}
     };
   })();
 
-  /* ---------- a comanda abre por cima da página ---------- */
-  var veil = $("veil"), form = $("f"), sticky = $("sticky"), mainVisible = false;
-  function syncSticky() { sticky.classList.toggle("hide", mainVisible || veil.classList.contains("open")); }
-  function open() {
-    veil.classList.add("open"); document.documentElement.style.overflow = "hidden"; syncSticky();
-    if (!form.hidden) setTimeout(function () { $("f-name").focus({ preventScroll: true }); }, 60);
-  }
-  function close() { veil.classList.remove("open"); document.documentElement.style.overflow = ""; syncSticky(); }
-  all("[data-open]").forEach(function (b) { b.addEventListener("click", open); });
-  all("[data-close]").forEach(function (b) { b.addEventListener("click", close); });
-  veil.addEventListener("click", function (e) { if (e.target === veil) close(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && veil.classList.contains("open")) close(); });
-  /* o botão fixo some enquanto o botão principal está na tela */
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { mainVisible = en[0].isIntersecting; syncSticky(); }).observe(document.querySelector("[data-main]"));
+  /* ---------- os botões levam até a comanda, que fica na página ---------- */
+  var form = $("f"), sticky = $("sticky"), comanda = $("comanda"), inView = false;
+  function syncSticky() { sticky.classList.toggle("hide", inView || document.body.classList.contains("ok")); }
+  all("[data-open]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      comanda.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (!form.hidden) setTimeout(function () { $("f-name").focus({ preventScroll: true }); }, 450);
+    });
+  });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { inView = en[0].intersectionRatio >= .4; syncSticky(); }, { threshold: [0, .2, .4, .6, 1] }).observe(comanda);
+  /* acorda a função do servidor quando a pessoa toca no primeiro campo: o envio não pega partida a frio */
+  var warm = false;
+  form.addEventListener("focusin", function () { if (warm) return; warm = true; try { fetch("/api/lead", { method: "GET" }).catch(function () {}); } catch (e) {} });
 
   /* ---------- ficha: mesmos campos e valores da forma Tilda das lives ---------- */
   var q = new URLSearchParams(location.search), UTM = {};
@@ -510,34 +524,44 @@ footer p+p{margin-top:8px}
     chk("r-cb", v.cb);
     return ok;
   }
-  function fail(msg) { sending = false; btn.disabled = false; btn.textContent = BTN; st.textContent = msg; }
+  /* Depois do envio ninguém espera o servidor: o lugar aparece garantido na hora e o grupo abre
+     em até 0,3 s. O envio segue em segundo plano (keepalive) e tenta de novo se a rede falhar. */
+  function back(msg) { sending = false; $("done").hidden = true; form.hidden = false; btn.disabled = false; btn.textContent = BTN; st.textContent = msg; document.body.classList.remove("ok"); syncSticky(); }
+  function send(body, n) {
+    return fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, ok: !!(j && j.ok) }; }); })
+      .then(function (x) {
+        if (x.ok) return true;
+        if (x.status === 400) { back("Confira os campos e tente de novo."); return false; }
+        throw new Error("server " + x.status);
+      })
+      .catch(function () {
+        if (n < 2) return new Promise(function (res) { setTimeout(res, n ? 4000 : 1500); }).then(function () { return send(body, n + 1); });
+        back("Não conseguimos enviar agora. Tente de novo em alguns segundos."); return false;
+      });
+  }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (sending) return;
     var v = { name: $("f-name").value.trim(), phone: digits($("f-phone").value), email: $("f-email").value.trim(), meli: $("f-meli").value, fat: $("f-fat").value, cb: $("f-cb").checked };
     if (!validate(v)) return;
-    sending = true; btn.disabled = true; btn.textContent = "Enviando…"; st.textContent = "";
-    var body = {
+    sending = true; st.textContent = "";
+    var body = JSON.stringify({
       live: LIVE.key, submission_id: sid(),
       Name: v.name, Phone: fmt(v.phone), Email: v.email,
       Meli_Shopee: v.meli, "Faturamento por mes": v.fat, checkbox: "yes",
       website: form.querySelector(".hp").value,
       utm: UTM, referrer: document.referrer || null, landing_url: location.href,
       attribution: window.jpAttribution ? window.jpAttribution() : null
-    };
-    fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
-      .then(function (x) {
-        if (!(x.j && x.j.ok)) return fail(x.status === 400 ? "Confira os campos e tente de novo." : "Não conseguimos enviar agora. Tente de novo em alguns segundos.");
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: "submit_" + LIVE.formId });
-        form.hidden = true; $("done").hidden = false; document.body.classList.add("ok");
-        burstAll();
-        /* sem pausa: o grupo abre assim que o servidor responde */
-        if (LIVE.group) location.href = LIVE.group;
-      })
-      .catch(function () { fail("Sem conexão. Tente de novo."); });
+    });
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "submit_" + LIVE.formId });
+    form.hidden = true; $("done").hidden = false; document.body.classList.add("ok"); syncSticky();
+    burstAll();
+    var gone = false, go = function () { if (gone) return; gone = true; if (LIVE.group) location.href = LIVE.group; };
+    var t = setTimeout(go, 300);
+    send(body, 0).then(function (ok) { if (ok) { clearTimeout(t); go(); } });
   });
 })();
 </script>
