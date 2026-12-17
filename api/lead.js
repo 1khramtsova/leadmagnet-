@@ -34,6 +34,8 @@ const LIVES = {
   live171226: { page: "live171226", formid: "form6262311103", projectid: "10871411" },
   // Resenha dos Vendedores de Ano Novo, 18.12.2026 (/resenha-virada): same form, page live181226 (Karolina, 16.12).
   live181226: { page: "live181226", formid: "form6262311103", projectid: "10871411" },
+  // Virada dos Sellers 2027, live Anele Bragante, 22.12.2026 (/anele2212): same form, page live221226 (Karolina, 17.12).
+  live221226: { page: "live221226", formid: "form6262311103", projectid: "10871411" },
 };
 
 /* Airtable choice names, byte-for-byte with Raspadinha (public/index.html). */
