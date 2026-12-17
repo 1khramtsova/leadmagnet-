@@ -36,7 +36,7 @@
      pre-select the answer from the revenue typed in the calculator */
   var Q2_UPPER = [25000, 100000, 500000, 2500000];
 
-  var WA_PHONE = "5511947626384";
+  var WA_PHONE = "5511939265561";
   var WA_PHRASE = "Quero receber meu material gratuito: ";
   var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 

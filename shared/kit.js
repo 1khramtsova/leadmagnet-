@@ -24,7 +24,7 @@
   var Q2 = { key: "Faturamento por mes", title: "Faturamento mensal",
     options: ["Menos de R$ 25.000", "R$ 25.000 – 100.000", "R$ 100.000 – 500.000", "R$ 500.000 – 2.500.000", "Mais de R$ 2.500.000"] };
 
-  var WA = "https://api.whatsapp.com/send/?phone=5511947626384&text="
+  var WA = "https://api.whatsapp.com/send/?phone=5511939265561&text="
     + encodeURIComponent("Quero receber meu material gratuito: " + (KIT.name || KIT.slug))
     + "&type=phone_number&app_absent=0";
 
