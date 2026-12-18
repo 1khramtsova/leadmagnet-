@@ -16,8 +16,9 @@
   var LIVE = "live221226";
   var FORM_ID = "form6262311103"; /* mesma forma Tilda da resenha3 (projeto 10871411) */
   /* Depois do envio: grupo da live no WhatsApp, como na resenha3 e na Bollico.
-     Link do grupo da live171226 (Karolina, 11.12). Vazio = mostra a confirmação aqui mesmo. */
-  var SUCCESS_URL = "https://chat.whatsapp.com/HpAcoE4W8MVFJFZkevWI06";
+     Grupo da live da Anele 22/12 (Karolina, 18.12; até 18.12 era o grupo da live171226, de 11.12).
+     Vazio = mostra a confirmação aqui mesmo. */
+  var SUCCESS_URL = "https://chat.whatsapp.com/KpOBb1Oyc2a7iLQauGUvyD";
   var BTN = CFG.button || "Garantir minha vaga grátis";
 
   /* Depois da ficha (Karolina, 15.12: "corrige tudo isso"): todo mundo passa pelo
