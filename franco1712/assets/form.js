@@ -11,7 +11,9 @@
 (function () {
   "use strict";
   var CFG = window.LIVE_FORM || {};
-  var LIVE = "live171226";
+  /* 18.12.2026 (Karolina): todas as páginas da live do Franco passam a inscrever na live da
+     Anele, 22/12 (live221226). Até 18.12 era live171226. */
+  var LIVE = "live221226";
   var FORM_ID = "form6262311103"; /* mesma forma Tilda da resenha3 (projeto 10871411) */
   /* Depois do envio: grupo da live no WhatsApp, como na resenha3 e na Bollico.
      Link do grupo da live171226 (Karolina, 11.12). Vazio = mostra a confirmação aqui mesmo. */
