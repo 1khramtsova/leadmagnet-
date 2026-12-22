@@ -18,7 +18,7 @@
   /* Depois do envio: grupo da live no WhatsApp, como na resenha3 e na Bollico.
      Grupo da live da Anele 22/12 (Karolina, 18.12; até 18.12 era o grupo da live171226, de 11.12).
      Vazio = mostra a confirmação aqui mesmo. */
-  var SUCCESS_URL = "https://chat.whatsapp.com/KpOBb1Oyc2a7iLQauGUvyD";
+  var SUCCESS_URL = "https://chat.whatsapp.com/I9JrHT4LNLp7NptrBWnfHq";
   var BTN = CFG.button || "Garantir minha vaga grátis";
 
   /* Depois da ficha (Karolina, 15.12: "corrige tudo isso"): todo mundo passa pelo
