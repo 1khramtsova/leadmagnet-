@@ -36,6 +36,8 @@ const LIVES = {
   live181226: { page: "live181226", formid: "form6262311103", projectid: "10871411" },
   // Virada dos Sellers 2027, live Anele Bragante, 22.12.2026 (/anele2212): same form, page live221226 (Karolina, 17.12).
   live221226: { page: "live221226", formid: "form6262311103", projectid: "10871411" },
+  // Autolive da Anele, todo dia às 19h desde 23.12.2026 (/anele2212): same form, page auto-anele-bragante (Karolina, 23.12).
+  "auto-anele-bragante": { page: "auto-anele-bragante", formid: "form6262311103", projectid: "10871411" },
 };
 
 /* Airtable choice names, byte-for-byte with Raspadinha (public/index.html). */
